@@ -10,7 +10,7 @@ Everything I use, offered as an option. Each card tells the problem I had, how I
 
 **How to read the columns.** *Runs on*: PC, PC on (the computer has to be on at that time) or server (that's how I use it; on a PC it needs adapting). *Level*: basic, intermediate, advanced. *Status*: "I use it" means I use it this way; "PC version" means I use it in another form (usually on the server) and the card describes how I'd adapt it to a PC; "proposal" means I don't use it this way, it's an idea I'm sharing. *Package*: ready-to-copy files, when there are any; "card only" means I describe how I do it, without files.
 
-**88 cards** in 8 areas: 45 "I use it", 39 "PC version", 4 "proposal". The cards are available in English (this folder) and Italian (catalogo/); the packages' read-me files are in Italian with a short English section. Claude Code can read and explain any of them for you.
+**91 cards** in 8 areas: 48 "I use it", 39 "PC version", 4 "proposal". The cards are available in English (this folder) and Italian (catalogo/); the packages' read-me files are in Italian with a short English section. Claude Code can read and explain any of them for you.
 
 What I tried and let go is in [discarded.md](discarded.md).
 
@@ -69,7 +69,7 @@ How the system improves from corrections. 3 cards.
 
 ## Automations and hooks
 
-Things that happen on their own inside Claude Code. 14 cards.
+Things that happen on their own inside Claude Code. 15 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
@@ -86,6 +86,7 @@ Things that happen on their own inside Claude Code. 14 cards.
 | Routing hook: the right procedure at the right moment | PC | intermediate | PC version | [card](automazioni/hook-smistatore-procedure.md) · [package](../pacchetti/hook-smistatore-procedure/LEGGIMI.md) |
 | Time per task, counted by hooks | PC | intermediate | PC version | [card](automazioni/hook-tempo-per-task.md) · [package](../pacchetti/hook-tempo-per-task/LEGGIMI.md) |
 | Usage traffic light: long jobs stop by themselves | PC on | intermediate | PC version | [card](automazioni/automazioni-semaforo-consumi.md) · [package](../pacchetti/automazioni-semaforo-consumi/LEGGIMI.md) |
+| An automation that reads comments must know who wrote them | PC on | advanced | I use it | [card](automazioni/automazioni-autore-del-commento.md) · card only |
 | The long job asks for my ok on the phone and restarts by itself | PC on | advanced | PC version | [card](automazioni/automazioni-ok-dal-telefono.md) · [package](../pacchetti/automazioni-ok-dal-telefono/LEGGIMI.md) |
 
 ## Agents and models
@@ -149,22 +150,24 @@ Method and craft. 20 cards.
 
 ## Security and recovery
 
-Backups, permissions, secrets. 15 cards.
+Backups, permissions, secrets. 17 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
 | A change log on systems where several people work | server | basic | I use it | [card](sicurezza/sicurezza-registro-modifiche.md) · [package](../pacchetti/sicurezza-registro-modifiche/LEGGIMI.md) |
 | A dated copy before touching an important file | PC | basic | I use it | [card](sicurezza/sicurezza-copie-datate.md) · [package](../pacchetti/sicurezza-copie-datate/LEGGIMI.md) |
+| Before editing, I start from what is live | PC | basic | I use it | [card](sicurezza/sicurezza-produzione-come-base.md) · card only |
 | If a key ends up in an online copy: what I'd do | PC | basic | proposal | [card](sicurezza/sicurezza-chiave-finita-online.md) · card only |
 | No passwords in chat or in notes | PC | basic | I use it | [card](sicurezza/sicurezza-niente-password-in-chat.md) · [package](../pacchetti/sicurezza-niente-password-in-chat/LEGGIMI.md) |
 | One copy a week outside the computer, no software needed | PC | basic | PC version | [card](sicurezza/sicurezza-copia-settimanale.md) · card only |
 | Permissions: what passes by itself, what never does, and an \"ask\" level to try | PC | basic | PC version | [card](sicurezza/sicurezza-permessi-deny-ask.md) · [package](../pacchetti/sicurezza-permessi-deny-ask/LEGGIMI.md) |
 | Restore test: actually reopening the backup | PC | basic | I use it | [card](sicurezza/sicurezza-prova-ripristino.md) · [package](../pacchetti/sicurezza-prova-ripristino/LEGGIMI.md) |
 | Updates never automatic: a check once a month, then I decide | PC on | basic | PC version | [card](sicurezza/sicurezza-aggiornamenti-mensili.md) · [package](../pacchetti/sicurezza-aggiornamenti-mensili/LEGGIMI.md) |
-| When Claude gets blocked, it stops and asks | PC | basic | I use it | [card](sicurezza/sicurezza-classificatore-permessi.md) · [package](../pacchetti/sicurezza-classificatore-permessi/LEGGIMI.md) |
 | A security check before installing skills and MCPs from outside | PC | intermediate | I use it | [card](sicurezza/sicurezza-scan-prima-di-installare.md) · card only |
 | Health checks that alert only when the state changes | PC on | intermediate | PC version | [card](sicurezza/sicurezza-controlli-salute.md) · [package](../pacchetti/sicurezza-controlli-salute/LEGGIMI.md) |
 | Keys in a single file, loaded only when needed | PC | intermediate | PC version | [card](sicurezza/sicurezza-segreti-file-unico.md) · card only |
 | Local versions of pages and documents, without GitHub | PC on | intermediate | PC version | [card](sicurezza/sicurezza-versioni-locali.md) · [package](../pacchetti/sicurezza-versioni-locali/LEGGIMI.md) |
 | Nightly backup with the 3-2-1 rule: three copies, two places, one off-site | PC on | intermediate | PC version | [card](sicurezza/sicurezza-backup-notturno.md) · [package](../pacchetti/sicurezza-backup-notturno/LEGGIMI.md) |
+| When Claude gets blocked, it stops and asks | PC | intermediate | I use it | [card](sicurezza/sicurezza-classificatore-permessi.md) · [package](../pacchetti/sicurezza-classificatore-permessi/LEGGIMI.md) |
 | Agents work as a separate user with few permissions | server | advanced | I use it | [card](sicurezza/sicurezza-utente-separato-agenti.md) · card only |
+| Other people's text read by a Claude with no tools | PC | advanced | I use it | [card](sicurezza/sicurezza-testi-esterni-senza-strumenti.md) · card only |

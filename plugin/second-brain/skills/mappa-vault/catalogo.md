@@ -73,6 +73,7 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `skill-web-research` (PC, base, T0): Ricerche sul web con le fonti accanto
 
 ## Automazioni e canali
+- `automazioni-autore-del-commento` (PC acceso, avanzato, T2): Un automatismo che legge commenti deve sapere chi li ha scritti — senza pacchetto (nessuno: solo idea)
 - `automazioni-ok-dal-telefono` (PC acceso, avanzato, T2): Il lavoro lungo chiede l'ok sul telefono e riparte da solo
 - `automazioni-pulizia-sessioni-ferme` (PC acceso, base, T0): Pulizia automatica delle sessioni ferme
 - `automazioni-semaforo-consumi` (PC acceso, medio, T1): Semaforo dei consumi: i lavori lunghi si fermano da soli
@@ -96,16 +97,18 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `sicurezza-aggiornamenti-mensili` (PC acceso, base, T0): Aggiornamenti mai automatici: un controllo al mese, poi decido io
 - `sicurezza-backup-notturno` (PC acceso, medio, T1): Backup notturno con la regola 3-2-1: tre copie, due posti, una fuori casa
 - `sicurezza-chiave-finita-online` (PC, base, T0): Se una chiave finisce in una copia online: cosa farei — senza pacchetto (nessuno: solo idea)
-- `sicurezza-classificatore-permessi` (PC, base, T0): Quando Claude viene bloccato, si ferma e chiede
+- `sicurezza-classificatore-permessi` (PC, medio, T1): Quando Claude viene bloccato, si ferma e chiede
 - `sicurezza-controlli-salute` (PC acceso, medio, T1): Controlli di salute che avvisano solo quando lo stato cambia
 - `sicurezza-copia-settimanale` (PC, base, T0): Una copia a settimana fuori dal computer, senza programmi — senza pacchetto (nessuno: solo idea)
 - `sicurezza-copie-datate` (PC, base, T0): Copia datata prima di toccare un file importante
 - `sicurezza-niente-password-in-chat` (PC, base, T0): Niente password in chat né nelle note
 - `sicurezza-permessi-deny-ask` (PC, base, T0): Permessi: cosa passa da solo, cosa mai, e un livello «chiedi» da provare
+- `sicurezza-produzione-come-base` (PC, base, T0): Prima di modificare, parto da quello che è online — senza pacchetto (nessuno: solo idea)
 - `sicurezza-prova-ripristino` (PC, base, T0): Prova di ripristino: riaprire davvero il backup
 - `sicurezza-registro-modifiche` (server, base, T3): Registro delle modifiche sui sistemi dove lavorano più persone
 - `sicurezza-scan-prima-di-installare` (PC, medio, T1): Controllo di sicurezza prima di installare skill e MCP presi da fuori — senza pacchetto (nessuno: solo idea)
 - `sicurezza-segreti-file-unico` (PC, medio, T1): Le chiavi in un file solo, caricate solo quando servono — senza pacchetto (nessuno: solo idea)
+- `sicurezza-testi-esterni-senza-strumenti` (PC, avanzato, T2): Testi di altri letti da un Claude senza strumenti — senza pacchetto (nessuno: solo idea)
 - `sicurezza-utente-separato-agenti` (server, avanzato, T3): Gli agenti lavorano con un utente separato e pochi permessi — senza pacchetto (nessuno: solo idea)
 - `sicurezza-versioni-locali` (PC acceso, medio, T1): Versioni locali di pagine e documenti, senza GitHub
 - `skill-cerca-strumento` (PC, medio, T1): Valutare uno strumento prima di installarlo

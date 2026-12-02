@@ -10,7 +10,7 @@ Tutto quello che uso, come opzione. Ogni scheda racconta il problema che avevo, 
 
 **Come leggere le colonne.** *Dove gira*: PC, PC acceso (serve il computer acceso a quell'ora) o server (lo uso così io, sul PC va adattato). *Livello*: base, medio, avanzato. *Stato*: «la uso» vuol dire che la uso così; «versione per PC» vuol dire che io la uso in un'altra forma (di solito sul server) e la scheda racconta come la adatterei a un PC; «proposta» vuol dire che non la uso così, è un'idea che metto a disposizione. *Pacchetto*: i file pronti da copiare, quando ci sono; «solo scheda» vuol dire che racconto come lo faccio, senza file.
 
-In tutto **88 schede** in 8 aree: 45 «la uso», 39 «versione per PC», 4 «proposta».
+In tutto **91 schede** in 8 aree: 48 «la uso», 39 «versione per PC», 4 «proposta».
 
 Quello che ho provato e lasciato sta in [scartati.md](scartati.md).
 
@@ -69,7 +69,7 @@ Come il sistema migliora dalle correzioni. 3 schede.
 
 ## Automazioni e hook
 
-Cose che succedono da sole dentro Claude Code. 14 schede.
+Cose che succedono da sole dentro Claude Code. 15 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
@@ -87,6 +87,7 @@ Cose che succedono da sole dentro Claude Code. 14 schede.
 | Semaforo dei consumi: i lavori lunghi si fermano da soli | PC acceso | medio | versione per PC | [scheda](automazioni/automazioni-semaforo-consumi.md) · [pacchetto](../pacchetti/automazioni-semaforo-consumi/LEGGIMI.md) |
 | Tempo per task, contato dagli hook | PC | medio | versione per PC | [scheda](automazioni/hook-tempo-per-task.md) · [pacchetto](../pacchetti/hook-tempo-per-task/LEGGIMI.md) |
 | Il lavoro lungo chiede l'ok sul telefono e riparte da solo | PC acceso | avanzato | versione per PC | [scheda](automazioni/automazioni-ok-dal-telefono.md) · [pacchetto](../pacchetti/automazioni-ok-dal-telefono/LEGGIMI.md) |
+| Un automatismo che legge commenti deve sapere chi li ha scritti | PC acceso | avanzato | la uso | [scheda](automazioni/automazioni-autore-del-commento.md) · solo scheda |
 
 ## Agenti e modelli
 
@@ -149,7 +150,7 @@ Metodo e mestiere. 20 schede.
 
 ## Sicurezza e ripristino
 
-Backup, permessi, segreti. 15 schede.
+Backup, permessi, segreti. 17 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
@@ -157,8 +158,8 @@ Backup, permessi, segreti. 15 schede.
 | Copia datata prima di toccare un file importante | PC | base | la uso | [scheda](sicurezza/sicurezza-copie-datate.md) · [pacchetto](../pacchetti/sicurezza-copie-datate/LEGGIMI.md) |
 | Niente password in chat né nelle note | PC | base | la uso | [scheda](sicurezza/sicurezza-niente-password-in-chat.md) · [pacchetto](../pacchetti/sicurezza-niente-password-in-chat/LEGGIMI.md) |
 | Permessi: cosa passa da solo, cosa mai, e un livello «chiedi» da provare | PC | base | versione per PC | [scheda](sicurezza/sicurezza-permessi-deny-ask.md) · [pacchetto](../pacchetti/sicurezza-permessi-deny-ask/LEGGIMI.md) |
+| Prima di modificare, parto da quello che è online | PC | base | la uso | [scheda](sicurezza/sicurezza-produzione-come-base.md) · solo scheda |
 | Prova di ripristino: riaprire davvero il backup | PC | base | la uso | [scheda](sicurezza/sicurezza-prova-ripristino.md) · [pacchetto](../pacchetti/sicurezza-prova-ripristino/LEGGIMI.md) |
-| Quando Claude viene bloccato, si ferma e chiede | PC | base | la uso | [scheda](sicurezza/sicurezza-classificatore-permessi.md) · [pacchetto](../pacchetti/sicurezza-classificatore-permessi/LEGGIMI.md) |
 | Registro delle modifiche sui sistemi dove lavorano più persone | server | base | la uso | [scheda](sicurezza/sicurezza-registro-modifiche.md) · [pacchetto](../pacchetti/sicurezza-registro-modifiche/LEGGIMI.md) |
 | Se una chiave finisce in una copia online: cosa farei | PC | base | proposta | [scheda](sicurezza/sicurezza-chiave-finita-online.md) · solo scheda |
 | Una copia a settimana fuori dal computer, senza programmi | PC | base | versione per PC | [scheda](sicurezza/sicurezza-copia-settimanale.md) · solo scheda |
@@ -166,5 +167,7 @@ Backup, permessi, segreti. 15 schede.
 | Controlli di salute che avvisano solo quando lo stato cambia | PC acceso | medio | versione per PC | [scheda](sicurezza/sicurezza-controlli-salute.md) · [pacchetto](../pacchetti/sicurezza-controlli-salute/LEGGIMI.md) |
 | Controllo di sicurezza prima di installare skill e MCP presi da fuori | PC | medio | la uso | [scheda](sicurezza/sicurezza-scan-prima-di-installare.md) · solo scheda |
 | Le chiavi in un file solo, caricate solo quando servono | PC | medio | versione per PC | [scheda](sicurezza/sicurezza-segreti-file-unico.md) · solo scheda |
+| Quando Claude viene bloccato, si ferma e chiede | PC | medio | la uso | [scheda](sicurezza/sicurezza-classificatore-permessi.md) · [pacchetto](../pacchetti/sicurezza-classificatore-permessi/LEGGIMI.md) |
 | Versioni locali di pagine e documenti, senza GitHub | PC acceso | medio | versione per PC | [scheda](sicurezza/sicurezza-versioni-locali.md) · [pacchetto](../pacchetti/sicurezza-versioni-locali/LEGGIMI.md) |
 | Gli agenti lavorano con un utente separato e pochi permessi | server | avanzato | la uso | [scheda](sicurezza/sicurezza-utente-separato-agenti.md) · solo scheda |
+| Testi di altri letti da un Claude senza strumenti | PC | avanzato | la uso | [scheda](sicurezza/sicurezza-testi-esterni-senza-strumenti.md) · solo scheda |

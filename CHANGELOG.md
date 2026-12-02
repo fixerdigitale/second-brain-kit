@@ -2,6 +2,13 @@
 
 *English below.*
 
+## 2.1.0 (2026-12-02)
+
+- Nuova: testi di altri letti da un Claude senza strumenti, con risposta in JSON validato.
+- Nuova: prima di modificare, parto da quello che è online (pagine e rami condivisi).
+- Nuova: un automatismo che legge commenti deve sapere chi li ha scritti.
+- Aggiornata: quando Claude viene bloccato, l'ok vale solo nella sessione che agisce.
+
 ## 2.0.0 (2026-11-27)
 
 Prima versione pubblica su GitHub.
@@ -21,6 +28,13 @@ Kit distribuito solo come zip, con onboarding a otto tappe pensato per chi inizi
 ---
 
 ## English
+
+### 2.1.0 (2026-12-02)
+
+- New: other people's text read by a Claude with no tools, answering in validated JSON.
+- New: before editing, I start from what is live (shared pages and branches).
+- New: an automation that reads comments must know who wrote them.
+- Updated: when Claude is blocked, an ok only counts in the session that acts.
 
 ### 2.0.0 (2026-11-27)
 
