@@ -16,6 +16,7 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `memoria-handoff-e-sistema` (PC, base, T0): HANDOFF.md e SISTEMA.md per ogni cliente lungo
 
 ## Memoria
+- `memoria-a-livelli` (PC, medio, T1): La memoria a livelli: cosa è sempre letto, cosa si cerca, cosa si archivia — senza pacchetto (nessuno: solo idea)
 - `memoria-fatti-da-chat-e-vocali` (PC, medio, T1): Fatti da chat e vocali verso il vault
 - `memoria-fatti-vs-correzioni` (PC, base, T0): Fatti nel vault, correzioni nella memoria
 - `memoria-raccolta-sessioni` (PC acceso, medio, T1): Raccolta delle richieste fatte nelle altre sessioni
@@ -32,6 +33,7 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `memoria-revisore-notturno` (PC, medio, T1): Revisore notturno delle sessioni
 
 ## Metodo
+- `agenti-controlli-a-strati` (PC, medio, T1): I controlli a strati: prima, durante, dopo e di notte — senza pacchetto (nessuno: solo idea)
 - `agenti-esecutore-costruttore` (PC, base, T0): Due sotto-agenti economici: esecutore e costruttore
 - `agenti-lavori-lunghi-codex` (PC, medio, T1): Claude decide, ChatGPT (Codex) esegue i lavori lunghi
 - `agenti-regia-e-smistamento` (PC, medio, T1): Regia e smistamento: chi fa il lavoro, e chi lo controlla
@@ -82,11 +84,14 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `canali-brief-mattino` (PC acceso, base, T0): Il brief del mattino
 - `canali-catalogo-elementi` (PC, base, T0): Un catalogo di tutto quello che produco
 - `canali-connettore-telefono` (server, avanzato, T3): Il mio sistema dentro claude.ai, dal telefono — senza pacchetto (nessuno: solo idea)
+- `canali-deck-scaletta-prima` (PC, medio, T1): Deck e slide: prima la scaletta approvata, poi la grafica — senza pacchetto (nessuno: solo idea)
+- `canali-demo-private` (server, medio, T3): Demo e prototipi: un posto privato, la copia pubblica solo se decido io — senza pacchetto (nessuno: solo idea)
 - `canali-drive-cartelle-cliente` (PC, base, T0): Drive condiviso con le stesse cartelle per ogni cliente
 - `canali-giornata-con-ai` (server, avanzato, T3): La mia giornata con l'AI — senza pacchetto (nessuno: solo idea)
 - `canali-lavori-in-background` (PC acceso, medio, T1): Lavori lunghi in background, con avviso alla fine
 - `canali-lavoro-notte` (PC acceso, medio, T1): Il lavoro della notte, da rivedere al mattino
 - `canali-pannello-approvazioni` (PC, medio, T1): Le richieste di ok in un posto solo
+- `canali-pannello-di-controllo` (server, avanzato, T3): Il mio pannello di controllo: cinque domande, un posto solo — senza pacchetto (nessuno: solo idea)
 - `canali-report-pagine` (PC, base, T0): Come consegno pagine e report
 - `canali-slack-tempo-reale` (server, avanzato, T3): Slack e WhatsApp a eventi, non a orario — senza pacchetto (nessuno: solo idea)
 - `canali-whatsapp-assistente` (server, avanzato, T3): WhatsApp con il mio assistente, anche a vocali — senza pacchetto (nessuno: solo idea)

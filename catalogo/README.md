@@ -10,7 +10,7 @@ Tutto quello che uso, come opzione. Ogni scheda racconta il problema che avevo, 
 
 **Come leggere le colonne.** *Dove gira*: PC, PC acceso (serve il computer acceso a quell'ora) o server (lo uso così io, sul PC va adattato). *Livello*: base, medio, avanzato. *Stato*: «la uso» vuol dire che la uso così; «versione per PC» vuol dire che io la uso in un'altra forma (di solito sul server) e la scheda racconta come la adatterei a un PC; «proposta» vuol dire che non la uso così, è un'idea che metto a disposizione. *Pacchetto*: i file pronti da copiare, quando ci sono; «solo scheda» vuol dire che racconto come lo faccio, senza file.
 
-In tutto **91 schede** in 8 aree: 48 «la uso», 39 «versione per PC», 4 «proposta».
+In tutto **96 schede** in 8 aree: 51 «la uso», 41 «versione per PC», 4 «proposta».
 
 Quello che ho provato e lasciato sta in [scartati.md](scartati.md).
 
@@ -27,7 +27,7 @@ Quello che ho provato e lasciato sta in [scartati.md](scartati.md).
 
 ## Memoria
 
-Dove tengo fatti, correzioni e lavoro aperto. 11 schede.
+Dove tengo fatti, correzioni e lavoro aperto. 12 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
@@ -37,6 +37,7 @@ Dove tengo fatti, correzioni e lavoro aperto. 11 schede.
 | Memoria a file, indice compatto e Regole d'oro | PC | base | la uso | [scheda](memoria/memoria-indice-e-regole-doro.md) · [pacchetto](../pacchetti/memoria-indice-e-regole-doro/LEGGIMI.md) |
 | Un CLAUDE.md a sezioni fisse | PC | base | la uso | [scheda](memoria/memoria-claude-md-a-sezioni.md) · [pacchetto](../pacchetti/memoria-claude-md-a-sezioni/LEGGIMI.md) |
 | Fatti da chat e vocali verso il vault | PC | medio | versione per PC | [scheda](memoria/memoria-fatti-da-chat-e-vocali.md) · [pacchetto](../pacchetti/memoria-fatti-da-chat-e-vocali/LEGGIMI.md) |
+| La memoria a livelli: cosa è sempre letto, cosa si cerca, cosa si archivia | PC | medio | la uso | [scheda](memoria/memoria-a-livelli.md) · solo scheda |
 | Raccolta delle richieste fatte nelle altre sessioni | PC acceso | medio | versione per PC | [scheda](memoria/memoria-raccolta-sessioni.md) · [pacchetto](../pacchetti/memoria-raccolta-sessioni/LEGGIMI.md) |
 | Revisore notturno delle sessioni | PC | medio | versione per PC | [scheda](memoria/memoria-revisore-notturno.md) · [pacchetto](../pacchetti/memoria-revisore-notturno/LEGGIMI.md) |
 | Riordino: dai diari di lavoro alla scheda dei fatti | PC | medio | versione per PC | [scheda](memoria/memoria-riordino-handoff.md) · [pacchetto](../pacchetti/memoria-riordino-handoff/LEGGIMI.md) |
@@ -91,20 +92,21 @@ Cose che succedono da sole dentro Claude Code. 15 schede.
 
 ## Agenti e modelli
 
-Chi fa il lavoro e chi lo controlla. 6 schede.
+Chi fa il lavoro e chi lo controlla. 7 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
 | Due sotto-agenti economici: esecutore e costruttore | PC | base | la uso | [scheda](agenti/agenti-esecutore-costruttore.md) · [pacchetto](../pacchetti/agenti-esecutore-costruttore/LEGGIMI.md) |
 | Revisore con occhi puliti prima di pubblicare o mandare | PC | base | versione per PC | [scheda](agenti/agenti-revisore-prima-di-mandare.md) · [pacchetto](../pacchetti/agenti-revisore-prima-di-mandare/LEGGIMI.md) |
 | Claude decide, ChatGPT (Codex) esegue i lavori lunghi | PC | medio | versione per PC | [scheda](agenti/agenti-lavori-lunghi-codex.md) · [pacchetto](../pacchetti/agenti-lavori-lunghi-codex/LEGGIMI.md) |
+| I controlli a strati: prima, durante, dopo e di notte | PC | medio | la uso | [scheda](agenti/agenti-controlli-a-strati.md) · solo scheda |
 | Regia e smistamento: chi fa il lavoro, e chi lo controlla | PC | medio | versione per PC | [scheda](agenti/agenti-regia-e-smistamento.md) · [pacchetto](../pacchetti/agenti-regia-e-smistamento/LEGGIMI.md) |
 | Sistemista settimanale in sola lettura | PC acceso | medio | versione per PC | [scheda](agenti/agenti-sistemista-settimanale.md) · [pacchetto](../pacchetti/agenti-sistemista-settimanale/LEGGIMI.md) |
 | Una squadra di agenti per ruolo, con revisori separati | server | avanzato | la uso | [scheda](agenti/agenti-squadra-per-ruolo.md) · solo scheda |
 
 ## Canali e giornata
 
-Da dove arrivano le richieste e dove vanno i risultati. 12 schede.
+Da dove arrivano le richieste e dove vanno i risultati. 15 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
@@ -113,9 +115,12 @@ Da dove arrivano le richieste e dove vanno i risultati. 12 schede.
 | Il brief del mattino | PC acceso | base | versione per PC | [scheda](canali/canali-brief-mattino.md) · [pacchetto](../pacchetti/canali-brief-mattino/LEGGIMI.md) |
 | Ogni lavoro è una task: stima, tempo vero, chi ci lavora adesso | PC | base | versione per PC | [scheda](canali/canali-board-task.md) · [pacchetto](../pacchetti/canali-board-task/LEGGIMI.md) |
 | Un catalogo di tutto quello che produco | PC | base | versione per PC | [scheda](canali/canali-catalogo-elementi.md) · [pacchetto](../pacchetti/canali-catalogo-elementi/LEGGIMI.md) |
+| Deck e slide: prima la scaletta approvata, poi la grafica | PC | medio | la uso | [scheda](canali/canali-deck-scaletta-prima.md) · solo scheda |
+| Demo e prototipi: un posto privato, la copia pubblica solo se decido io | server | medio | versione per PC | [scheda](canali/canali-demo-private.md) · solo scheda |
 | Il lavoro della notte, da rivedere al mattino | PC acceso | medio | versione per PC | [scheda](canali/canali-lavoro-notte.md) · [pacchetto](../pacchetti/canali-lavoro-notte/LEGGIMI.md) |
 | Lavori lunghi in background, con avviso alla fine | PC acceso | medio | versione per PC | [scheda](canali/canali-lavori-in-background.md) · [pacchetto](../pacchetti/canali-lavori-in-background/LEGGIMI.md) |
 | Le richieste di ok in un posto solo | PC | medio | versione per PC | [scheda](canali/canali-pannello-approvazioni.md) · [pacchetto](../pacchetti/canali-pannello-approvazioni/LEGGIMI.md) |
+| Il mio pannello di controllo: cinque domande, un posto solo | server | avanzato | versione per PC | [scheda](canali/canali-pannello-di-controllo.md) · solo scheda |
 | Il mio sistema dentro claude.ai, dal telefono | server | avanzato | la uso | [scheda](canali/canali-connettore-telefono.md) · solo scheda |
 | La mia giornata con l'AI | server | avanzato | la uso | [scheda](canali/canali-giornata-con-ai.md) · solo scheda |
 | Slack e WhatsApp a eventi, non a orario | server | avanzato | la uso | [scheda](canali/canali-slack-tempo-reale.md) · solo scheda |

@@ -10,7 +10,7 @@ Everything I use, offered as an option. Each card tells the problem I had, how I
 
 **How to read the columns.** *Runs on*: PC, PC on (the computer has to be on at that time) or server (that's how I use it; on a PC it needs adapting). *Level*: basic, intermediate, advanced. *Status*: "I use it" means I use it this way; "PC version" means I use it in another form (usually on the server) and the card describes how I'd adapt it to a PC; "proposal" means I don't use it this way, it's an idea I'm sharing. *Package*: ready-to-copy files, when there are any; "card only" means I describe how I do it, without files.
 
-**91 cards** in 8 areas: 48 "I use it", 39 "PC version", 4 "proposal". The cards are available in English (this folder) and Italian (catalogo/); the packages' read-me files are in Italian with a short English section. Claude Code can read and explain any of them for you.
+**96 cards** in 8 areas: 51 "I use it", 41 "PC version", 4 "proposal". The cards are available in English (this folder) and Italian (catalogo/); the packages' read-me files are in Italian with a short English section. Claude Code can read and explain any of them for you.
 
 What I tried and let go is in [discarded.md](discarded.md).
 
@@ -27,7 +27,7 @@ What I tried and let go is in [discarded.md](discarded.md).
 
 ## Memory
 
-Where I keep facts, corrections and open work. 11 cards.
+Where I keep facts, corrections and open work. 12 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
@@ -39,6 +39,7 @@ Where I keep facts, corrections and open work. 11 cards.
 | A vault with fixed folders and labels at birth | PC | intermediate | PC version | [card](memoria/memoria-vault-etichette-alla-nascita.md) · [package](../pacchetti/memoria-vault-etichette-alla-nascita/LEGGIMI.md) |
 | Collecting the requests made in other sessions | PC on | intermediate | PC version | [card](memoria/memoria-raccolta-sessioni.md) · [package](../pacchetti/memoria-raccolta-sessioni/LEGGIMI.md) |
 | Facts from chats and voice notes into the vault | PC | intermediate | PC version | [card](memoria/memoria-fatti-da-chat-e-vocali.md) · [package](../pacchetti/memoria-fatti-da-chat-e-vocali/LEGGIMI.md) |
+| Memory in levels: what is always read, what is searched, what is archived | PC | intermediate | I use it | [card](memoria/memoria-a-livelli.md) · card only |
 | Nightly session reviewer | PC | intermediate | PC version | [card](memoria/memoria-revisore-notturno.md) · [package](../pacchetti/memoria-revisore-notturno/LEGGIMI.md) |
 | Tidy-up: from work diaries to the facts sheet | PC | intermediate | PC version | [card](memoria/memoria-riordino-handoff.md) · [package](../pacchetti/memoria-riordino-handoff/LEGGIMI.md) |
 | The archivist brings corrections to the agents | server | advanced | I use it | [card](memoria/memoria-archivista-correzioni-agli-agenti.md) · card only |
@@ -91,12 +92,13 @@ Things that happen on their own inside Claude Code. 15 cards.
 
 ## Agents and models
 
-Who does the work and who checks it. 6 cards.
+Who does the work and who checks it. 7 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
 | A fresh-eyed reviewer before publishing or sending | PC | basic | PC version | [card](agenti/agenti-revisore-prima-di-mandare.md) · [package](../pacchetti/agenti-revisore-prima-di-mandare/LEGGIMI.md) |
 | Two cheap sub-agents: executor and builder | PC | basic | I use it | [card](agenti/agenti-esecutore-costruttore.md) · [package](../pacchetti/agenti-esecutore-costruttore/LEGGIMI.md) |
+| Checks in layers: before, during, after and overnight | PC | intermediate | I use it | [card](agenti/agenti-controlli-a-strati.md) · card only |
 | Claude decides, ChatGPT (Codex) does the long jobs | PC | intermediate | PC version | [card](agenti/agenti-lavori-lunghi-codex.md) · [package](../pacchetti/agenti-lavori-lunghi-codex/LEGGIMI.md) |
 | Direction and routing: who does the work, and who checks it | PC | intermediate | PC version | [card](agenti/agenti-regia-e-smistamento.md) · [package](../pacchetti/agenti-regia-e-smistamento/LEGGIMI.md) |
 | Read-only weekly sysadmin | PC on | intermediate | PC version | [card](agenti/agenti-sistemista-settimanale.md) · [package](../pacchetti/agenti-sistemista-settimanale/LEGGIMI.md) |
@@ -104,7 +106,7 @@ Who does the work and who checks it. 6 cards.
 
 ## Channels and my day
 
-Where requests come from and where results go. 12 cards.
+Where requests come from and where results go. 15 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
@@ -113,9 +115,12 @@ Where requests come from and where results go. 12 cards.
 | How I deliver pages and reports | PC | basic | PC version | [card](canali/canali-report-pagine.md) · [package](../pacchetti/canali-report-pagine/LEGGIMI.md) |
 | Shared Drive with the same folders for every client | PC | basic | PC version | [card](canali/canali-drive-cartelle-cliente.md) · [package](../pacchetti/canali-drive-cartelle-cliente/LEGGIMI.md) |
 | The morning brief | PC on | basic | PC version | [card](canali/canali-brief-mattino.md) · [package](../pacchetti/canali-brief-mattino/LEGGIMI.md) |
+| Decks and slides: approved outline first, graphics after | PC | intermediate | I use it | [card](canali/canali-deck-scaletta-prima.md) · card only |
+| Demos and prototypes: a private place, the public copy only if I decide | server | intermediate | PC version | [card](canali/canali-demo-private.md) · card only |
 | Long jobs in the background, with a notice at the end | PC on | intermediate | PC version | [card](canali/canali-lavori-in-background.md) · [package](../pacchetti/canali-lavori-in-background/LEGGIMI.md) |
 | Night work, to review in the morning | PC on | intermediate | PC version | [card](canali/canali-lavoro-notte.md) · [package](../pacchetti/canali-lavoro-notte/LEGGIMI.md) |
 | Requests for my ok in one place | PC | intermediate | PC version | [card](canali/canali-pannello-approvazioni.md) · [package](../pacchetti/canali-pannello-approvazioni/LEGGIMI.md) |
+| My control panel: five questions, one place | server | advanced | PC version | [card](canali/canali-pannello-di-controllo.md) · card only |
 | My day with AI | server | advanced | I use it | [card](canali/canali-giornata-con-ai.md) · card only |
 | My system inside claude.ai, from the phone | server | advanced | I use it | [card](canali/canali-connettore-telefono.md) · card only |
 | Slack and WhatsApp by events, not on a schedule | server | advanced | I use it | [card](canali/canali-slack-tempo-reale.md) · card only |

@@ -2,6 +2,14 @@
 
 *English below.*
 
+## 2.2.0 (2026-12-02)
+
+- Nuova: la memoria a livelli (cosa è sempre letto, cosa si cerca, cosa si archivia).
+- Nuova: i controlli a strati: prima, durante, dopo e di notte.
+- Nuova: deck e slide, prima la scaletta approvata e poi la grafica.
+- Nuova: demo e prototipi in un posto privato, con la copia pubblica solo su mia decisione.
+- Nuova: il mio pannello di controllo, in cinque domande.
+
 ## 2.1.0 (2026-12-02)
 
 - Nuova: testi di altri letti da un Claude senza strumenti, con risposta in JSON validato.
@@ -28,6 +36,14 @@ Kit distribuito solo come zip, con onboarding a otto tappe pensato per chi inizi
 ---
 
 ## English
+
+### 2.2.0 (2026-12-02)
+
+- New: memory in levels (what is always read, what is searched, what is archived).
+- New: checks in layers: before, during, after and overnight.
+- New: decks and slides, approved outline first and graphics after.
+- New: demos and prototypes in a private place, with the public copy only on my decision.
+- New: my control panel, in five questions.
 
 ### 2.1.0 (2026-12-02)
 
