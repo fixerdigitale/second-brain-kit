@@ -468,6 +468,23 @@ REGOLE_NUMERI = (
 FILE_CON_NUMERI = ("README.md", "README.it.md", "CHANGELOG.md")
 
 
+def righe_da_controllare(rel, righe):
+    """Nel CHANGELOG valgono solo i numeri della versione più recente (una per lingua):
+    le voci vecchie raccontano com'era allora («88 schede» nella 2.0.0) e non vanno riscritte."""
+    if rel != "CHANGELOG.md":
+        return list(enumerate(righe, 1))
+    scelte, versioni = [], 0
+    for i, riga in enumerate(righe, 1):
+        if re.match(r"^#{1,3}\s+(English|Italiano)\b", riga):
+            versioni = 0
+            continue
+        if re.match(r"^#{2,3}\s+\d+\.\d+\.\d+", riga):
+            versioni += 1
+        if versioni <= 1:
+            scelte.append((i, riga))
+    return scelte
+
+
 def controlla_numeri(repo, veri):
     errori = []
     for rel in FILE_CON_NUMERI:
@@ -476,7 +493,7 @@ def controlla_numeri(repo, veri):
             continue
         with open(p, encoding="utf-8") as fh:
             righe = fh.read().splitlines()
-        for i, riga in enumerate(righe, 1):
+        for i, riga in righe_da_controllare(rel, righe):
             if riga.lstrip().startswith("<!--"):
                 continue
             for regex, chiave in REGOLE_NUMERI:
