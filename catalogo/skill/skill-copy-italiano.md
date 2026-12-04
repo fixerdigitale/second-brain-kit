@@ -21,3 +21,5 @@ stato: "lo uso"
 **Quando non ti serve.** Se il copy te lo dà già il cliente: va montato com'è, non riscritto. Se scrivi solo testi tecnici o interni, basta italiano-scrittura-anti-ai.
 
 **Come prenderlo.** copy-italia dal pacchetto in `~/.claude/skills/`. Le altre dalla fonte: https://github.com/alexsmedile/hormozi-skills (MIT), https://github.com/rowantonkin-ai/copy-skills (MIT), https://github.com/mario-montanari/italiano-scrittura-anti-ai. copywriting-pro sta su ClawHub (slug copywriting-pro), autore da verificare prima di installarla. Istruzioni passo passo: [LEGGIMI del pacchetto](../../pacchetti/skill-copy-italiano/LEGGIMI.md).
+
+Per il percorso completo dal brief al controllo finale uso la [pipeline copy](skill-pipeline-copy.md).
