@@ -10,7 +10,7 @@ Tutto quello che uso, come opzione. Ogni scheda racconta il problema che avevo, 
 
 **Come leggere le colonne.** *Dove gira*: PC, PC acceso (serve il computer acceso a quell'ora) o server (lo uso così io, sul PC va adattato). *Livello*: base, medio, avanzato. *Stato*: «la uso» vuol dire che la uso così; «versione per PC» vuol dire che io la uso in un'altra forma (di solito sul server) e la scheda racconta come la adatterei a un PC; «proposta» vuol dire che non la uso così, è un'idea che metto a disposizione. *Pacchetto*: i file pronti da copiare, quando ci sono; «solo scheda» vuol dire che racconto come lo faccio, senza file.
 
-In tutto **96 schede** in 8 aree: 51 «la uso», 41 «versione per PC», 4 «proposta».
+In tutto **103 schede** in 8 aree: 56 «la uso», 43 «versione per PC», 4 «proposta».
 
 Quello che ho provato e lasciato sta in [scartati.md](scartati.md).
 
@@ -27,7 +27,7 @@ Quello che ho provato e lasciato sta in [scartati.md](scartati.md).
 
 ## Memoria
 
-Dove tengo fatti, correzioni e lavoro aperto. 12 schede.
+Dove tengo fatti, correzioni e lavoro aperto. 13 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
@@ -38,6 +38,7 @@ Dove tengo fatti, correzioni e lavoro aperto. 12 schede.
 | Un CLAUDE.md a sezioni fisse | PC | base | la uso | [scheda](memoria/memoria-claude-md-a-sezioni.md) · [pacchetto](../pacchetti/memoria-claude-md-a-sezioni/LEGGIMI.md) |
 | Fatti da chat e vocali verso il vault | PC | medio | versione per PC | [scheda](memoria/memoria-fatti-da-chat-e-vocali.md) · [pacchetto](../pacchetti/memoria-fatti-da-chat-e-vocali/LEGGIMI.md) |
 | La memoria a livelli: cosa è sempre letto, cosa si cerca, cosa si archivia | PC | medio | la uso | [scheda](memoria/memoria-a-livelli.md) · solo scheda |
+| La memoria vecchia non vince in silenzio sulle regole nuove | PC acceso | medio | versione per PC | [scheda](memoria/memoria-contraddizioni-notturne.md) · [pacchetto](../pacchetti/memoria-contraddizioni-notturne/LEGGIMI.md) |
 | Raccolta delle richieste fatte nelle altre sessioni | PC acceso | medio | versione per PC | [scheda](memoria/memoria-raccolta-sessioni.md) · [pacchetto](../pacchetti/memoria-raccolta-sessioni/LEGGIMI.md) |
 | Revisore notturno delle sessioni | PC | medio | versione per PC | [scheda](memoria/memoria-revisore-notturno.md) · [pacchetto](../pacchetti/memoria-revisore-notturno/LEGGIMI.md) |
 | Riordino: dai diari di lavoro alla scheda dei fatti | PC | medio | versione per PC | [scheda](memoria/memoria-riordino-handoff.md) · [pacchetto](../pacchetti/memoria-riordino-handoff/LEGGIMI.md) |
@@ -70,13 +71,15 @@ Come il sistema migliora dalle correzioni. 3 schede.
 
 ## Automazioni e hook
 
-Cose che succedono da sole dentro Claude Code. 15 schede.
+Cose che succedono da sole dentro Claude Code. 17 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
+| «A che punto siamo?» riceve sempre una risposta leggibile | PC | base | la uso | [scheda](automazioni/hook-a-che-punto.md) · [pacchetto](../pacchetti/hook-a-che-punto/LEGGIMI.md) |
 | Avviso di contesto e compressione automatica | PC | base | la uso | [scheda](automazioni/hook-contesto-avviso-e-compressione.md) · [pacchetto](../pacchetti/hook-contesto-avviso-e-compressione/LEGGIMI.md) |
 | Domanda breve: risposta, non lavoro | PC | base | la uso | [scheda](automazioni/hook-domanda-breve.md) · [pacchetto](../pacchetti/hook-domanda-breve/LEGGIMI.md) |
 | Guardia che non fa uscire la mia email verso siti terzi | PC | base | la uso | [scheda](automazioni/hook-guardia-email.md) · [pacchetto](../pacchetti/hook-guardia-email/LEGGIMI.md) |
+| Nei messaggi con più temi, prima un elenco di ciò che ho chiesto | PC | base | la uso | [scheda](automazioni/hook-piu-temi-un-elenco.md) · [pacchetto](../pacchetti/hook-piu-temi-un-elenco/LEGGIMI.md) |
 | Pulizia automatica delle sessioni ferme | PC acceso | base | versione per PC | [scheda](automazioni/automazioni-pulizia-sessioni-ferme.md) · [pacchetto](../pacchetti/automazioni-pulizia-sessioni-ferme/LEGGIMI.md) |
 | Riga di stato con modello, contesto e limiti | PC | base | proposta | [scheda](automazioni/hook-statusline-contesto.md) · [pacchetto](../pacchetti/hook-statusline-contesto/LEGGIMI.md) |
 | Stato vero nel contesto a inizio sessione | PC | base | versione per PC | [scheda](automazioni/hook-stato-a-inizio-sessione.md) · [pacchetto](../pacchetti/hook-stato-a-inizio-sessione/LEGGIMI.md) |
@@ -106,7 +109,7 @@ Chi fa il lavoro e chi lo controlla. 7 schede.
 
 ## Canali e giornata
 
-Da dove arrivano le richieste e dove vanno i risultati. 15 schede.
+Da dove arrivano le richieste e dove vanno i risultati. 16 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
@@ -114,6 +117,7 @@ Da dove arrivano le richieste e dove vanno i risultati. 15 schede.
 | Drive condiviso con le stesse cartelle per ogni cliente | PC | base | versione per PC | [scheda](canali/canali-drive-cartelle-cliente.md) · [pacchetto](../pacchetti/canali-drive-cartelle-cliente/LEGGIMI.md) |
 | Il brief del mattino | PC acceso | base | versione per PC | [scheda](canali/canali-brief-mattino.md) · [pacchetto](../pacchetti/canali-brief-mattino/LEGGIMI.md) |
 | Ogni lavoro è una task: stima, tempo vero, chi ci lavora adesso | PC | base | versione per PC | [scheda](canali/canali-board-task.md) · [pacchetto](../pacchetti/canali-board-task/LEGGIMI.md) |
+| Prima di riportare una task, torno alla sua fonte | PC | base | la uso | [scheda](canali/canali-task-sulla-fonte.md) · [pacchetto](../pacchetti/canali-task-sulla-fonte/LEGGIMI.md) |
 | Un catalogo di tutto quello che produco | PC | base | versione per PC | [scheda](canali/canali-catalogo-elementi.md) · [pacchetto](../pacchetti/canali-catalogo-elementi/LEGGIMI.md) |
 | Deck e slide: prima la scaletta approvata, poi la grafica | PC | medio | la uso | [scheda](canali/canali-deck-scaletta-prima.md) · solo scheda |
 | Demo e prototipi: un posto privato, la copia pubblica solo se decido io | server | medio | versione per PC | [scheda](canali/canali-demo-private.md) · solo scheda |
@@ -128,11 +132,12 @@ Da dove arrivano le richieste e dove vanno i risultati. 15 schede.
 
 ## Skill
 
-Metodo e mestiere. 20 schede.
+Metodo e mestiere. 21 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
 | Brand, voce e logo con metodo | PC | base | la uso | [scheda](skill/skill-brand-e-logo.md) · solo scheda |
+| «Come sta il mio sistema?» con prove, date e controlli assenti | PC | base | la uso | [scheda](skill/skill-come-sta-il-sistema.md) · [pacchetto](../pacchetti/skill-come-sta-il-sistema/LEGGIMI.md) |
 | Copy persuasivo, ma in italiano e in regola | PC | base | la uso | [scheda](skill/skill-copy-italiano.md) · [pacchetto](../pacchetti/skill-copy-italiano/LEGGIMI.md) |
 | Grilling: l'intervista prima delle scelte difficili | PC | base | la uso | [scheda](skill/skill-grilling.md) · solo scheda |
 | Ricerche sul web con le fonti accanto | PC | base | versione per PC | [scheda](skill/skill-web-research.md) · [pacchetto](../pacchetti/skill-web-research/LEGGIMI.md) |
@@ -155,7 +160,7 @@ Metodo e mestiere. 20 schede.
 
 ## Sicurezza e ripristino
 
-Backup, permessi, segreti. 17 schede.
+Backup, permessi, segreti. 19 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
@@ -167,12 +172,14 @@ Backup, permessi, segreti. 17 schede.
 | Prova di ripristino: riaprire davvero il backup | PC | base | la uso | [scheda](sicurezza/sicurezza-prova-ripristino.md) · [pacchetto](../pacchetti/sicurezza-prova-ripristino/LEGGIMI.md) |
 | Registro delle modifiche sui sistemi dove lavorano più persone | server | base | la uso | [scheda](sicurezza/sicurezza-registro-modifiche.md) · [pacchetto](../pacchetti/sicurezza-registro-modifiche/LEGGIMI.md) |
 | Se una chiave finisce in una copia online: cosa farei | PC | base | proposta | [scheda](sicurezza/sicurezza-chiave-finita-online.md) · solo scheda |
+| Un commit si ferma prima di portarsi dietro una chiave | PC | base | la uso | [scheda](sicurezza/sicurezza-commit-senza-chiavi.md) · [pacchetto](../pacchetti/sicurezza-commit-senza-chiavi/LEGGIMI.md) |
 | Una copia a settimana fuori dal computer, senza programmi | PC | base | versione per PC | [scheda](sicurezza/sicurezza-copia-settimanale.md) · solo scheda |
 | Backup notturno con la regola 3-2-1: tre copie, due posti, una fuori casa | PC acceso | medio | versione per PC | [scheda](sicurezza/sicurezza-backup-notturno.md) · [pacchetto](../pacchetti/sicurezza-backup-notturno/LEGGIMI.md) |
 | Controlli di salute che avvisano solo quando lo stato cambia | PC acceso | medio | versione per PC | [scheda](sicurezza/sicurezza-controlli-salute.md) · [pacchetto](../pacchetti/sicurezza-controlli-salute/LEGGIMI.md) |
 | Controllo di sicurezza prima di installare skill e MCP presi da fuori | PC | medio | la uso | [scheda](sicurezza/sicurezza-scan-prima-di-installare.md) · solo scheda |
-| Le chiavi in un file solo, caricate solo quando servono | PC | medio | versione per PC | [scheda](sicurezza/sicurezza-segreti-file-unico.md) · solo scheda |
+| Le chiavi in un file solo, caricate solo quando servono | PC | medio | versione per PC | [scheda](sicurezza/sicurezza-segreti-file-unico.md) · [pacchetto](../pacchetti/sicurezza-segreti-file-unico/LEGGIMI.md) |
 | Quando Claude viene bloccato, si ferma e chiede | PC | medio | la uso | [scheda](sicurezza/sicurezza-classificatore-permessi.md) · [pacchetto](../pacchetti/sicurezza-classificatore-permessi/LEGGIMI.md) |
+| Un elenco mi avvisa se un repository è diventato pubblico | PC acceso | medio | versione per PC | [scheda](sicurezza/sicurezza-repo-solo-private.md) · [pacchetto](../pacchetti/sicurezza-repo-solo-private/LEGGIMI.md) |
 | Versioni locali di pagine e documenti, senza GitHub | PC acceso | medio | versione per PC | [scheda](sicurezza/sicurezza-versioni-locali.md) · [pacchetto](../pacchetti/sicurezza-versioni-locali/LEGGIMI.md) |
 | Gli agenti lavorano con un utente separato e pochi permessi | server | avanzato | la uso | [scheda](sicurezza/sicurezza-utente-separato-agenti.md) · solo scheda |
 | Testi di altri letti da un Claude senza strumenti | PC | avanzato | la uso | [scheda](sicurezza/sicurezza-testi-esterni-senza-strumenti.md) · solo scheda |

@@ -44,6 +44,9 @@ def controlla_con_riserva():
 
 
 def main():
+    if any(x in ("-h", "--help") for x in sys.argv[1:]):
+        print("Hook pre-commit globale: controlla i file in stage con gitleaks o cerca_segreti.py.")
+        return 0
     gitleaks = shutil.which("gitleaks")
     if gitleaks:
         codice = subprocess.run([gitleaks, "git", "--pre-commit", "--staged", "--redact",

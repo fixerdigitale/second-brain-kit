@@ -17,6 +17,7 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 
 ## Memoria
 - `memoria-a-livelli` (PC, medio, T1): La memoria a livelli: cosa è sempre letto, cosa si cerca, cosa si archivia — senza pacchetto (nessuno: solo idea)
+- `memoria-contraddizioni-notturne` (PC acceso, medio, T1): La memoria vecchia non vince in silenzio sulle regole nuove
 - `memoria-fatti-da-chat-e-vocali` (PC, medio, T1): Fatti da chat e vocali verso il vault
 - `memoria-fatti-vs-correzioni` (PC, base, T0): Fatti nel vault, correzioni nella memoria
 - `memoria-raccolta-sessioni` (PC acceso, medio, T1): Raccolta delle richieste fatte nelle altre sessioni
@@ -56,6 +57,7 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `skill-arena` (PC, avanzato, T2): Arena: tante versioni di Claude in gara sullo stesso compito — senza pacchetto (nessuno: skill di terzi dalla fonte)
 - `skill-book-to-skill` (PC, medio, T1): Da un libro a una skill — senza pacchetto (nessuno: skill di terzi dalla fonte)
 - `skill-brand-e-logo` (PC, base, T0): Brand, voce e logo con metodo — senza pacchetto (nessuno: skill di terzi dalla fonte)
+- `skill-come-sta-il-sistema` (PC, base, T0): «Come sta il mio sistema?» con prove, date e controlli assenti
 - `skill-copy-italiano` (PC, base, T0): Copy persuasivo, ma in italiano e in regola
 - `skill-design-dodici` (PC, medio, T1): Le 12 skill di design e il brief che le nomina tutte
 - `skill-media` (PC, medio, T1): Immagini, video e voce: cosa uso e quanto costa
@@ -79,6 +81,8 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `automazioni-ok-dal-telefono` (PC acceso, avanzato, T2): Il lavoro lungo chiede l'ok sul telefono e riparte da solo
 - `automazioni-pulizia-sessioni-ferme` (PC acceso, base, T0): Pulizia automatica delle sessioni ferme
 - `automazioni-semaforo-consumi` (PC acceso, medio, T1): Semaforo dei consumi: i lavori lunghi si fermano da soli
+- `hook-a-che-punto` (PC, base, T0): «A che punto siamo?» riceve sempre una risposta leggibile
+- `hook-piu-temi-un-elenco` (PC, base, T0): Nei messaggi con più temi, prima un elenco di ciò che ho chiesto
 - `hook-suono-fine-lavoro` (PC, base, T0): Suono quando Claude ha finito o aspetta me
 - `hook-tempo-per-task` (PC, medio, T1): Tempo per task, contato dagli hook
 - `canali-brief-mattino` (PC acceso, base, T0): Il brief del mattino
@@ -94,6 +98,7 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `canali-pannello-di-controllo` (server, avanzato, T3): Il mio pannello di controllo: cinque domande, un posto solo — senza pacchetto (nessuno: solo idea)
 - `canali-report-pagine` (PC, base, T0): Come consegno pagine e report
 - `canali-slack-tempo-reale` (server, avanzato, T3): Slack e WhatsApp a eventi, non a orario — senza pacchetto (nessuno: solo idea)
+- `canali-task-sulla-fonte` (PC, base, T0): Prima di riportare una task, torno alla sua fonte
 - `canali-whatsapp-assistente` (server, avanzato, T3): WhatsApp con il mio assistente, anche a vocali — senza pacchetto (nessuno: solo idea)
 
 ## Sicurezza e ripristino
@@ -103,6 +108,7 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `sicurezza-backup-notturno` (PC acceso, medio, T1): Backup notturno con la regola 3-2-1: tre copie, due posti, una fuori casa
 - `sicurezza-chiave-finita-online` (PC, base, T0): Se una chiave finisce in una copia online: cosa farei — senza pacchetto (nessuno: solo idea)
 - `sicurezza-classificatore-permessi` (PC, medio, T1): Quando Claude viene bloccato, si ferma e chiede
+- `sicurezza-commit-senza-chiavi` (PC, base, T0): Un commit si ferma prima di portarsi dietro una chiave
 - `sicurezza-controlli-salute` (PC acceso, medio, T1): Controlli di salute che avvisano solo quando lo stato cambia
 - `sicurezza-copia-settimanale` (PC, base, T0): Una copia a settimana fuori dal computer, senza programmi — senza pacchetto (nessuno: solo idea)
 - `sicurezza-copie-datate` (PC, base, T0): Copia datata prima di toccare un file importante
@@ -111,8 +117,9 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `sicurezza-produzione-come-base` (PC, base, T0): Prima di modificare, parto da quello che è online — senza pacchetto (nessuno: solo idea)
 - `sicurezza-prova-ripristino` (PC, base, T0): Prova di ripristino: riaprire davvero il backup
 - `sicurezza-registro-modifiche` (server, base, T3): Registro delle modifiche sui sistemi dove lavorano più persone
+- `sicurezza-repo-solo-private` (PC acceso, medio, T1): Un elenco mi avvisa se un repository è diventato pubblico
 - `sicurezza-scan-prima-di-installare` (PC, medio, T1): Controllo di sicurezza prima di installare skill e MCP presi da fuori — senza pacchetto (nessuno: solo idea)
-- `sicurezza-segreti-file-unico` (PC, medio, T1): Le chiavi in un file solo, caricate solo quando servono — senza pacchetto (nessuno: solo idea)
+- `sicurezza-segreti-file-unico` (PC, medio, T1): Le chiavi in un file solo, caricate solo quando servono
 - `sicurezza-testi-esterni-senza-strumenti` (PC, avanzato, T2): Testi di altri letti da un Claude senza strumenti — senza pacchetto (nessuno: solo idea)
 - `sicurezza-utente-separato-agenti` (server, avanzato, T3): Gli agenti lavorano con un utente separato e pochi permessi — senza pacchetto (nessuno: solo idea)
 - `sicurezza-versioni-locali` (PC acceso, medio, T1): Versioni locali di pagine e documenti, senza GitHub
