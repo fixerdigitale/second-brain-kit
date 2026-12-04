@@ -79,6 +79,14 @@ Le altre strade (zip, solo catalogo) e i dettagli per Mac, Windows e Linux sono 
 - **Se hai già qualche file e un CLAUDE.md.** Ti mostra dove il sistema perde pezzi (memoria, correzioni, backup) e ti propone i passi più piccoli per chiuderli.
 - **Se hai già un vault, skill tue, hook e agenti.** Lo studia area per area e ti parla da pari. Probabilmente in qualche punto il tuo sistema è migliore del mio: il catalogo ti serve più come confronto che come lista da installare.
 
+### Dal brain personale a quello della squadra
+
+Il brain dell'azienda vive in un account, repository privato, server o cartella dell'azienda.
+Procedure, clienti e soluzioni diventano condivisi; stile personale e cose private restano alla persona.
+Ogni nota condivisa dice chi può vederla, e la ricerca applica quel confine.
+Il passaggio si prova con una seconda persona che lavora una settimana solo dal brain comune.
+La scheda e i modelli sono in [Il brain della squadra resta all'azienda](catalogo/memoria/memoria-brain-di-squadra.md).
+
 Il livello non te lo chiede: lo legge dai file, area per area. Puoi essere avanzato sulla memoria e a zero sul backup, ed è normale.
 
 ## Hai già un tuo sistema? 10 cose meno ovvie

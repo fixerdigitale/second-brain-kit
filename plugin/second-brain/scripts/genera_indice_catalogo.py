@@ -190,6 +190,7 @@ SEGNI = {
     "memoria-raccolta-sessioni": "un riepilogo periodico delle sessioni passate (file datati generati da uno script)",
     "memoria-revisore-notturno": "un giro programmato (cron, timer, Utilita' di pianificazione) che rilegge le sessioni",
     "memoria-fatti-da-chat-e-vocali": "esportazioni di chat o trascrizioni di vocali portate nel vault",
+    "memoria-brain-di-squadra": "un repository privato o cartella aziendale con CLAUDE.md condiviso, regole base, schede cliente, procedure, visibilita' e registro modifiche",
     "ricerca-qmd-sul-pc": "QMD o un'altra ricerca per significato installata (server MCP di ricerca nelle note)",
     "ricerca-basic-memory": "Basic Memory fra i server MCP",
     "ricerca-archivio-soluzioni": "una cartella soluzioni/ o simile con problemi risolti e la loro causa",

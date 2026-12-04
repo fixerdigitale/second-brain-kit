@@ -79,6 +79,14 @@ Other ways in (zip, catalog only) and the details for Mac, Windows and Linux are
 - **If you already have some files and a CLAUDE.md.** It shows you where your setup is leaking (memory, corrections, backups) and suggests the smallest steps to close the gaps.
 - **If you already have a vault, your own skills, hooks and agents.** It goes through your setup area by area and talks to you as a peer. Your system is probably better than mine in places: for you the catalog works more as a comparison than as a list of things to install.
 
+### From a personal brain to a team brain
+
+The company brain lives in a company-owned account, private repository, server or shared folder.
+Procedures, clients and solutions become shared; personal style and private matters stay with the person.
+Every shared note says who can see it, and search applies that boundary.
+Test the handover with a second person working for one week from the shared brain alone.
+The card and templates are in [The team's brain belongs to the company](catalog/memoria/memoria-brain-di-squadra.md).
+
 It doesn't ask for your level: it reads it from your files, area by area. You can be advanced on memory and at zero on backups, and that's normal.
 
 ## Already have a setup? 10 least obvious things
