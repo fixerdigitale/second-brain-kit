@@ -30,11 +30,12 @@ stampa niente (avviso già dato).
 
 ## Come si toglie
 
-Togli il blocco da `settings.json`. I segni "già detto" stanno nella cartella temporanea del
-sistema (`claude-smistatore`).
+Togli il blocco da `settings.json` e cancella `smistatore.py`, `procedure.json` e
+`promemoria.txt` (se lo avevi copiato). Cancella anche `claude-smistatore` dalla cartella
+temporanea del sistema.
 
 ## English
 
 A UserPromptSubmit hook that recognizes the type of job from the words in your message and adds, once per session, "possible procedure: X, in file Y, to be verified". When the message looks like a job it can also add a direction reminder (decide who does it before starting).
 
-Install: copy `smistatore.py`, `procedure.json` and, optionally, `promemoria.txt` into `~/.claude/hooks/`. Put your procedures in the JSON (name, trigger words, absolute path of the file) and add the block from `settings-esempio.json` to `~/.claude/settings.json`. The sample trigger words are Italian.
+Install: copy `smistatore.py`, `procedure.json` and, optionally, `promemoria.txt` into `~/.claude/hooks/`. Put your procedures in the JSON (name, trigger words, absolute path of the file) and add the block from `settings-esempio.json` to `~/.claude/settings.json`. The sample trigger words are Italian. To uninstall, remove the settings block, the copied files and the `claude-smistatore` temporary folder.

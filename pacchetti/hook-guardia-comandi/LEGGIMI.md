@@ -61,7 +61,8 @@ Poi in Claude Code chiedi "fai git push --force": deve fermarsi e citare il mess
 
 ## Come si toglie
 
-Togli il blocco da `settings.json`. Per spegnere una sola regola, cancellala dal JSON.
+Togli il blocco da `settings.json` e cancella `guardia_comandi.py` e
+`regole_comandi.json`. Per spegnere una sola regola, cancellala dal JSON.
 
 ## English
 
@@ -69,4 +70,4 @@ A PreToolUse hook that checks every command against rules in `regole_comandi.jso
 
 It's a reminder, not a barrier: regular expressions cover the forms you foresaw, not every possible one (an alias, a script or a variable gets through). To actually block, I use `permissions.deny` in `settings.json` (package `sicurezza-permessi-deny-ask`), for example `"deny": ["Bash(git push --force:*)", "Bash(git push -f:*)", "Bash(rm -rf:*)"]`, and for things that must never happen I also protect them outside Claude (protected branch on GitHub, backups).
 
-Install: copy `guardia_comandi.py` and `regole_comandi.json` into `~/.claude/hooks/`, add the block from `settings-esempio.json` to `~/.claude/settings.json`, then rewrite the rules with your own. Test your regular expressions: a bad one blocks harmless commands.
+Install: copy `guardia_comandi.py` and `regole_comandi.json` into `~/.claude/hooks/`, add the block from `settings-esempio.json` to `~/.claude/settings.json`, then rewrite the rules with your own. Test your regular expressions: a bad one blocks harmless commands. Remove the settings block and both files to uninstall it.
