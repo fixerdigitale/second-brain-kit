@@ -134,6 +134,7 @@ SEGNI = {
     "hook-smistatore-procedure": "un hook UserPromptSubmit che abbina le parole del messaggio a procedure o skill da aprire",
     "hook-tempo-per-task": "hook UserPromptSubmit, PostToolUse e Stop che registrano task, orari o minuti in un file o in una board",
     "canali-board-task": "un TASK.md, board o file simile con stato, stima, tempo vero, responsabile e fonte per ogni lavoro",
+    "canali-task-sulla-fonte": "una skill o procedura che verifica le task sulla fonte e fa un giro periodico delle ferme con le scelte riprendo, parcheggio o chiudo con prova",
     "canali-brief-mattino": "una skill o un'attivita' pianificata che crea ogni mattina un brief con priorita', persone in attesa, ritardi e decisioni",
     "canali-catalogo-elementi": "un ELEMENTI.md, catalogo o indice delle consegne con progetto e distinzione interno / esterno",
     "canali-connettore-telefono": "un server MCP o connettore che espone memoria e sessioni da una macchina sempre accesa; oppure chiedi: dal telefono puoi interrogare la tua memoria e avviare lavori sul tuo sistema?",
