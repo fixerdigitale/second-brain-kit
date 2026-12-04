@@ -20,10 +20,14 @@ adatta a chi c'è davanti:
 4. **Rendilo ripetibile** (5-10 min): il pezzo minimo perché domani non serva rispiegare.
 5. **Mappa** (5-8 min): `second-brain/MAPPA.md` e `.html`, con cosa funziona già, le 8 aree, cosa
    perderesti se domani perdi il PC, una prova di ripristino vera del backup.
-6. **Piano** (3-5 min): al massimo 3 passi dal catalogo, in ordine fisso: non perdere, non
-   rispiegare, non rifare, delegare.
+6. **Piano** (3-5 min): tutti i miglioramenti del catalogo adatti a te, in ordine fisso (non
+   perdere, non rispiegare, non rifare, delegare), con «inizia da qui» sui primi tre; poi cosa hai
+   già, cosa puoi migliorare e cosa non serve adesso, con il perché.
 7. **Passi scelti**: una missione alla volta, fino a 15 minuti ciascuna.
 8. **Rimisura** dopo 14 giorni: stesse misure, confronto, pulizia.
+
+Se hai già un tuo setup: `/second-brain:onboarding confronta` salta l'esercizio iniziale e ti fa il
+confronto scheda per scheda.
 
 Il primo giorno sono 30-45 minuti fino al piano, di solito in 2-3 sedute. Si riprende con
 «riprendiamo». In ogni momento: `salta`, `più piano`, `più veloce`, `fermati`.
@@ -67,9 +71,9 @@ Il primo giorno sono 30-45 minuti fino al piano, di solito in 2-3 sedute. Si rip
 |---|---|
 | `skills/onboarding/` | la regia: fasi, stato, ripresa, rimisura. Con `patto.md`, `criteri-aree.md`, `tono.md` |
 | `skills/primo-risultato/` | il primo risultato secondo chi c'è davanti, con la misura |
-| `skills/piano-upgrade/` | filtra il catalogo e scrive il PIANO (massimo 3 passi) |
+| `skills/piano-upgrade/` | dà un'etichetta a ogni scheda e scrive il PIANO con tutti i miglioramenti adatti, in ordine |
 | `skills/installa/` | esegue le missioni, una alla volta, idempotenti |
-| `skills/mappa-vault/` | per chi ha già un vault: mappa in sola lettura, poi al massimo 3 proposte |
+| `skills/mappa-vault/` | per chi ha già un vault: mappa in sola lettura, poi tutti i miglioramenti adatti |
 | `skills/salva-in-memoria/` | scrive fatti e correzioni, anche dentro un vault che c'è già |
 | `skills/aiuto/`, `contro-parere/`, `buone-maniere/`, `soluzioni/`, `definisci-pipeline/`, `smistamento/`, `google-account/`, `aggiorna/` | le skill del kit 1.0, aggiornate |
 | `agents/studia.md`, `agents/revisore.md` | sola lettura e controllo di MAPPA e PIANO |
@@ -146,9 +150,11 @@ that adapts to you: an agreement (2 min), a quick look (names and counts only, p
 "what's a task you do often that weighs on you?"), a **first real result** in 10-15 minutes (your task
 done together, or a defect found and fixed if you already have a system, or a targeted clean-up of
 your vault), making it repeatable, a **map** of what you have (with a real restore test of your
-backup), a **plan** of at most 3 steps from the catalogue in a fixed order (don't lose, don't
-re-explain, don't redo, delegate), the chosen steps one at a time, and a **re-measure** after 14
-days. Claude answers in the language you write in (Italian or English). At any time: `skip`,
+backup), a **plan** with every improvement from the catalogue that fits you, in a fixed order (don't lose,
+don't re-explain, don't redo, delegate) and with where to start, the chosen steps one at a time, and a **re-measure** after 14
+days. Already have your own setup? `/second-brain:onboarding compare` skips the first exercise and
+compares your setup with the catalogue card by card. Claude answers in the language you write in
+(Italian or English). At any time: `skip`,
 `slower`, `faster`, `stop`.
 
 **Install.** `/plugin marketplace add fixerdigitale/second-brain-kit`, then

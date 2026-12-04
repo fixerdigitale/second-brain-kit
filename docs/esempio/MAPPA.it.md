@@ -30,7 +30,7 @@
 | Automazioni e canali | ⚪️ non serve adesso | lavori da un solo computer |
 | Sicurezza e ripristino | 🔴 manca | 2 conflitti di sincronizzazione, copia mai provata |
 
-## Dove si inceppa (in ordine di costo di un errore, al massimo 3)
+## Dove si inceppa (in ordine di costo di un errore: i primi 3 per esteso, gli altri in una riga)
 1. **Non hai** una copia del vault provata. **Significa che** 11 mesi di note dipendono da un solo servizio di sincronizzazione, e 2 copie in conflitto dicono che è già scivolato. **Potresti** riaprire una volta la copia della settimana scorsa **perché** ci vogliono 10 minuti e «probabilmente al sicuro» diventa «provato in una data». (scheda: [Prova di ripristino](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalogo/sicurezza/sicurezza-prova-ripristino.md))
 2. **Non hai** un posto per le correzioni. **Significa che** ripeti a Claude le stesse 2-3 istruzioni, circa 15 minuti a settimana (stima). **Potresti** tenere un file per correzione con Perché e Come **perché** ognuna si scrive una volta sola. (scheda: [File di correzione](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalogo/memoria/memoria-feedback-why-how.md))
 3. **Non hai** un indice che arrivi alla maggior parte delle note. **Significa che** 126 note non hanno nessun link che punta a loro, e Claude le trova di rado. **Potresti** tenere un indice compatto **perché** si legge all'inizio di ogni sessione. (scheda: [Indice compatto](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalogo/memoria/memoria-indice-e-regole-doro.md))

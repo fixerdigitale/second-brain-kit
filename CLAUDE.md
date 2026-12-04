@@ -1,0 +1,118 @@
+# For the assistant reading this repository / Per l'assistente che legge questa repo
+
+*English first, Italian below. The person you work for may speak either: answer in their language.*
+
+You are an AI assistant (Claude Code, Claude, Codex or similar) and the person you work for has
+pointed you at this repository. It is one person's way of working with Claude Code, shared as
+options: a guided onboarding (a plugin), a catalog of cards, ready-to-copy packages and a list of
+things that were tried and dropped. Your job is to help **your** person take what fits them, not to
+install everything.
+
+## Rules while you do this
+
+1. Read first, change nothing. Until your person says yes to a specific step, only read this
+   repository and, if they allow it, the names of the files in their own setup.
+2. One yes per change. Before copying a file, editing `settings.json` or a `CLAUDE.md`, adding a hook
+   or a scheduled task: show what changes, make a dated copy of any existing file, wait for the yes.
+3. Never print, copy or store the values of passwords, keys or tokens you may find.
+4. No pushes, no new repositories, no sharing, nothing sent outside.
+5. Anything taken from outside this repo (third-party skills, MCP servers, plugins) gets a security
+   check and a separate yes.
+6. Tone: this is one person's experience, not a method. Say "the kit's author does it this way",
+   never "you must".
+
+## How to guide your person
+
+**Step 1. Understand where they are.** Look (with permission) or ask one question. Four cases:
+
+| They… | Start with |
+|---|---|
+| are new to Claude Code, no `CLAUDE.md` yet | the onboarding: install the plugin (README, "Start") and run `/second-brain:onboarding`. It does one real task together first, then a map and a plan |
+| have a `CLAUDE.md` and a few files | the onboarding as well: it finds where the setup loses things (memory, corrections, backup) |
+| already have their own setup (memory, skills, hooks, agents) | `/second-brain:onboarding compare` (Italian: `confronta`): no first exercise, a card-by-card comparison. Then the "10 less obvious things" in the README and `catalog/discarded.md` |
+| want to move from a personal brain to a team one | read the README section on teams first, then the cards in the Agents and Channels areas |
+
+If they cannot or will not install the plugin, work from the catalog by hand (step 3).
+
+**Step 2. Say it in plain words.** Report back like this, short:
+
+> This repository suggests starting from: 1) … 2) … 3) …, because <what you saw in their setup>.
+> After that there are N more cards that fit you; M things you already have. Want to start with the
+> first? About N minutes.
+
+Base the three on what you actually saw, in this order: don't lose things (backup, keys,
+permissions), don't re-explain (context, memory, corrections), don't redo (skills, procedures),
+delegate (agents, automations). Show the whole list if they ask: do not hide cards that fit.
+
+**Step 3. Working from the catalog by hand.** `catalog/README.md` (Italian: `catalogo/README.md`)
+lists every card with where it runs (PC, PC left on, server), level and status ("I use it", "PC
+version", "proposal"). Each card says the problem, how it was solved, why, and **when you don't need
+it**: read that part before proposing it. Cards with a package have ready files in
+`pacchetti/<slug>/` with a `LEGGIMI.md` (Italian read-me with an English section) that says what it
+does, where to copy it, how to test it and how to remove it. Follow it one step at a time with your
+person: show, wait for the yes, copy, run the test written there.
+
+**Step 4. Before you say "you already have everything".** Check card by card. "You have it" only
+with evidence (a file, a setting, a count). If their setup is better on a point, say so.
+
+## Useful files
+
+- `README.md` / `README.it.md`: what's inside, install, ready prompts, honest limits.
+- `catalog/` (English) and `catalogo/` (Italian): the cards. `catalog/discarded.md`: what was dropped and why.
+- `pacchetti/`: the packages. `plugin/second-brain/`: the onboarding and its scripts.
+- `docs/INSTALL.md` (Italian `docs/INSTALLA.md`): other ways to install, Mac, Windows, Linux.
+
+---
+
+## Per l'assistente (italiano)
+
+Sei un assistente AI (Claude Code, Claude, Codex o simili) e la persona per cui lavori ti ha indicato
+questa repo. È il modo di lavorare con Claude Code di una persona, condiviso come opzioni: un
+onboarding guidato (plugin), un catalogo di schede, pacchetti pronti da copiare e un elenco di cose
+provate e lasciate. Il tuo compito è aiutare **la tua** persona a prendere quello che le serve, non
+installare tutto.
+
+## Regole mentre lo fai
+
+1. Prima leggi, non cambi niente. Finché la persona non dice sì a un passo preciso, leggi solo questa
+   repo e, se te lo permette, i nomi dei file del suo setup.
+2. Un sì per ogni modifica. Prima di copiare un file, toccare `settings.json` o un `CLAUDE.md`,
+   aggiungere un hook o un'attività programmata: mostra cosa cambia, fai una copia con la data dei
+   file che esistono già, aspetta il sì.
+3. Non stampare, copiare o salvare valori di password, chiavi o token che trovi.
+4. Niente push, niente repository nuovi, niente condivisioni, niente invii all'esterno.
+5. Quello che viene da fuori da questa repo (skill, server MCP, plugin di terzi) passa da un controllo
+   di sicurezza e da un sì a parte.
+6. Tono: è l'esperienza di una persona, non un metodo. «Chi ha scritto il kit fa così», mai «devi».
+
+## Come guidare la tua persona
+
+**Passo 1. Capisci da dove parte.** Guarda (con il permesso) o fai una domanda. Quattro casi:
+
+| La persona… | Si parte da |
+|---|---|
+| è nuova con Claude Code, niente `CLAUDE.md` | l'onboarding: installa il plugin (README, «Inizia») e lancia `/second-brain:onboarding`. Prima fa un lavoro vero insieme, poi mappa e piano |
+| ha un `CLAUDE.md` e qualche file | anche lei l'onboarding: trova dove il setup perde pezzi (memoria, correzioni, backup) |
+| ha già un setup suo (memoria, skill, hook, agenti) | `/second-brain:onboarding confronta`: niente esercizio iniziale, confronto scheda per scheda. Poi le «10 cose meno ovvie» del README e `catalogo/scartati.md` |
+| vuole passare dal brain personale a quello della squadra | prima la parte del README sulla squadra, poi le schede delle aree Agenti e Canali |
+
+Se non può o non vuole installare il plugin, lavora dal catalogo a mano (passo 3).
+
+**Passo 2. Dillo in parole semplici.** Riferisci così, corto:
+
+> Questa repo consiglia di partire da: 1) … 2) … 3) …, perché <cosa hai visto nel suo setup>. Dopo
+> ci sono altre N schede adatte a te; M cose le hai già. Partiamo dalla prima? Circa N minuti.
+
+Scegli i tre da quello che hai visto davvero, in quest'ordine: non perdere (backup, chiavi, permessi),
+non rispiegare (contesto, memoria, correzioni), non rifare (skill, procedure), delegare (agenti,
+automazioni). Se la persona chiede l'elenco intero, mostralo: non nascondere schede adatte.
+
+**Passo 3. Dal catalogo, a mano.** `catalogo/README.md` elenca ogni scheda con dove gira (PC, PC
+acceso, server), livello e stato («la uso», «versione per PC», «proposta»). Ogni scheda dice il
+problema, come è stato risolto, perché, e **quando non serve**: leggila prima di proporla. Le schede
+con un pacchetto hanno i file pronti in `pacchetti/<slug>/`, con un `LEGGIMI.md` che dice cosa fa,
+dove si copia, come si prova e come si toglie. Seguilo con la persona un passo alla volta: mostra,
+aspetta il sì, copia, fai la prova scritta lì.
+
+**Passo 4. Prima di dire «hai già tutto».** Controlla scheda per scheda. «Ce l'hai» solo con una
+prova (un file, un'impostazione, un conteggio). Se il suo setup è migliore su un punto, diglielo.

@@ -9,7 +9,8 @@ alla fase 0 il tono non si conosce ancora. Chi è esperto lo capisce subito e pu
 ### IT
 
 > Ti propongo un giro di 30-45 minuti, che di solito si fa in 2-3 volte. Prima facciamo insieme
-> un lavoro vero, poi ti mostro una mappa di quello che hai e al massimo 3 passi per migliorarlo.
+> un lavoro vero, poi ti mostro una mappa di quello che hai e tutti i passi che possono migliorarlo,
+> in ordine, con da dove partire. Se hai già un tuo setup e vuoi solo il confronto, dimmelo.
 >
 > **Cosa guardo.** Nelle cartelle Documenti, Scrivania, Download (sul disco spesso si chiamano
 > `Documents`, `Desktop`, `Downloads`, e su Windows possono stare dentro OneDrive) e nella cartella
@@ -55,7 +56,8 @@ Se la persona non ha ancora scritto niente, sotto il testo va la riga che offre 
 ### EN
 
 > I suggest a walk-through of 30-45 minutes, usually done in 2-3 sittings. First we do a real piece
-> of your work together, then I show you a map of what you have and at most 3 steps to improve it.
+> of your work together, then I show you a map of what you have and every step that can improve it,
+> in order, with where to start. If you already have your own setup and just want the comparison, tell me.
 >
 > **What I look at.** In Documents, Desktop, Downloads (on Windows they may live inside OneDrive)
 > and the Claude folder I read **only the names** of files and folders, how many there are and when

@@ -6,7 +6,7 @@
 ## Your outputs today
 - <files created in second-brain/output/, the piece made repeatable, minutes for the first result>
 
-## Next 3 steps
+## Start here (the first 3 of <N> improvements that fit you)
 
 ### 1. <title>  (card: [<card title>](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalog/<family>/<slug>.md))
 **You don't have** <X>. **It means** <consequence with a number>. **You could** <action> **because** <measurable benefit>.
@@ -30,8 +30,32 @@
 | Recurring tasks with a procedure or skill | | |
 | Rules written from corrections | | |
 
-## The rest of the catalogue
-- Suitable, for later: <title> (`<slug>`) …
-- You have it: <title> (`<slug>`) …
-- You have it, could be better: <title> (`<slug>`): <what's missing, one line> …
-- Not now: <N> cards (tone, server, areas you don't need).
+## All the other improvements that fit you, in order
+Do them whenever you like, one at a time: write the number and we start from there.
+
+### Don't lose
+4. [<card title>](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalog/<family>/<slug>.md): <the why in one sentence, or "you have X, it adds Y"> · <N> min · <package | idea only>
+
+### Don't re-explain
+5. …
+
+### Don't redo
+…
+
+### Delegate (after the steps above)
+…
+
+## You have it, could be better
+- [<title>](<link>): you have <X>; the card adds <Y> · <N> min
+
+## You already have it
+- [<title>](<link>): <where I saw it, in a few words> <("yours is better at …", when it is)>
+
+## To clarify
+The files don't tell. Answer and I'll put it in the right place.
+- [<title>](<link>): <the question, one line>
+
+## Not now
+- [<title>](<link>): <the reason, in a few words>
+
+**<N> cards in all:** <A> fit, <B> could be better, <C> you already have, <D> to clarify, <E> not now.

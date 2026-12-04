@@ -123,7 +123,7 @@ fuori casa vera (GitHub). Prova di ripristino: mai.
    `lavoro/` con `tipo: riunione` nel frontmatter.
 4. «Il backup? C'è GitHub… credo» — ultimo push 19 giorni fa, 64 file non salvati.
 
-## 12. Miglioramenti proposti (massimo 3)
+## 12. Miglioramenti proposti (tutti quelli adatti; i primi 3 per esteso)
 
 1. **Non hai** un backup che parte da solo né una copia separata da Drive → **significa** che gli
    ultimi 19 giorni di lavoro (64 file) esistono solo sul PC e su Drive, che copia anche gli errori e

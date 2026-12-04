@@ -26,7 +26,7 @@
 | Automazioni e canali | | |
 | Sicurezza e ripristino | | |
 
-## Dove si inceppa (in ordine di costo di un errore, al massimo 3)
+## Dove si inceppa (in ordine di costo di un errore: i primi 3 per esteso, gli altri in una riga)
 1. **Non hai** <X>. **Significa che** <conseguenza con un numero>. **Potresti** <azione> **perché** <beneficio misurabile>. (scheda: [<titolo breve>](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalogo/<famiglia>/<slug>.md))
 2. …
 3. …

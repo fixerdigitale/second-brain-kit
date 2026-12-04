@@ -3,11 +3,11 @@ name: mappa-vault
 description: >
   Looks at an existing vault of notes read-only, maps it (structure, numbers, CLAUDE.md, memory,
   skills, agents, MCP, hooks, permissions, backups, daily use), writes what already works, asks
-  where it gets stuck and suggests at most 3 improvements from the catalog. Changes nothing on its
+  where it gets stuck and lists every improvement from the catalog that fits, the first 3 in full. Changes nothing on its
   own. Opened by the onboarding or with /second-brain:mappa-vault. — Guarda in sola lettura un vault
   di note che c'è già, ne disegna la mappa (struttura, numeri, CLAUDE.md, memoria, skill, agenti,
   MCP, hook, permessi, backup, uso quotidiano), scrive cosa funziona già, chiede dove si inceppa e
-  propone al massimo 3 miglioramenti dal catalogo. Da sola non modifica niente. La apre l'onboarding
+  elenca tutti i miglioramenti adatti dal catalogo, i primi 3 per esteso. Da sola non modifica niente. La apre l'onboarding
   o /second-brain:mappa-vault.
 disable-model-invocation: true
 ---
@@ -151,9 +151,12 @@ dalle prove raccolte, non da domande generiche. Scegli fra queste e adattale:
 Se le prove ti danno già la risposta, non chiedere: scrivila come «visto nelle sessioni» e chiedi
 solo se è giusta. Scrivi i problemi **con le parole della persona**, fra virgolette.
 
-### Passo 5 — Al massimo 3 miglioramenti
+### Passo 5 — Tutti i miglioramenti, i primi 3 per esteso
 
-Scegli **solo** da `catalogo.md`, al massimo 3, ordinati per beneficio. Criteri:
+Scegli **solo** da `catalogo.md`. Elenca **tutti** quelli che servono a questa persona, ordinati per
+beneficio: i primi 3 per esteso (forma sotto), gli altri una riga ciascuno («scheda: tu hai X,
+aggiunge Y, ~N min»). Chi ha già un vault deve vedere tutto quello che il catalogo può aggiungere,
+non solo un assaggio. Criteri:
 
 - Ogni proposta parte da un problema che la persona ha detto o che si vede nei dati. Niente
   proposte «perché è bello averlo».
@@ -176,7 +179,7 @@ Se metti un link alla scheda, usa il link GitHub
 inglese) con il titolo della scheda come testo, mai un percorso della cartella del plugin. Le frasi
 della scheda in prima persona dell'autore vanno in terza persona («chi ha scritto il kit…») o via.
 
-Chiudi chiedendo quale vuole provare per primo, o nessuno.
+Chiudi chiedendo quale vuole provare per primo (anche non fra i primi 3), o nessuno.
 
 ### Passo 6 — Salvare la mappa (solo con un sì)
 
@@ -195,7 +198,8 @@ LEGGIMI. Se il pacchetto tocca `settings.json` o `CLAUDE.md`, proponi prima una 
 ## Errori da evitare
 
 - Proporre di rifare le cartelle: il vault resta com'è, si aggiunge solo quello che serve.
-- Più di 3 proposte, o proposte fuori dal catalogo.
+- Tagliare l'elenco a pochi miglioramenti quando ce ne sono altri adatti, o proposte fuori dal
+  catalogo.
 - Domande a raffica: una alla volta, massimo 5.
 - Numeri inventati o stimati spacciati per misurati.
 - Leggere il contenuto delle note personali oltre lo stretto necessario per capire la struttura.

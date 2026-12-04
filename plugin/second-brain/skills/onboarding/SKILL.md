@@ -2,17 +2,21 @@
 name: onboarding
 description: >
   Runs the second brain onboarding: an upgrade for any level, not an installer. Usually between
-  minute 15 and 25 a first real result, then a MAP of what you have, a PLAN of at most 3 steps from
-  the catalog, the chosen missions and a re-measure after 14 days. Use it on /second-
-  brain:onboarding, "start the onboarding", "let's start", "let's resume", or when the start-up hook
-  offers the re-measure and the person says yes. Always resumes from second-
+  minute 15 and 25 a first real result, then a MAP of what you have, a PLAN with every improvement
+  from the catalog that fits (in order, with where to start), the chosen missions and a re-measure
+  after 14 days. For people who already have a setup there is a compare mode (no first exercise,
+  card-by-card comparison). Use it on /second-brain:onboarding, "start the onboarding", "let's
+  start", "let's resume", "compare my setup with the kit", or when the start-up hook offers the
+  re-measure and the person says yes. Always resumes from second-
   brain/.onboarding/stato.json if it exists. — Regia dell'onboarding del second brain: un upgrade
   per qualsiasi livello, non un installatore. Di solito fra il minuto 15 e il 25 un primo risultato
-  vero, poi la MAPPA, un PIANO di al massimo 3 passi dal catalogo, le missioni scelte e la rimisura
-  dopo 14 giorni. Usala con /second-brain:onboarding, «avvia l'onboarding», «iniziamo»,
-  «riprendiamo», oppure quando l'hook di avvio propone la rimisura e la persona dice sì. Riparte
+  vero, poi la MAPPA, un PIANO con tutti i miglioramenti del catalogo adatti (in ordine, con da dove
+  partire), le missioni scelte e la rimisura dopo 14 giorni. Per chi ha già un setup c'è il modo
+  confronto (niente esercizio iniziale, confronto scheda per scheda). Usala con
+  /second-brain:onboarding, «avvia l'onboarding», «iniziamo», «riprendiamo», «confronta il mio
+  setup con il kit», oppure quando l'hook di avvio propone la rimisura e la persona dice sì. Riparte
   sempre da second-brain/.onboarding/stato.json se esiste.
-argument-hint: "[riprendiamo | rimisura | salta | più piano | più veloce]"
+argument-hint: "[riprendiamo | confronta | compare | rimisura | re-measure | salta | più piano | più veloce]"
 ---
 
 # Onboarding del second brain — la regia
@@ -162,8 +166,26 @@ scrive, segui la sua lingua.
      `impronte_aree`: rifai gli esami solo delle aree cambiate.
    - Se `piano.rimisura_dal` è oggi o passato e la persona dice sì → fase 7.
    - Altrimenti riparti dalla fase in `fase`. Le missioni sono idempotenti: rifarle non fa danni.
-4. Se `$ARGUMENTS` contiene `rimisura` → fase 7 (anche prima del giorno 14, dicendo che i numeri
+4. Se `$ARGUMENTS` contiene `rimisura` (EN `re-measure`) → fase 7 (anche prima del giorno 14, dicendo che i numeri
    saranno meno significativi).
+5. Se `$ARGUMENTS` contiene `confronta` (EN `compare`), oppure la persona dice che ha già un suo
+   setup e vuole sapere cosa le manca («confronta il mio setup», «cosa mi manca rispetto al kit»)
+   → **modo confronto** (sotto).
+
+### Modo confronto (per chi ha già un setup)
+
+Chi ha già `CLAUDE.md`, memoria, skill o hook suoi spesso non vuole l'esercizio del primo risultato:
+vuole sapere, scheda per scheda, cosa ha già, cosa può migliorare e cosa gli manca. Il giro è:
+fase 0 (patto, identico) → fase 1 (sguardo; la domanda sul lavoro che pesa diventa facoltativa) →
+fase 4 (studio completo e MAPPA) → fase 5 (PIANO con il confronto su **ogni** scheda, regola «Per chi
+ha già un setup suo» di `piano-upgrade`) → fase 6 (missioni scelte). Le fasi 2 e 3 si saltano:
+salvalo con `stato.py imposta modo confronta` e `stato.py aggiungi saltati "fase 2-3 (modo
+confronto)"`. Alla fine del PIANO offri una volta il primo risultato: «Se vuoi, facciamo anche un
+lavoro vero insieme, così vedi la differenza sul campo.»
+
+Il rischio da evitare in questo modo è il «è già tutto a posto». Prima di dirlo, controlla le schede
+una per una con i loro segni: «ce l'hai» solo con la prova (`file` o conteggio), mai per somiglianza
+di nome. Se il setup della persona è migliore della scheda su un punto, dillo: è un confronto fra pari.
 
 ## Fase 0 — Patto (2-4 min)
 
@@ -288,8 +310,9 @@ Salva `pezzo_ripetibile` (solo il percorso). `stato.py fase 4`.
      `pc_acceso_di_notte`. Servono al piano (`PC acceso`) e alla prova di ripristino.
    - **Prova di ripristino** (§ sotto).
 4. Componi `second-brain/MAPPA.md` dal modello (`modelli/MAPPA.md` o `modelli/en/MAPPA.md`). Una
-   pagina. «Cosa funziona già» viene **prima** di «Dove si inceppa» (al massimo 3 voci, ognuna nella
-   forma «Non hai… significa che… potresti… perché…» con la scheda). Se la cartella è sincronizzata o
+   pagina. «Cosa funziona già» viene **prima** di «Dove si inceppa» (tutti i difetti trovati, in
+   ordine di costo di un errore: i primi 3 nella forma «Non hai… significa che… potresti… perché…»
+   con la scheda, gli altri una riga ciascuno; l'elenco completo dei miglioramenti sta nel PIANO). Se la cartella è sincronizzata o
    ha una copia online (regola ferma 7), dei segreti scrivi solo il numero. I link alle schede sono
    link GitHub già scritti nel modello, mai percorsi sul disco (dettagli in `piano-upgrade`, «Link
    alla scheda»). Il tempo del primo risultato entra solo se la persona l'ha confermato
@@ -362,8 +385,10 @@ Pausa possibile qui.
 ## Fase 6 — Passi scelti (di solito fino a 15 min a missione; se una scheda dice di più, dividila in due missioni e dillo)
 
 Una missione alla volta, con la skill `installa`. Prima «faccio X?», dopo «ho fatto questo, guarda:
-<file>». Dopo ogni missione: `stato.py missione <id> fatta` (o `saltata`). Quando le missioni del
-piano sono finite (o saltate), dillo in una riga e ricorda la data della rimisura.
+<file>». Dopo ogni missione: `stato.py missione <id> fatta` (o `saltata`). La persona può scegliere
+qualsiasi numero dell'elenco del PIANO, non solo i primi tre. Quando i primi tre sono finiti (o
+saltati), dillo in una riga, di' quanti miglioramenti restano nel PIANO e chiedi se andare avanti con
+il prossimo o fermarsi qui; ricorda la data della rimisura.
 
 ## Fase 7 — Rimisura (10 min, dal giorno 14)
 
@@ -380,7 +405,8 @@ piano sono finite (o saltate), dillo in una riga e ricorda la data della rimisur
 
 4. Le schede installate e mai usate (nessun file toccato da allora, nessuna riga nuova): proponi di
    toglierle, una per una, con il «come si toglie» della scheda.
-5. Proponi i 3 passi successivi con `piano-upgrade`. Aggiungi la voce in `rimisure` e la nuova
+5. Riscrivi il PIANO completo con `piano-upgrade`: le schede fatte passano in «Ce l'hai già», le
+   altre si rimettono in ordine. Aggiungi la voce in `rimisure` e la nuova
    `piano.rimisura_dal` (+14 giorni).
 
 ## Errori da evitare
@@ -389,6 +415,8 @@ piano sono finite (o saltate), dillo in una riga e ricorda la data della rimisur
 - Spostare via un file per poi riscriverlo (regola ferma 13).
 - Dire «non ho aperto quel file» senza averlo controllato nelle risposte dei sotto-agenti.
 - Fare più domande insieme in T0-T1. Una per messaggio.
+- Dire «hai già tutto» o «il tuo setup è a posto» senza aver controllato ogni scheda con i suoi segni.
+- Nascondere miglioramenti adatti: nel PIANO ci vanno tutti, in ordine.
 - Mostrare voti numerici in T0-T1.
 - Partire dalle critiche: prima «cosa funziona già», con i numeri.
 - Migrare o rinominare il vault di chi ne ha già uno: si migliora sul posto, con un diff e un sì per

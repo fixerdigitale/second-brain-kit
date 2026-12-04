@@ -6,7 +6,7 @@
 ## I tuoi output di oggi
 - <file creati in second-brain/output/, il pezzo reso ripetibile, minuti del primo risultato>
 
-## Prossimi 3 passi
+## Inizia da qui (i primi 3 di <N> miglioramenti adatti a te)
 
 ### 1. <titolo>  (scheda: [<titolo della scheda>](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalogo/<famiglia>/<slug>.md))
 **Non hai** <X>. **Significa che** <conseguenza con un numero>. **Potresti** <azione> **perché** <beneficio misurabile>.
@@ -30,8 +30,32 @@
 | Lavori ricorrenti con una procedura o una skill | | |
 | Regole scritte dalle correzioni | | |
 
-## Il resto del catalogo
-- Adatte, per dopo: <titolo> (`<slug>`) …
-- Ce l'hai: <titolo> (`<slug>`) …
-- Ce l'hai, migliorabile: <titolo> (`<slug>`): <cosa manca, in una riga> …
-- Non adesso: <N> schede (tono, server, aree che non ti servono).
+## Tutti gli altri miglioramenti adatti a te, in ordine
+Li fai quando vuoi, uno alla volta: scrivi il numero e partiamo da quello.
+
+### Non perdere
+4. [<titolo della scheda>](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalogo/<famiglia>/<slug>.md): <il perché in una frase, oppure «tu hai X, aggiunge Y»> · <N> min · <pacchetto | solo idea>
+
+### Non rispiegare
+5. …
+
+### Non rifare
+…
+
+### Delegare (dopo i passi sopra)
+…
+
+## Ce l'hai, migliorabile
+- [<titolo>](<link>): tu hai <X>; la scheda aggiunge <Y> · <N> min
+
+## Ce l'hai già
+- [<titolo>](<link>): <dove l'ho visto, in poche parole> <(«il tuo è migliore su …», se lo è)>
+
+## Da chiarire
+Dai file non si capisce. Rispondi e la metto al posto giusto.
+- [<titolo>](<link>): <la domanda, in una riga>
+
+## Non adesso
+- [<titolo>](<link>): <il motivo in poche parole>
+
+**In tutto <N> schede:** <A> adatte, <B> migliorabili, <C> che hai già, <D> da chiarire, <E> non adesso.

@@ -15,13 +15,15 @@
 
 *Esempio di MAPPA su dati finti.*
 
+**Usi un assistente AI?** Dagli il link di questa repo: in [CLAUDE.md](CLAUDE.md) trova le istruzioni per guardare il tuo setup e dirti da dove partire. I prompt pronti sono in [Prompt da incollare](#prompt-da-incollare).
+
 ## Perché lo condivido
 
 Sono Daniel Martines. Ho Fixer Digitale, un piccolo studio digitale in Italia, e non sono uno sviluppatore di formazione.
 Lavoro ogni giorno con Claude Code e con un piccolo gruppo di agenti. Mi sono costruito un sistema per non rispiegare tutto a ogni sessione, e un po' di persone mi hanno chiesto come funziona.
 Questo è il mio modo, con i suoi limiti: non è un metodo e non è l'unico giusto. Prendi quello che ti serve e lascia il resto.
 
-Pensalo come un pezzo del mio second brain che puoi prendere in prestito. L'onboarding ti guida un passo alla volta, a qualsiasi livello: guarda cosa hai già, chiede quando non è sicuro e ti propone al massimo 3 miglioramenti. Ognuno lo decidi tu.
+Pensalo come un pezzo del mio second brain che puoi prendere in prestito. L'onboarding ti guida un passo alla volta, a qualsiasi livello: guarda cosa hai già, chiede quando non è sicuro e ti mostra tutti i miglioramenti adatti a te, in ordine, con da dove partire. Ognuno lo decidi tu.
 
 ## Cosa ho scartato
 
@@ -62,11 +64,54 @@ Provato con Claude Code 2.1.332 su Linux (la CI fa girare anche i test degli scr
 
 Le altre strade (zip, solo catalogo) e i dettagli per Mac, Windows e Linux sono in [docs/INSTALLA.md](docs/INSTALLA.md).
 
+## Prompt da incollare
+
+Non sai da dove partire? Copia uno di questi in Claude Code (o in Claude) e lascia che sia lui a guardare il tuo setup. Nessuno di questi installa niente senza chiederti.
+
+**Non so da dove partire**
+```text
+Leggi https://github.com/fixerdigitale/second-brain-kit (parti da CLAUDE.md), guarda il mio setup e dimmi da cosa mi conviene partire, e perché. Non installare e non cambiare niente senza chiedermelo.
+```
+
+**Parto da zero** (dopo aver installato il plugin, vedi sopra)
+```text
+/second-brain:onboarding
+```
+
+**Ho già un mio setup**
+```text
+/second-brain:onboarding confronta
+```
+Senza plugin:
+```text
+Confronta il mio setup di Claude Code con il catalogo del Second Brain Kit (https://github.com/fixerdigitale/second-brain-kit), area per area: cosa ho già, cosa posso migliorare, cosa mi manca. Mostrami l'elenco completo, in ordine, con da dove partire. «Ce l'ho» solo con una prova dai miei file.
+```
+
+**Ho un problema preciso**
+```text
+Ho questo problema con Claude Code: <scrivilo in una riga>. C'è una scheda del Second Brain Kit che lo risolve? Dimmi anche quando non mi serve.
+```
+
+**Voglio un pacchetto preciso**
+```text
+Installa il pacchetto <nome> del Second Brain Kit. Prima dimmi cosa fa, quali file tocca e come si toglie; poi un passo alla volta, con la prova scritta nel suo LEGGIMI.
+```
+
+**Sono passati 14 giorni**
+```text
+/second-brain:onboarding rimisura
+```
+
+**Cosa hai scartato e perché**
+```text
+Nel Second Brain Kit c'è un elenco di cose provate e lasciate. Io uso <strumento>: c'è dentro? Perché è stato lasciato, e a me potrebbe servire lo stesso?
+```
+
 ## Cosa c'è dentro
 
 | Parte | Cosa fa | Dove |
 |---|---|---|
-| **Onboarding** | Prima guarda cosa hai già, con il tuo permesso: nomi e conteggi nelle tue cartelle personali; lettura completa della cartella di Claude e della cartella di lavoro che scegli tu. Poi ti dà un primo risultato concreto in 15-25 minuti, una mappa del tuo sistema e un piano di al massimo 3 passi. Dopo 14 giorni rifà le stesse misure. | [plugin/second-brain/](plugin/second-brain/) |
+| **Onboarding** | Prima guarda cosa hai già, con il tuo permesso: nomi e conteggi nelle tue cartelle personali; lettura completa della cartella di Claude e della cartella di lavoro che scegli tu. Poi ti dà un primo risultato concreto in 15-25 minuti, una mappa del tuo sistema e un piano con tutti i miglioramenti adatti, in ordine. Se hai già un tuo setup, il modo `confronta` salta l'esercizio e ti fa il confronto scheda per scheda. Dopo 14 giorni rifà le stesse misure. | [plugin/second-brain/](plugin/second-brain/) |
 | **Catalogo** | 96 schede in 8 aree: memoria, ricerca, impara, automazioni, agenti, canali, skill, sicurezza. Non le uso tutte allo stesso modo: 51 «la uso», 41 «versione per PC» (adattate dal mio originale, usate molto meno), 4 «proposta» (idee che non uso così); la colonna Stato del catalogo lo dice per ognuna. Ogni scheda dice il problema, come l'ho risolto, perché così e quando **non** ti serve. | [catalogo/](catalogo/README.md) |
 | **Scarti** | 45 strumenti e idee che ho provato o valutato e poi lasciato, con il motivo e quando a te potrebbero servire lo stesso. | [catalogo/scartati.md](catalogo/scartati.md) |
 | **Pacchetti** | I file pronti da copiare per 64 schede: skill, hook, script, modelli di note. Ognuno ha un LEGGIMI con cosa fa, dove si copia e come si toglie. | [pacchetti/](pacchetti/) |

@@ -30,7 +30,7 @@
 | Automations and channels | ⚪️ not needed now | you work from one computer |
 | Security and restore | 🔴 missing | 2 sync conflicts, backup never tested |
 
-## Where it gets stuck (ordered by the cost of a mistake, at most 3)
+## Where it gets stuck (ordered by the cost of a mistake: the first 3 in full, the others in one line)
 1. **You don't have** a tested copy of the vault. **It means** 11 months of notes rely on one sync service, and 2 conflict copies show it already slipped. **You could** reopen last week's copy once **because** it takes 10 minutes and turns "probably safe" into "tested on a date". (card: [Restore test](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalog/sicurezza/sicurezza-prova-ripristino.md))
 2. **You don't have** a place for corrections. **It means** you repeat the same 2-3 instructions to Claude, about 15 minutes a week (estimate). **You could** keep one file per correction with Why and How **because** each one is written once. (card: [Correction files](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalog/memoria/memoria-feedback-why-how.md))
 3. **You don't have** an index that reaches most notes. **It means** 126 notes have no link pointing to them, so Claude rarely finds them. **You could** keep a compact index **because** it is read at the start of every session. (card: [Compact index](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalog/memoria/memoria-indice-e-regole-doro.md))

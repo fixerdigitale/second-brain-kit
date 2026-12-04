@@ -3,7 +3,8 @@
 Scrivi `/second-brain:onboarding`.
 
 Il resto te lo dice Claude: prima un lavoro vero fatto insieme, poi una mappa di quello che hai, poi
-al massimo 3 passi per migliorarlo. Puoi fermarti quando vuoi e riprendere con «riprendiamo».
+tutti i passi che possono migliorarlo, in ordine, con da dove partire. Se hai già un tuo setup,
+scrivi `/second-brain:onboarding confronta`: niente esercizio iniziale, solo il confronto. Puoi fermarti quando vuoi e riprendere con «riprendiamo».
 
 ---
 

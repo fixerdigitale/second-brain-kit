@@ -15,13 +15,15 @@
 
 *Example MAP on fake data.*
 
+**Using an AI assistant?** Give it this repository's link: [CLAUDE.md](CLAUDE.md) tells it how to look at your setup and tell you where to start. Ready prompts are in [Prompts to paste](#prompts-to-paste).
+
 ## Why I'm sharing this
 
 I'm Daniel Martines. I run Fixer Digitale, a small digital studio in Italy, and I'm not a developer by training.
 I work with Claude Code every day, together with a small group of agents. I built myself a setup so I don't have to re-explain everything at every session, and a few people asked me how it works.
 This is my way of doing it, limits included: it isn't a method and it isn't the only right one. Take what helps you and leave the rest.
 
-Think of it as a piece of my second brain you can borrow. The onboarding guides you one step at a time, at any level: it looks at what you already have, asks when it isn't sure, and suggests at most 3 improvements. You decide each one.
+Think of it as a piece of my second brain you can borrow. The onboarding guides you one step at a time, at any level: it looks at what you already have, asks when it isn't sure, and shows you every improvement that fits you, in order, with where to start. You decide each one.
 
 ## What I dropped
 
@@ -62,11 +64,54 @@ Tested with Claude Code 2.1.332 on Linux (CI also runs the scripts' tests on mac
 
 Other ways in (zip, catalog only) and the details for Mac, Windows and Linux are in [docs/INSTALL.md](docs/INSTALL.md).
 
+## Prompts to paste
+
+Not sure where to start? Paste one of these into Claude Code (or Claude) and let it look at your setup. None of them installs anything without asking you.
+
+**I don't know where to start**
+```text
+Read https://github.com/fixerdigitale/second-brain-kit (start from CLAUDE.md), look at my setup and tell me what I should start with, and why. Don't install or change anything without asking me.
+```
+
+**I'm starting from scratch** (after installing the plugin, see above)
+```text
+/second-brain:onboarding
+```
+
+**I already have my own setup**
+```text
+/second-brain:onboarding compare
+```
+Without the plugin:
+```text
+Compare my Claude Code setup with the Second Brain Kit catalog (https://github.com/fixerdigitale/second-brain-kit), area by area: what I already have, what I could improve, what I'm missing. Show me the full list, in order, with where to start. "I have it" only with evidence from my files.
+```
+
+**I have a specific problem**
+```text
+I have this problem with Claude Code: <one line>. Is there a Second Brain Kit card that solves it? Also tell me when I wouldn't need it.
+```
+
+**I want one specific package**
+```text
+Install the <name> package from the Second Brain Kit. First tell me what it does, which files it touches and how to remove it; then one step at a time, with the test written in its read-me.
+```
+
+**14 days have passed**
+```text
+/second-brain:onboarding re-measure
+```
+
+**What you dropped and why**
+```text
+The Second Brain Kit has a list of things tried and dropped. I use <tool>: is it in there? Why was it dropped, and could I still need it?
+```
+
 ## What's inside
 
 | Part | What it does | Where |
 |---|---|---|
-| **Onboarding** | First it looks at what you already have, with your permission: names and counts in your personal folders; full read of the Claude folder and the work folder you choose. Then it gives you a first concrete result in 15-25 minutes, a map of your setup and a plan of at most 3 steps. After 14 days it takes the same measurements again. | [plugin/second-brain/](plugin/second-brain/) |
+| **Onboarding** | First it looks at what you already have, with your permission: names and counts in your personal folders; full read of the Claude folder and the work folder you choose. Then it gives you a first concrete result in 15-25 minutes, a map of your setup and a plan with every improvement that fits, in order. If you already have your own setup, the `compare` mode skips the exercise and compares card by card. After 14 days it takes the same measurements again. | [plugin/second-brain/](plugin/second-brain/) |
 | **Catalog** | 96 cards in 8 areas: memory, search, learning, automations, agents, channels, skills, security. I don't use them all the same way: 51 "I use it", 41 "PC version" (adapted from my original, used much less), 4 "proposal" (ideas I don't use this way); the Status column in the catalog says which for each one. Each card covers the problem, how I solved it, why I did it that way, and when you **don't** need it. | [catalog/](catalog/README.md) |
 | **Discarded** | 45 tools and ideas I tried or evaluated and then set aside, with the reason and when they might still be useful to you. | [catalog/discarded.md](catalog/discarded.md) |
 | **Packages** | Ready-to-copy files for 64 cards: skills, hooks, scripts, note templates. Each one has a LEGGIMI (read-me) explaining what it does, where it goes and how to remove it. | [pacchetti/](pacchetti/) |

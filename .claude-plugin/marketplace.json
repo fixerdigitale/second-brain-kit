@@ -11,7 +11,7 @@
     {
       "name": "second-brain",
       "source": "./plugin/second-brain",
-      "description": "An onboarding that first studies your setup (the first look is read-only), then gives you a first result, a map and a plan of at most 3 steps from the catalog. — Onboarding che prima studia il tuo sistema (il primo sguardo è in sola lettura), poi ti dà un primo risultato, una mappa e un piano di al massimo 3 passi presi dal catalogo.",
+      "description": "An onboarding that first studies your setup (the first look is read-only), then gives you a first result, a map and a plan with every improvement from the catalog that fits you, in order. — Onboarding che prima studia il tuo sistema (il primo sguardo è in sola lettura), poi ti dà un primo risultato, una mappa e un piano con tutti i miglioramenti del catalogo adatti a te, in ordine.",
       "version": "2.2.0",
       "license": "MIT",
       "keywords": [

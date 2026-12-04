@@ -83,7 +83,7 @@ Regola 3-2-1: <N> copie, <N> supporti, <N> fuori casa. Prova di ripristino: <mai
 
 1. «<frase della persona>» — <cosa lo conferma nei dati>
 
-## 12. Miglioramenti proposti (massimo 3)
+## 12. Miglioramenti proposti (tutti quelli adatti; i primi 3 per esteso)
 
 1. **Non hai** <X>. **Significa che** <Y>. **Potresti** <azione> (scheda **`<slug>`**) **perché** <…>.
    Livello: <base/medio/avanzato> · Gira su: <PC/PC acceso/server> · Tempo: ~<N> min · Costo: <€>.
