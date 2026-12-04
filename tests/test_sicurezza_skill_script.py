@@ -148,3 +148,33 @@ def test_scan_pagine_legali_normale_e_cartella_mancante(tmp_path):
     dati = json.loads(r.stdout)
     assert dati and "moduli.test" in json.dumps(dati)
     assert esegui(script, tmp_path / "manca", env=env_pulito(home=tmp_path / "home"), cwd=tmp_path).returncode != 0
+
+
+def test_versioni_locali_esito_solo_dal_giro_automatico_e_recupera_sicuro(tmp_path, monkeypatch, capsys):
+    script = PACCHETTI / "sicurezza-versioni-locali" / "versioni_locali.py"
+    modulo = _modulo("versioni_locali_esito_auto", script)
+    pagine = tmp_path / "pagine"; pagine.mkdir(); (pagine / "a.txt").write_text("uno\n")
+    monkeypatch.setattr(modulo, "CARTELLE", {"pagine": pagine})
+    monkeypatch.setattr(modulo, "CARTELLA_STORIA", tmp_path / "storia")
+    esito = tmp_path / "ultimo.json"
+    monkeypatch.setattr(sys, "argv", ["v.py", "--esito", str(esito), "prima"])
+    assert modulo.main() == 0
+    prima = esito.read_text(encoding="utf-8")
+    esito.unlink()
+    monkeypatch.setattr(sys, "argv", ["v.py", "--esito", str(esito), "storia", "pagine", "a.txt"])
+    assert modulo.main() == 0
+    assert not esito.exists()
+    commit = modulo.git("pagine", "log", "-1", "--format=%H").stdout.strip()
+    monkeypatch.setattr(sys, "argv", ["v.py", "--esito", str(esito), "recupera", "pagine", commit,
+                                      "a.txt", str(tmp_path / "x.txt")])
+    assert modulo.main() == 0
+    assert not esito.exists() and prima
+    # riferimento che inizia con "-"
+    monkeypatch.setattr(sys, "argv", ["v.py", "recupera", "pagine", "-falso", "a.txt", str(tmp_path / "y.txt")])
+    assert modulo.main() == 2
+    assert "«-»" in capsys.readouterr().out
+    # git vecchio
+    monkeypatch.setattr(modulo, "git_abbastanza_nuovo", lambda *a, **k: False)
+    monkeypatch.setattr(sys, "argv", ["v.py", "recupera", "pagine", commit, "a.txt", str(tmp_path / "z.txt")])
+    assert modulo.main() == 1
+    assert "2.24" in capsys.readouterr().out and not (tmp_path / "z.txt").exists()

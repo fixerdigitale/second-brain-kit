@@ -14,7 +14,8 @@ Solo libreria standard di Python 3. Mac, Windows e Linux.
 
 Tipi di controllo in controlli.json:
   {"nome": "...", "tipo": "sito_browser", "url": "https://..."}
-      scarica la pagina, gli script, i fogli CSS, gli @import e i font; di serie solo sullo stesso dominio.
+      scarica la pagina, gli script, i fogli CSS, gli @import e i font; di serie solo sullo stesso sito
+      (solo_stesso_dominio: sito.it, www.sito.it, cdn.sito.it sono lo stesso sito; false = anche terze parti).
   {"nome": "...", "tipo": "lavoro_fermo", "percorso": "...", "ore_max": 6}
       il file di esito o log di un lavoro programmato deve essere cambiato entro ore_max.
   {"nome": "...", "tipo": "url", "url": "https://...", "file_collegati": true}
@@ -90,20 +91,38 @@ class RisorsePagina(HTMLParser):
                 self.risorse.append((a["href"], tipo))
 
 
+SECONDI_LIVELLI = {"co", "com", "org", "net", "gov", "edu", "ac", "or", "ne", "go"}
+
+
+def dominio_del_sito(nome):
+    """Il dominio «del sito»: ultimi due pezzi del nome, tre se il penultimo è corto (co.uk, com.au)."""
+    nome = (nome or "").lower().rstrip(".")
+    pezzi = nome.split(".")
+    if len(pezzi) < 3 or all(p.isdigit() for p in pezzi):  # nome corto, o indirizzo IP
+        return nome
+    n = 3 if len(pezzi[-1]) == 2 and pezzi[-2] in SECONDI_LIVELLI else 2
+    return ".".join(pezzi[-n:])
+
+
+def stesso_sito(url_a, url_b):
+    """True se i due indirizzi sono lo stesso sito: www.sito.it, cdn.sito.it e sito.it lo sono."""
+    a, b = (urllib.parse.urlparse(u).hostname or "" for u in (url_a, url_b))
+    return bool(a) and dominio_del_sito(a) == dominio_del_sito(b)
+
+
 def controllo_sito_browser(c):
     codice, corpo = leggi_url(c["url"], int(c.get("timeout", 20)))
     if codice != 200:
         return False, f"pagina: {codice or 'nessuna risposta'}"
     parser = RisorsePagina()
     parser.feed(corpo.decode("utf-8", "ignore"))
-    dominio = urllib.parse.urlparse(c["url"]).netloc
     solo_stesso_dominio = c.get("solo_stesso_dominio", True)
     coda = [(urllib.parse.urljoin(c["url"], u), tipo) for u, tipo in parser.risorse]
     viste, rotti, n = set(), [], 0
     while coda:
         url, tipo = coda.pop(0)
         if (url in viste or not url.startswith(("http://", "https://")) or
-                (solo_stesso_dominio and urllib.parse.urlparse(url).netloc != dominio)):
+                (solo_stesso_dominio and not stesso_sito(url, c["url"]))):
             continue
         viste.add(url)
         stato, contenuto = leggi_url(url, int(c.get("timeout", 20)))
@@ -198,7 +217,13 @@ def main() -> int:
     ap.add_argument("--prova", action="store_true")
     a = ap.parse_args()
 
-    config = json.loads(pathlib.Path(a.config).read_text(encoding="utf-8"))
+    try:
+        config = json.loads(pathlib.Path(a.config).read_text(encoding="utf-8-sig"))
+        if not isinstance(config, dict) or not isinstance(config.get("controlli"), list):
+            raise ValueError("manca la lista «controlli»")
+    except (OSError, ValueError) as errore:
+        print(f"Config non utilizzabile ({a.config}): {errore}", file=sys.stderr)
+        return 2
     file_stato = pathlib.Path(os.path.expanduser(config.get("file_stato", str(QUI / "stato.json"))))
     registro = file_stato.with_name("registro.jsonl")
     try:

@@ -31,6 +31,7 @@ def controlla_con_riserva():
     with tempfile.TemporaryDirectory(prefix="controllo-commit-") as td:
         radice = pathlib.Path(td)
         copiati = []
+        originali = {}
         for numero, nome in enumerate(nomi):
             r = esegui("git", "show", ":" + nome)
             if r.returncode:
@@ -40,7 +41,30 @@ def controlla_con_riserva():
             destinazione.parent.mkdir()
             destinazione.write_bytes(r.stdout)
             copiati.append(str(destinazione))
-        return subprocess.run([sys.executable, str(QUI / "cerca_segreti.py"), *copiati]).returncode
+            originali[str(destinazione)] = nome
+        r = subprocess.run([sys.executable, str(QUI / "cerca_segreti.py"), *copiati],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        # Lo scanner vede copie in una cartella temporanea: nel messaggio torna il percorso vero.
+        percorso_sicuro = carica_percorso_sicuro()
+        fuori, errori = r.stdout, r.stderr
+        for copia, nome in originali.items():
+            for scritto, vero in ((percorso_sicuro(copia), percorso_sicuro(nome)), (copia, percorso_sicuro(nome))):
+                fuori, errori = fuori.replace(scritto, vero), errori.replace(scritto, vero)
+        sys.stdout.write(fuori)
+        sys.stderr.write(errori)
+        return r.returncode
+
+
+def carica_percorso_sicuro():
+    """percorso_sicuro dello scanner (oscura i segreti nei nomi); se manca, il nome com'è."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("cerca_segreti_hook", QUI / "cerca_segreti.py")
+        modulo = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(modulo)
+        return modulo.percorso_sicuro
+    except Exception:
+        return lambda x: x
 
 
 def main():
@@ -52,8 +76,13 @@ def main():
         r = subprocess.run([gitleaks, "git", "--pre-commit", "--staged", "--redact",
                             "--no-banner", "--log-level", "error"], capture_output=True, text=True)
         errore = (r.stderr + r.stdout).lower()
-        codice = controlla_con_riserva() if r.returncode and any(
-            x in errore for x in ("unknown command", "no help topic", "unknown flag")) else r.returncode
+        if r.returncode and any(x in errore for x in ("unknown command", "no help topic", "unknown flag")):
+            codice = controlla_con_riserva()
+        else:
+            codice = r.returncode
+            if codice:
+                # gitleaks gira con --redact: l'output dice dove, mai il valore.
+                sys.stderr.write(r.stderr + r.stdout)
     else:
         codice = controlla_con_riserva()
     if codice == 0:

@@ -98,3 +98,22 @@ def test_scanner_indicato_decide_se_escludere_senza_stampare_valori(tmp_path):
                "--salute", "", "--limiti", "")
     assert r.returncode == 0
     assert "escluso: sembra contenere una chiave" in uscita.read_text(encoding="utf-8")
+
+
+def test_nome_file_sospetto_non_basta_a_escludere_ma_la_chiave_si(tmp_path):
+    import shutil
+    from conftest import FINTO_OPENAI
+    aut = tmp_path / "pannello"
+    aut.mkdir()
+    shutil.copy(SCRIPT, aut / "pannello.py")
+    shutil.copy(PACCHETTI / "sicurezza-commit-senza-chiavi" / "cerca_segreti.py", aut / "cerca_segreti.py")
+    radice = tmp_path / "vault"
+    radice.mkdir()
+    (radice / "ACCESSI.md").write_text("Chi vede cosa: Anna, Marco\n", encoding="utf-8")
+    (radice / "CHI-VEDE-COSA.md").write_text("chiave: " + FINTO_OPENAI + "\n", encoding="utf-8")
+    uscita = tmp_path / "p.html"
+    r = esegui(aut / "pannello.py", "--cartella", radice, "--uscita", uscita, "--salute", "", "--limiti", "")
+    assert r.returncode == 0, r.stdout + r.stderr
+    pagina = uscita.read_text(encoding="utf-8")
+    assert "Chi vede cosa: Anna, Marco" in pagina
+    assert FINTO_OPENAI not in pagina and "sembra contenere una chiave" in pagina

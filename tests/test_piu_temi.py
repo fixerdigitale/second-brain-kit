@@ -27,6 +27,16 @@ def test_non_scatta_su_testo_lungo_a_un_tema_o_log_incollato():
 
 
 def test_scatta_su_due_temi_veri_dettati_a_voce():
-    testo = ("Vorrei sistemare il backup perché ieri non è partito e capire come provarlo. "
-             "Poi c'è un'altra cosa: il pannello non mostra lo stato aggiornato e vorrei correggerlo.")
+    testo = ("Vorrei sistemare il backup perché ieri non è partito e capire come provarlo bene. "
+             "Poi c'è un'altra cosa: il pannello non mostra lo stato aggiornato e vorrei correggerlo "
+             "prima di venerdì, quando lo vede il cliente.")
+    assert len(testo) >= 200
     assert __import__("runpy").run_path(str(SCRIPT))["ha_piu_temi"](testo)
+
+
+def test_sotto_200_caratteri_non_scatta_e_un_log_senza_date_neanche():
+    ha_piu_temi = __import__("runpy").run_path(str(SCRIPT))["ha_piu_temi"]
+    corto = "Prima fai X nel pannello, poi Y sul backup e inoltre Z con calma."
+    assert len(corto) < 200 and not ha_piu_temi(corto)
+    log = "".join(f"svc-a tentativo={n} stato=ko {'poi' if n % 2 else 'also'}=riprova\n" for n in range(1, 29))
+    assert len(log) >= 1000 and not ha_piu_temi(log)

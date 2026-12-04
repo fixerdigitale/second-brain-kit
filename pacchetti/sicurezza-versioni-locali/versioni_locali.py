@@ -17,6 +17,7 @@ Su Windows: py versioni_locali.py ...
 import datetime
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -42,6 +43,16 @@ def git(nome, *argomenti):
 def git_bytes(nome, *argomenti):
     opz = [f"--git-dir={CARTELLA_STORIA / (nome + '.git')}", f"--work-tree={CARTELLE[nome]}"]
     return subprocess.run(["git", *opz, *argomenti], capture_output=True)
+
+
+def git_abbastanza_nuovo(minimo=(2, 24)):
+    """True se git è alla versione minima (--end-of-options esiste dalla 2.24)."""
+    try:
+        out = subprocess.run(["git", "--version"], capture_output=True, text=True).stdout
+        numeri = re.search(r"(\d+)\.(\d+)", out)
+        return bool(numeri) and (int(numeri.group(1)), int(numeri.group(2))) >= minimo
+    except OSError:
+        return False
 
 
 def scrivi_esito(percorso, stato, dettaglio):
@@ -110,8 +121,12 @@ def main() -> int:
         print(__doc__)
         return 0
 
+    comando_a_mano = bool(a) and a[0] in {"storia", "recupera"}
+
     def fine(codice, dettaglio, stato=None):
-        scrivi_esito(esito, stato or ("verde" if codice == 0 else "rosso"), dettaglio)
+        # L'esito racconta il giro automatico: storia e recupera non lo toccano.
+        if not comando_a_mano:
+            scrivi_esito(esito, stato or ("verde" if codice == 0 else "rosso"), dettaglio)
         return codice
 
     if a and a[0] in {"storia", "recupera"}:
@@ -125,6 +140,13 @@ def main() -> int:
               or "Nessuna versione per questo file.")
         return fine(0, "storia letta")
     if a and a[0] == "recupera" and len(a) == 5:
+        if a[2].startswith("-"):
+            print("Riferimento di commit non valido: non può iniziare con «-».")
+            return fine(2, "riferimento non valido")
+        if not git_abbastanza_nuovo():
+            print("Il recupero richiede git 2.24 o più recente (serve --end-of-options): "
+                  "aggiorna git e riprova.")
+            return fine(1, "git troppo vecchio")
         r = git_bytes(a[1], "show", "--end-of-options", f"{a[2]}:{a[3]}")
         if r.returncode != 0:
             print("Non trovo quella versione: " + r.stderr.decode("utf-8", "replace").strip()[:200])

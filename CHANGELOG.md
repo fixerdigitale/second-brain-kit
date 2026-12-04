@@ -14,6 +14,7 @@
 - **Dal brain personale a quello della squadra**: una sezione nuova nel README e un pacchetto con i file di partenza.
 - Tolta: le 12 skill di design sempre accese. Ora c'è il metodo di design (prima l'idea, poche skill per fase); il perché è in `catalogo/scartati.md`.
 - `skill-media` provata con il Codex vero su Linux.
+- **Dopo una revisione del codice**, corretti 15 difetti dei pacchetti: accenti su Windows negli hook, un hook non blocca più il messaggio se riceve un'opzione sbagliata, il controllo prima del commit vede anche le chiavi nei `.docx` e i file `.pem`, i controlli di salute non si fermano più su un errore, il pannello esclude i file che sembrano contenere una chiave. Elenco in `docs/PROVA-PACCHETTI.md`.
 
 ## 2.2.0 (2026-12-02)
 
@@ -62,6 +63,7 @@ Kit distribuito solo come zip, con onboarding a otto tappe pensato per chi inizi
 - **From a personal brain to a team one**: a new README section and a package with starter files.
 - Removed: the 12 design skills always on. Replaced by the design method (idea first, few skills per phase); the reason is in `catalog/discarded.md`.
 - `skill-media` tested with the real Codex on Linux.
+- **After a code review**, 15 package defects fixed: accents on Windows in the hooks, a hook no longer blocks your message when it gets a wrong option, the pre-commit check also sees keys in `.docx` files and `.pem` files, health checks no longer stop on an error, the panel leaves out files that look like they hold a key. List in `docs/PROVA-PACCHETTI.md`.
 
 ### 2.2.0 (2026-12-02)
 

@@ -13,7 +13,7 @@ def prepara_gh(tmp_path):
     gh.write_text("""#!/bin/sh
 case "$*" in
   "api user") echo '{"login":"persona"}' ;;
-  "api user/orgs --paginate --slurp") echo '[[{"login":"gruppo"}]]' ;;
+  "api user/orgs --paginate") echo '[{"login":"gruppo"}]' ;;
   "repo list persona"*) echo '[{"nameWithOwner":"persona/aperto"}]' ;;
   "repo list gruppo"*) echo '[{"nameWithOwner":"gruppo/ammesso"}]' ;;
   "repo edit"*) echo "$*" >> "$GH_REGISTRO" ;;
@@ -45,7 +45,7 @@ def test_organizzazioni_su_due_pagine_ed_eof_senza_terminale(tmp_path):
     gh.write_text("""#!/bin/sh
 case "$*" in
   "api user") echo '{"login":"persona"}' ;;
-  "api user/orgs --paginate --slurp") echo '[[{"login":"gruppo1"}],[{"login":"gruppo2"}]]' ;;
+  "api user/orgs --paginate") echo '[{"login":"gruppo1"}][{"login":"gruppo2"}]' ;;
   "repo list"*) echo '[]' ;;
   *) exit 2 ;;
 esac
@@ -61,3 +61,11 @@ esac
     gh.write_text(gh.read_text(encoding="utf-8").replace("echo '[]'", "echo '[{\"nameWithOwner\":\"persona/aperto\"}]'"), encoding="utf-8")
     r = esegui(SCRIPT, "--ammessi", ammessi, "--applica", env=env, stdin="")
     assert r.returncode == 1 and "terminale" in r.stderr.lower()
+
+
+def test_esito_non_scrivibile_da_messaggio_e_codice_1(tmp_path):
+    ammessi = tmp_path / "ammessi.txt"; ammessi.write_text("persona/aperto\ngruppo/ammesso\n", encoding="utf-8")
+    blocco = tmp_path / "file"; blocco.write_text("x", encoding="utf-8")
+    r = esegui(SCRIPT, "--ammessi", ammessi, "--esito", blocco / "sotto" / "ultimo.txt",
+               env=env_pulito(PATH=prepara_gh(tmp_path)))
+    assert r.returncode == 1 and "non riesco a scrivere l'esito" in r.stderr and "Traceback" not in r.stderr

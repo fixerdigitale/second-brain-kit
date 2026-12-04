@@ -56,3 +56,40 @@ def test_su_windows_restituisce_il_codice_del_figlio(monkeypatch):
     monkeypatch.setattr(modulo, "WINDOWS", True, raising=False)
     monkeypatch.setattr(modulo.subprocess, "run", lambda *a, **k: type("R", (), {"returncode": 7})())
     assert modulo.esegui_comando(["programma"], {}) == 7
+
+
+def _carica(nome):
+    spec = importlib.util.spec_from_file_location(nome, SCRIPT)
+    modulo = importlib.util.module_from_spec(spec); spec.loader.exec_module(modulo)
+    return modulo
+
+
+def test_valore_tra_virgolette_seguito_da_commento(tmp_path):
+    modulo = _carica("con_chiavi_commento")
+    env_file = tmp_path / "chiavi.env"
+    env_file.write_text('BB="x # y" # com\nDD=\'q\' # c\nEE="solo"\n', encoding="utf-8")
+    assert modulo.leggi_env(env_file, {"BB", "DD", "EE"}) == {"BB": "x # y", "DD": "q", "EE": "solo"}
+
+
+def test_su_windows_risolve_il_comando_con_which(monkeypatch):
+    modulo = _carica("con_chiavi_which")
+    monkeypatch.setattr(modulo, "WINDOWS", True, raising=False)
+    visto = {}
+    monkeypatch.setattr(modulo.shutil, "which", lambda c, path=None: "C:\\bin\\npx.cmd")
+    def run(comando, **k):
+        visto["comando"] = comando
+        return type("R", (), {"returncode": 0})()
+    monkeypatch.setattr(modulo.subprocess, "run", run)
+    assert modulo.esegui_comando(["npx", "-v"], {"PATH": "x"}) == 0
+    assert visto["comando"] == ["C:\\bin\\npx.cmd", "-v"]
+
+
+def test_comando_non_eseguibile_da_126_senza_traceback(tmp_path):
+    env_file = tmp_path / "chiavi.env"; env_file.write_text("A=1\n", encoding="utf-8")
+    nomi = tmp_path / "nomi.txt"; nomi.write_text("A\n", encoding="utf-8")
+    non_eseguibile = tmp_path / "non-eseguibile.sh"
+    non_eseguibile.write_text("#!/bin/sh\necho ciao\n", encoding="utf-8")
+    non_eseguibile.chmod(0o644)
+    r = esegui(SCRIPT, "--env", env_file, "--nomi", nomi, "--", non_eseguibile)
+    assert r.returncode == 126
+    assert "permesso negato" in r.stderr and "Traceback" not in r.stderr

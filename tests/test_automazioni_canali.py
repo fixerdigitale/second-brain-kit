@@ -186,3 +186,17 @@ def test_coda_prova_normale(tmp_path):
     (vault / "CODA.md").write_text("## Lavoro finto\nScrivi un file.\n", encoding="utf-8")
     r = esegui(script, "--vault", vault, "--prova", env=env_pulito(home=tmp_path / "home"), cwd=vault)
     assert r.returncode == 0 and "farei: Lavoro finto" in r.stdout
+
+
+def test_cartella_cliente_toglie_punto_finale_e_dice_il_motivo(tmp_path, monkeypatch, capsys):
+    script = PACCHETTI / "canali-drive-cartelle-cliente" / "cartella_cliente.py"
+    modulo = _modulo("cartella_cliente_punto", script)
+    monkeypatch.setattr(modulo, "RADICE", tmp_path / "drive/Clienti")
+    modulo.RADICE.parent.mkdir(parents=True)
+    assert modulo.main(["script", "crea", "Acme S.r.l."]) == 0
+    assert (modulo.RADICE / "Acme S.r.l" / "04 Consegne").is_dir()
+    for nome, motivo in (("..", "«..»"), ("a/b", "una sola cartella"), (" . ", "«..»"),
+                         ("", "vuoto"), ("...", "vuoto"), ("NUL.", "riservato")):
+        capsys.readouterr()
+        assert modulo.main(["script", "crea", nome]) == 2
+        assert motivo in capsys.readouterr().out, nome

@@ -17,7 +17,7 @@ Drive la carica da solo.
 **Come si prova.** `python3 cartella_cliente.py crea "Cliente Prova"`, poi `python3 cartella_cliente.py elenco`.
 Controlla sul sito di Drive che le cartelle siano comparse. Poi cancella «Cliente Prova» a mano.
 
-Il nome non può contenere `/` o `\`. Lo script rifiuta anche i nomi riservati da Windows, come `con`, `nul`, `aux`, `com1` e `lpt1`, anche quando gira su Mac o Linux.
+Il nome non può contenere `/` o `\`, né essere vuoto, `.` o `..`. Punto e spazi finali si tolgono da soli (`Acme S.r.l.` diventa la cartella `Acme S.r.l`), perché Windows non li accetta. Lo script rifiuta anche i nomi riservati da Windows, come `con`, `nul`, `aux`, `com1` e `lpt1`, anche quando gira su Mac o Linux.
 
 **Limiti.** Un Google Doc o un Foglio vero (non un file .docx) si crea dal sito o con un connettore
 di Google; lo script crea solo cartelle. Lo script non cancella e non sposta mai niente.

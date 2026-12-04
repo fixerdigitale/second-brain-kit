@@ -17,7 +17,7 @@ L'idea: guardare il risultato, non se una cosa è partita. Un backup «partito»
 
 Il comando si scrive come lista (`["git", "-C", "...", "status"]`): non passa dalla shell.
 
-In `sito_browser`, `solo_stesso_dominio` è `true` se non lo scrivo. Così un 403 o 429 di un CDN esterno non fa risultare rotto il mio sito. Lo imposto a `false` solo quando voglio controllare anche le terze parti.
+In `sito_browser`, `solo_stesso_dominio` è `true` se non lo scrivo. Così un 403 o 429 di un CDN esterno non fa risultare rotto il mio sito. «Stesso dominio» vuol dire stesso sito: per `sito.it` contano come interni anche `www.sito.it`, `cdn.sito.it` e `static.sito.it` (si confrontano gli ultimi due pezzi del nome, tre per `co.uk`, `com.au` e simili). Lo imposto a `false` solo quando voglio controllare anche le terze parti. Se il file di configurazione non si legge o non è JSON valido, lo script lo dice e esce con codice 2.
 
 ## Dove si copia
 
@@ -61,6 +61,6 @@ Mac: `launchctl unload ~/Library/LaunchAgents/local.controlli-salute.plist` e ca
 
 ## English
 
-`controlli.py` runs browser-like site checks (page, same-domain scripts, CSS imports and fonts must return 200), detects scheduled jobs whose result or log stopped changing, and keeps checking after one check raises an error. Set `solo_stesso_dominio` to `false` to include third parties. It notifies only when a state changes: once when it breaks, once when it recovers.
+`controlli.py` runs browser-like site checks (page, same-domain scripts, CSS imports and fonts must return 200), detects scheduled jobs whose result or log stopped changing, and keeps checking after one check raises an error. `solo_stesso_dominio` (default `true`) treats subdomains of the same site (www., cdn., static.) as the same site, comparing the last two labels of the host name (three for co.uk, com.au); set it to `false` to include third parties. A missing or invalid config exits with code 2 and a clear message. It notifies only when a state changes: once when it breaks, once when it recovers.
 
 Install: write your checks in `controlli.json`, test them with `python3 controlli.py --prova`, then schedule `controlli.py` every hour. It only runs while the PC is on: for sites that must stay up at night use an external monitor.

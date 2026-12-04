@@ -4,8 +4,10 @@ import argparse
 import html
 import json
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -77,8 +79,14 @@ def blocco(titolo, testo):
 
 def leggi_sicuro(percorso, scanner=None):
     if scanner:
+        # Lo scanner vede una copia con nome neutro: «ACCESSI.md» o «chiavi.md» non devono
+        # bastare a escludere il file, conta solo il contenuto.
         try:
-            r = subprocess.run([sys.executable, str(scanner), str(percorso)], capture_output=True, timeout=60)
+            with tempfile.TemporaryDirectory() as tmp:
+                suffisso = percorso.suffix.lower() if percorso.suffix.lower() in (".csv", ".tsv") else ".txt"
+                copia = Path(tmp) / ("contenuto" + suffisso)
+                shutil.copyfile(percorso, copia)
+                r = subprocess.run([sys.executable, str(scanner), str(copia)], capture_output=True, timeout=60)
         except (OSError, subprocess.SubprocessError):
             return "escluso: controllo chiavi non riuscito"
         if r.returncode == 1:

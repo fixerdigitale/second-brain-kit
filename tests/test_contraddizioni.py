@@ -76,3 +76,23 @@ def test_hook_contraddizioni_utf8_con_stdio_cp1252(tmp_path):
     env = env_pulito(PYTHONIOENCODING="cp1252", PYTHONUTF8="0")
     r = esegui(PACCHETTO / "contraddizioni_sessione.py", "--aperte", aperte, env=env, stdin="{}")
     assert r.returncode == 0 and "attività.md" in r.stdout and "🚀" in r.stdout
+
+
+def test_aperte_confronta_il_nome_del_file_anche_senza_md_e_tiene_le_voci_senza_file(tmp_path):
+    memoria = tmp_path / "memory"; memoria.mkdir()
+    (memoria / "a.md").write_text("uno\n", encoding="utf-8")
+    (memoria / "b.md").write_text("due\n", encoding="utf-8")
+    regole = tmp_path / "CLAUDE.md"; regole.write_text("# Regole\n", encoding="utf-8")
+    stato = tmp_path / "stato"; stato.mkdir()
+    (stato / "aperte.json").write_text(json.dumps([
+        {"file": "memory/b", "memoria_dice": "resta, b esiste"},
+        {"file": "/vecchio/percorso/cancellato", "memoria_dice": "sparisce"},
+        {"memoria_dice": "senza file, resta"}]), encoding="utf-8")
+    claude = tmp_path / "claude"
+    claude.write_text("#!/bin/sh\necho '{\"contraddizioni\":[]}'\n", encoding="utf-8")
+    claude.chmod(0o755)
+    r = esegui(PACCHETTO / "contraddizioni.py", "--memoria", memoria, "--claude-md", regole,
+               "--stato", stato, "--claude", claude, "--max-caratteri", "1")
+    assert r.returncode == 0, r.stderr
+    dette = [x["memoria_dice"] for x in json.loads((stato / "aperte.json").read_text(encoding="utf-8"))]
+    assert dette == ["resta, b esiste", "senza file, resta"]

@@ -79,3 +79,29 @@ def test_controlli_utf8_con_stdio_cp1252(tmp_path):
     env = env_pulito(PYTHONIOENCODING="cp1252", PYTHONUTF8="0")
     r = esegui(SCRIPT, "--config", config, "--prova", env=env)
     assert r.returncode == 0 and "attività 🚀" in r.stdout
+
+
+def test_solo_stesso_dominio_accetta_i_sottodomini_e_non_le_terze_parti(monkeypatch):
+    html = (b'<script src="https://cdn.sito.it/a.js"></script><script src="https://static.sito.it/b.js"></script>'
+            b'<script src="https://www.sito.it/c.js"></script><script src="https://altro.example/d.js"></script>')
+    letti = []
+    def finto(u, timeout=20):
+        letti.append(u)
+        return (200, html) if u == "https://sito.it/" else (200, b"ok")
+    monkeypatch.setattr(MOD, "leggi_url", finto)
+    ok, _ = MOD.controllo_sito_browser({"url": "https://sito.it/"})
+    assert ok
+    assert {"https://cdn.sito.it/a.js", "https://static.sito.it/b.js", "https://www.sito.it/c.js"} <= set(letti)
+    assert "https://altro.example/d.js" not in letti
+    assert MOD.stesso_sito("https://a.example.co.uk/", "https://www.example.co.uk/")
+    assert not MOD.stesso_sito("https://a.altro.co.uk/", "https://www.example.co.uk/")
+
+
+def test_config_illeggibile_o_rotta_da_codice_2_senza_traceback(tmp_path):
+    from conftest import esegui, env_pulito
+    env = env_pulito(home=tmp_path / "home")
+    rotto = tmp_path / "rotto.json"
+    rotto.write_text("{non json", encoding="utf-8")
+    for config in (rotto, tmp_path / "manca.json"):
+        r = esegui(SCRIPT, "--config", config, "--prova", env=env, cwd=tmp_path)
+        assert r.returncode == 2 and "Config non utilizzabile" in r.stderr and "Traceback" not in r.stderr

@@ -109,3 +109,46 @@ def test_hook_ripiega_sullo_scanner_se_gitleaks_non_conosce_git(tmp_path):
                        capture_output=True, text=True)
     assert r.returncode == 2
     assert "possibile chiave" not in r.stderr
+
+
+def _ambiente_hook(tmp_path, con_gitleaks=None):
+    binario = tmp_path / "bin"
+    binario.mkdir()
+    for nome in ("python3", "git", "env", "sh"):
+        sorgente = shutil.which(nome)
+        if sorgente:
+            os.symlink(sorgente, binario / nome)
+    if con_gitleaks:
+        g = binario / "gitleaks"
+        g.write_text(con_gitleaks, encoding="utf-8")
+        os.chmod(g, 0o755)
+    home = tmp_path / "home"
+    home.mkdir()
+    return env_pulito(home=home, PATH=binario, GIT_CONFIG_GLOBAL=home / ".gitconfig")
+
+
+def test_hook_mostra_l_output_redatto_di_gitleaks_quando_blocca(tmp_path):
+    env = _ambiente_hook(tmp_path, "#!/bin/sh\necho 'Finding: REDACTED' >&2\necho 'File: config.txt' \nexit 1\n")
+    assert "--redact" in (PACCHETTO / "pre-commit").read_text(encoding="utf-8")
+    r = subprocess.run([str(PACCHETTO / "pre-commit")], env=env, cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == 1
+    assert "Finding: REDACTED" in r.stderr and "File: config.txt" in r.stderr
+
+
+def test_hook_riserva_mostra_il_percorso_originale_non_quello_temporaneo(tmp_path):
+    env = _ambiente_hook(tmp_path)
+    hook = tmp_path / "hook"
+    hook.mkdir()
+    for nome in ("pre-commit", "cerca_segreti.py"):
+        shutil.copy2(PACCHETTO / nome, hook / nome)
+    os.chmod(hook / "pre-commit", 0o755)
+    repo = tmp_path / "repo"
+    (repo / "sotto").mkdir(parents=True)
+    git(repo, env, "init")
+    (repo / "sotto" / "config.txt").write_text("token=" + FINTO_GITHUB + "\n", encoding="utf-8")
+    git(repo, env, "add", "sotto/config.txt")
+    r = subprocess.run([str(hook / "pre-commit")], env=env, cwd=repo, capture_output=True, text=True)
+    uscita = r.stdout + r.stderr
+    assert r.returncode == 1
+    assert "sotto/config.txt:1:" in uscita
+    assert "controllo-commit-" not in uscita and FINTO_GITHUB not in uscita

@@ -8,7 +8,7 @@
 
 **Come si usa.** `python pannello.py --cartella <cartella-vault> --uscita <cartella-vault>/pannello.html`. Poi apri `pannello.html` con un doppio clic. Rilancia il comando quando cambiano i file.
 
-Prima di copiare un file nella pagina, lo script usa `cerca_segreti.py` se si trova accanto a `pannello.py` o se lo indico con `--scanner <percorso>`. Altrimenti controlla le forme più note di chiavi. Un file sospetto viene sostituito da `escluso: sembra contenere una chiave`. Di ogni file entrano al massimo 200 KB; oltre quel limite compaiono le prime righe e `… file tagliato`.
+Prima di copiare un file nella pagina, lo script usa `cerca_segreti.py` se si trova accanto a `pannello.py` o se lo indico con `--scanner <percorso>`. Altrimenti fa un controllo minimo, che copre solo `sk-`, `ghp_`, `AKIA` e le chiavi private PEM: per coprire di più metti `cerca_segreti.py` del kit accanto a `pannello.py` o passa `--scanner <percorso>`. Lo scanner legge una copia con nome neutro: il nome del file (`ACCESSI.md`, `chiavi.md`) non basta a escluderlo, conta il contenuto. Un file sospetto viene sostituito da `escluso: sembra contenere una chiave`. Di ogni file entrano al massimo 200 KB; oltre quel limite compaiono le prime righe e `… file tagliato`.
 
 **Come si prova.** Crea una cartella di prova con `TASK.md`, `DA-APPROVARE.md` ed `ELEMENTI.md`. Genera il pannello e aprilo senza connessione. Le cinque domande devono comparire e il contenuto dei tre file deve stare nella sezione giusta.
 
@@ -18,4 +18,4 @@ Prima di copiare un file nella pagina, lo script usa `cerca_segreti.py` se si tr
 
 ## English
 
-`pannello.py` reads local kit files and generates one self-contained `pannello.html` answering five questions. It starts no server and uses no network. Before including a file it uses a nearby or `--scanner` secret scanner, otherwise a small built-in check. Suspicious files are excluded and each file is capped at 200 KB. Run `python pannello.py --cartella <vault> --uscita <vault>/pannello.html`, then open the result with a double click.
+`pannello.py` reads local kit files and generates one self-contained `pannello.html` answering five questions. It starts no server and uses no network. Before including a file it uses a nearby or `--scanner` secret scanner, otherwise a minimal built-in check that only covers `sk-`, `ghp_`, `AKIA` and PEM private keys; to cover more, put the kit's `cerca_segreti.py` next to `pannello.py` or pass `--scanner`. The scanner sees a neutrally named copy, so a file name like `ACCESSI.md` alone never excludes it; only its content does. Suspicious files are excluded and each file is capped at 200 KB. Run `python pannello.py --cartella <vault> --uscita <vault>/pannello.html`, then open the result with a double click.

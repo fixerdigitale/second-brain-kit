@@ -20,16 +20,31 @@ def gh(*args):
 
 def proprietari():
     utente = json.loads(gh("api", "user"))["login"]
-    pagine = json.loads(gh("api", "user/orgs", "--paginate", "--slurp"))
-    organizzazioni = [x for pagina in pagine for x in pagina] if pagine and isinstance(pagine[0], list) else pagine
+    organizzazioni = json_concatenati(gh("api", "user/orgs", "--paginate"))
     return [utente] + [x["login"] for x in organizzazioni]
+
+
+def json_concatenati(testo):
+    """gh --paginate stampa un array JSON per pagina, uno dopo l'altro: li legge tutti in una lista."""
+    decodificatore, i, elementi = json.JSONDecoder(), 0, []
+    while True:
+        while i < len(testo) and testo[i].isspace():
+            i += 1
+        if i >= len(testo):
+            return elementi
+        pezzo, i = decodificatore.raw_decode(testo, i)
+        elementi.extend(pezzo if isinstance(pezzo, list) else [pezzo])
 
 
 def scrivi_esito(percorso, stato, dettaglio):
     p = pathlib.Path(percorso).expanduser()
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(f"Data: {datetime.datetime.now().astimezone().isoformat(timespec='seconds')} | {stato} | {dettaglio}\n",
-                 encoding="utf-8")
+    try:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(f"Data: {datetime.datetime.now().astimezone().isoformat(timespec='seconds')} | {stato} | {dettaglio}\n",
+                     encoding="utf-8")
+    except OSError as e:
+        print(f"Errore: non riesco a scrivere l'esito in {p}: {e}", file=sys.stderr)
+        raise SystemExit(1)
 
 
 def ammessi_da(percorso):

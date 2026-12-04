@@ -28,13 +28,26 @@ SOTTOCARTELLE = {
 }
 
 
-def crea(nome: str) -> Path:
-    riservato = nome.rstrip(" .").split(".", 1)[0].upper()
+def pulisci_nome(nome: str) -> str:
+    """Toglie punto e spazi finali (Windows non li accetta: «Acme S.r.l.» diventa «Acme S.r.l»)
+    e rifiuta quello che non può essere il nome di una sola cartella."""
+    if "/" in nome or "\\" in nome:
+        raise ValueError("Il nome deve essere una sola cartella: non può contenere / o \\.")
+    if nome.strip() in {".", ".."}:
+        raise ValueError("Il nome non può essere «.» o «..»: indicherebbe un'altra cartella.")
+    pulito = nome.strip().rstrip(" .")
+    if not pulito:
+        raise ValueError("Il nome è vuoto (o fatto solo di spazi e punti).")
     nomi_windows = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)),
                     *(f"LPT{i}" for i in range(1, 10))}
-    if (not nome.strip() or "/" in nome or "\\" in nome or nome in {".", ".."} or
-            nome != nome.rstrip(" .") or riservato in nomi_windows):
-        raise ValueError("Il nome deve essere una sola cartella, senza / o \\.")
+    if pulito.split(".", 1)[0].rstrip(" ").upper() in nomi_windows:
+        raise ValueError(f"«{pulito}» è un nome riservato di Windows (con, nul, aux, com1, lpt1…): "
+                         "scegline un altro.")
+    return pulito
+
+
+def crea(nome: str) -> Path:
+    nome = pulisci_nome(nome)
     base = RADICE / nome
     for sotto in SOTTOCARTELLE.values():
         (base / sotto).mkdir(parents=True, exist_ok=True)

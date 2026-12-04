@@ -4,6 +4,7 @@ import argparse
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
@@ -38,8 +39,9 @@ def leggi_env(percorso, ammessi):
         if not NOME.fullmatch(nome):
             raise ValueError(f"riga {numero}: nome non valido")
         valore = valore.strip()
-        if len(valore) >= 2 and valore[0] == valore[-1] and valore[0] in "\"'":
-            valore = valore[1:-1]
+        if valore[:1] in ("\"", "'") and valore.find(valore[0], 1) > 0:
+            # tra virgolette: si legge fino alla virgoletta di chiusura, il resto (commento) si scarta
+            valore = valore[1:valore.find(valore[0], 1)]
         else:
             valore = re.sub(r"\s+#.*$", "", valore).rstrip()
         if nome in ammessi:
@@ -49,6 +51,10 @@ def leggi_env(percorso, ammessi):
 
 def esegui_comando(comando, ambiente):
     if WINDOWS:
+        # su Windows serve il percorso intero per trovare anche i .cmd e i .bat
+        trovato = shutil.which(comando[0], path=ambiente.get("PATH") or ambiente.get("Path"))
+        if trovato:
+            comando = [trovato, *comando[1:]]
         return subprocess.run(comando, env=ambiente).returncode
     os.execvpe(comando[0], comando, ambiente)
 
@@ -74,6 +80,10 @@ def main(argv=None):
     except FileNotFoundError:
         print("con-chiavi: comando non trovato", file=sys.stderr)
         return 127
+    except PermissionError:
+        print("con-chiavi: permesso negato sul comando (non è eseguibile o la cartella non è accessibile)",
+              file=sys.stderr)
+        return 126
 
 
 if __name__ == "__main__":

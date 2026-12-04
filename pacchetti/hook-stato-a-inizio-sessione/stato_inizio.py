@@ -8,8 +8,10 @@ deve arrivare da solo, non quando qualcuno si ricorda di leggerlo.
 I file da leggere stanno in stato_file.txt, accanto a questo script: un percorso per riga.
 Solo libreria standard. Mac, Windows, Linux. Ogni errore = una riga che dice cosa manca.
 """
-import datetime
 import argparse
+import contextlib
+import datetime
+import io
 import json
 import os
 import sys
@@ -37,7 +39,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Hook SessionStart con data e file di stato correnti.")
     ap.add_argument("--elenco", default=ELENCO, help="file con un percorso di stato per riga")
     ap.add_argument("--righe", type=int, default=RIGHE_PER_FILE, help="massimo di righe per file")
-    args = ap.parse_args(argv)
+    # Un hook non deve mai rompere l'avvio: argomenti sbagliati = esce 0 senza output.
+    try:
+        with contextlib.redirect_stderr(io.StringIO()):
+            args, sconosciuti = ap.parse_known_args(argv)
+    except (SystemExit, argparse.ArgumentError):
+        return 0
+    if sconosciuti:
+        return 0
     try:
         json.load(sys.stdin)  # l'input non serve, ma va letto
     except ValueError:
@@ -56,6 +65,7 @@ def main(argv=None):
             parti.append(f"\n--- {percorso}: non leggibile ({type(e).__name__}). Non inventare il contenuto. ---")
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
                                              "additionalContext": "\n".join(parti)}}, ensure_ascii=False))
+    return 0
 
 
 if __name__ == "__main__":

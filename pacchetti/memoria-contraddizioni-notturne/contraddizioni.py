@@ -102,7 +102,17 @@ def main(argv=None):
     except (OSError, ValueError):
         vecchie = []
     esistenti = {p.name for p in files}
-    aperte = [x for x in vecchie if x.get("file") not in processati and x.get("file") in esistenti]
+
+    def nome_file(voce):
+        """Nome del file della voce (anche se scritto con un percorso o senza .md); None se manca."""
+        f = voce.get("file") if isinstance(voce, dict) else None
+        if not f or not isinstance(f, str):
+            return None
+        nome = pathlib.Path(f).name
+        return nome if nome.endswith(".md") or nome in esistenti else nome + ".md"
+
+    aperte = [x for x in vecchie if nome_file(x) is None or
+              (nome_file(x) not in processati and nome_file(x) in esistenti)]
     aperte += trovate
     (stato_dir / "aperte.json").write_text(json.dumps(aperte, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     righe = ["# Contraddizioni fra memoria e regole", "", time.strftime("Controllo: %Y-%m-%d %H:%M"),
