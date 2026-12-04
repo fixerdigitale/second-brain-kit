@@ -13,6 +13,10 @@ Su Windows: py controlli.py
 Solo libreria standard di Python 3. Mac, Windows e Linux.
 
 Tipi di controllo in controlli.json:
+  {"nome": "...", "tipo": "sito_browser", "url": "https://..."}
+      scarica la pagina, gli script, i fogli CSS e i font caricati dai CSS; devono rispondere 200.
+  {"nome": "...", "tipo": "lavoro_fermo", "percorso": "...", "ore_max": 6}
+      il file di esito o log di un lavoro programmato deve essere cambiato entro ore_max.
   {"nome": "...", "tipo": "url", "url": "https://...", "file_collegati": true}
       la pagina deve rispondere 200; con file_collegati controlla anche script, css e immagini
       dello stesso dominio (una pagina a 200 con un .js a 404 per chi la apre è rotta).
@@ -34,6 +38,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from html.parser import HTMLParser
 
 QUI = pathlib.Path(__file__).resolve().parent
 UA = {"User-Agent": "Mozilla/5.0 controlli-salute"}
@@ -70,6 +75,60 @@ def controllo_url(c):
     return True, "200, file collegati ok"
 
 
+class RisorsePagina(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.risorse = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "script" and a.get("src"):
+            self.risorse.append((a["src"], "script"))
+        if tag == "link" and a.get("href") and set((a.get("rel") or "").lower().split()) & {"stylesheet", "preload"}:
+            tipo = "css" if "stylesheet" in (a.get("rel") or "").lower() else (a.get("as") or "file")
+            if tipo in ("css", "style", "font"):
+                self.risorse.append((a["href"], tipo))
+
+
+def controllo_sito_browser(c):
+    codice, corpo = leggi_url(c["url"], int(c.get("timeout", 20)))
+    if codice != 200:
+        return False, f"pagina: {codice or 'nessuna risposta'}"
+    parser = RisorsePagina()
+    parser.feed(corpo.decode("utf-8", "ignore"))
+    coda = [(urllib.parse.urljoin(c["url"], u), tipo) for u, tipo in parser.risorse]
+    viste, rotti, n = set(), [], 0
+    while coda:
+        url, tipo = coda.pop(0)
+        if url in viste or not url.startswith(("http://", "https://")):
+            continue
+        viste.add(url)
+        stato, contenuto = leggi_url(url, int(c.get("timeout", 20)))
+        n += 1
+        if stato != 200:
+            rotti.append(f"{url[:90]} → {stato or 'niente'}")
+            continue
+        if tipo in ("css", "style"):
+            css = contenuto.decode("utf-8", "ignore")
+            for ref in re.findall(r"url\(\s*['\"]?([^)'\"]+)", css, re.I):
+                if not ref.startswith("data:"):
+                    coda.append((urllib.parse.urljoin(url, ref), "font"))
+    if rotti:
+        return False, "file non a 200: " + "; ".join(rotti[:3])
+    return True, f"pagina e {n} file caricati: 200"
+
+
+def controllo_lavoro_fermo(c):
+    p = pathlib.Path(os.path.expanduser(c["percorso"]))
+    if not p.is_file():
+        return False, "il file di esito o log non c'è"
+    ore = (datetime.datetime.now().timestamp() - p.stat().st_mtime) / 3600
+    massimo = float(c["ore_max"])
+    if ore > massimo:
+        return False, f"nessun aggiornamento da {ore:.1f} ore (massimo {massimo:g})"
+    return True, f"ultimo aggiornamento {ore:.1f} ore fa"
+
+
 def controllo_file_recente(c):
     p = pathlib.Path(os.path.expanduser(c["percorso"]))
     if not p.is_file():
@@ -95,7 +154,9 @@ def controllo_comando(c):
     return True, "ok"
 
 
-TIPI = {"url": controllo_url, "file_recente": controllo_file_recente, "comando": controllo_comando}
+TIPI = {"url": controllo_url, "sito_browser": controllo_sito_browser,
+        "file_recente": controllo_file_recente, "lavoro_fermo": controllo_lavoro_fermo,
+        "comando": controllo_comando}
 
 
 def avvisa(testo):

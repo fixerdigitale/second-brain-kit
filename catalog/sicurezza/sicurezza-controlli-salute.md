@@ -21,4 +21,4 @@ status: "PC version of mine"
 
 **When you DON'T need it.** If nothing runs by itself, there's nothing to check. The PC version only checks while the PC is on: for a site that must stay up at night too you need an external monitoring service or a server. And if a service already has reliable alerts of its own, I don't duplicate them.
 
-**How to get it.** Write your checks in `controlli.json`, test them with `--prova`, then schedule `controlli.py` every hour. Instructions: [package guide](../../pacchetti/sicurezza-controlli-salute/LEGGIMI.md).
+**How to get it.** Write your checks in `controlli.json`. Use `sito_browser` for a page plus its scripts, CSS and fonts. Use `lavoro_fermo` when a scheduled job's result or log file must keep changing within N hours. Test with `--prova`, then schedule `controlli.py` every hour. Instructions: [package guide](../../pacchetti/sicurezza-controlli-salute/LEGGIMI.md).
