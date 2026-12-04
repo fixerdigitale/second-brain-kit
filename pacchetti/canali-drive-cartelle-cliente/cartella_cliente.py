@@ -29,6 +29,8 @@ SOTTOCARTELLE = {
 
 
 def crea(nome: str) -> Path:
+    if not nome.strip() or Path(nome).name != nome or nome in {".", ".."}:
+        raise ValueError("Il nome deve essere una sola cartella, senza / o \\.")
     base = RADICE / nome
     for sotto in SOTTOCARTELLE.values():
         (base / sotto).mkdir(parents=True, exist_ok=True)
@@ -51,14 +53,19 @@ def main(argv) -> int:
         print("Serve il nome del cliente.")
         return 2
     nome = argv[2]
-    if argv[1] == "crea":
-        print(f"Pronta: {crea(nome)}")
-        return 0
     tipo = argv[3] if len(argv) > 3 else "lavoro"
-    if tipo not in SOTTOCARTELLE:
+    if argv[1] == "dove" and tipo not in SOTTOCARTELLE:
         print(f"Tipo sconosciuto. Scegli fra: {', '.join(SOTTOCARTELLE)}")
         return 2
-    print(crea(nome) / SOTTOCARTELLE[tipo])
+    try:
+        base = crea(nome)
+    except ValueError as e:
+        print(e)
+        return 2
+    if argv[1] == "crea":
+        print(f"Pronta: {base}")
+        return 0
+    print(base / SOTTOCARTELLE[tipo])
     return 0
 
 

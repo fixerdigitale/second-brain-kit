@@ -27,7 +27,7 @@ Claude Code. Qui è un file: niente server, niente database.
 Un tratto aperto e dimenticato conta al massimo 4 ore (`MAX_MINUTI_TRATTO` in cima al file).
 Chi inizia una task nuova mette in pausa da solo quella su cui stava lavorando.
 
-**Se vuoi il tempo contato da solo.** Il pacchetto `pacchetti/hook-tempo-per-progetto/` registra con
+**Se vuoi il tempo contato da solo.** Il pacchetto `pacchetti/hook-tempo-per-task/` registra con
 gli hook quanto lavori con Claude in ogni cartella. Le due cose si sommano a mano: il registro ti dice
 i minuti, `board.py tempo` li scrive sulla task.
 
