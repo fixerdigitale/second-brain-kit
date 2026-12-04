@@ -306,13 +306,16 @@ def prepara(catalogo, stato, studio, avvisi=None):
             del x["_posizione"]
     inizio = primi_tre(sezioni["adatte"])
     slug_inizio = [x["slug"] for x in inizio]
+    # I primi tre li propone lo script; il modello può sostituirli solo con altri candidati
+    # (le prime 6 adatte nell'ordine), se la prova della persona lo giustifica.
+    candidati = [x["slug"] for x in sezioni["adatte"][:max(6, len(inizio))]]
     capacita = studio.get("capacita_avanzate") or []
     if not isinstance(capacita, list):
         raise DatiNonValidi("capacita_avanzate deve essere una lista")
     totali = {nome: len(voci) for nome, voci in sezioni.items()}
     return {
         "versione": 1, "tono": tono, "ambiente": nome_ambiente, "ha_server": ha_server,
-        "totale_catalogo": len(schede), "inizia_da_qui": inizio,
+        "totale_catalogo": len(schede), "inizia_da_qui": inizio, "candidati_inizio": candidati,
         "altri_adatti": [x for x in sezioni["adatte"] if x["slug"] not in slug_inizio],
         "altri_migliorabili": sezioni["migliorabili"],
         "ce_l_hai": sezioni["ce_l_hai"], "da_chiarire": sezioni["da_chiarire"],
@@ -343,7 +346,8 @@ def riassunto(dati, percorso, millisecondi):
                 t["da_chiarire"], t["non_adesso"], millisecondi),
              "tono %s, ambiente %s" % (dati["tono"], dati["ambiente"]),
              "primi tre (%d): %s" % (len(dati["inizia_da_qui"]),
-                                      ", ".join(x["slug"] for x in dati["inizia_da_qui"]) or "-")]
+                                      ", ".join(x["slug"] for x in dati["inizia_da_qui"]) or "-"),
+             "candidati per i primi tre: %s" % (", ".join(dati.get("candidati_inizio") or []) or "-")]
     elenchi = (("altri_adatti", "altri_adatti"), ("altri_migliorabili", "migliorabili"),
                ("ce_l_hai", "ce_l_hai"), ("da_chiarire", "da_chiarire"), ("non_adesso", "non_adesso"))
     for chiave, nome in elenchi:

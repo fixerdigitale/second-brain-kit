@@ -233,11 +233,24 @@ def controlla_preparato(sezioni, preparato, info):
             voluta = decise.get(slug)
             if voluta is None or voluta == "da_chiarire" or voluta == sezione:
                 continue
+            if {voluta, sezione} == {"inizia", "altri_adatti"}:
+                continue   # scambio fra i primi tre e gli altri adatti: lo controlla il blocco sotto
             errori.append("%s sta in «%s», lo script l'ha messa in «%s»" % (slug, sezione, voluta))
     attesi = [x.get("slug") for x in preparato.get("inizia_da_qui") or [] if isinstance(x, dict)]
-    if sezioni["inizia"] != attesi:
-        errori.append("i primi tre non coincidono con lo script: nel piano %s, preparati %s"
-                      % (", ".join(sezioni["inizia"]) or "-", ", ".join(attesi) or "-"))
+    candidati = preparato.get("candidati_inizio") or attesi
+    fuori = [s for s in sezioni["inizia"] if s not in candidati]
+    if fuori:
+        errori.append("primi tre fuori dai candidati dello script: %s (candidati: %s)"
+                      % (", ".join(fuori), ", ".join(candidati) or "-"))
+    gruppi = {}
+    for x in preparato.get("inizia_da_qui", []) + preparato.get("altri_adatti", []):
+        if isinstance(x, dict):
+            gruppi[x.get("slug")] = x.get("gruppo_piano")
+    conta = {}
+    for s in sezioni["inizia"]:
+        conta[gruppi.get(s)] = conta.get(gruppi.get(s), 0) + 1
+    if len(set(gruppi.get(c) for c in candidati)) > 1 and max(conta.values() or [0]) > 2:
+        errori.append("più di due dello stesso gruppo fra i primi tre")
     if info["migliore"] and not info["voci_sezione"]:
         errori.append("un confronto dice «il tuo è migliore» ma manca la sezione «Dove il tuo setup è migliore»"
                       " (con almeno una voce)")

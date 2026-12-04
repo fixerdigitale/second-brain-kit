@@ -155,8 +155,10 @@ def preparato_json(tmp_path, **sezioni):
             "da_chiarire": [], "non_adesso": [], "capacita_avanzate": []}
     base.update(sezioni)
     percorso = tmp_path / "piano-preparato.json"
-    percorso.write_text(json.dumps({k: [{"slug": "s%d" % n} for n in v] if k != "capacita_avanzate" else v
-                                    for k, v in base.items()}), encoding="utf-8")
+    dati = {k: [{"slug": "s%d" % n} for n in v] if k != "capacita_avanzate" else v for k, v in base.items()}
+    if "candidati_inizio" in dati:
+        dati["candidati_inizio"] = ["s%d" % n for n in sezioni["candidati_inizio"]]
+    percorso.write_text(json.dumps(dati), encoding="utf-8")
     return percorso
 
 
@@ -188,7 +190,11 @@ def test_preparato_rifiuta_sezione_cambiata_e_primi_tre_diversi(tmp_path):
     scambio = piano_valido().replace(link(3), "@@").replace(link(4), link(3)).replace("@@", link(4))
     piano.write_text(scambio, encoding="utf-8")
     r = esegui(SCRIPT, piano, "--catalogo", catalogo, "--preparato", preparato_di_piano_valido(tmp_path))
-    assert r.returncode == 1 and "primi tre non coincidono" in r.stderr
+    assert r.returncode == 1 and "fuori dai candidati" in r.stderr
+    # se lo script ha messo la 4 fra i candidati, lo scambio con un motivo è ammesso
+    con_candidati = preparato_di_piano_valido(tmp_path, candidati_inizio=[1, 2, 3, 4])
+    r = esegui(SCRIPT, piano, "--catalogo", catalogo, "--preparato", con_candidati)
+    assert r.returncode == 0, r.stderr
 
 
 def test_preparato_le_da_chiarire_si_possono_spostare(tmp_path):

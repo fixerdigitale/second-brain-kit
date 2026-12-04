@@ -84,6 +84,12 @@ vale `non so`). Applica senza giudizio queste regole, documentate anche nel codi
   esauriti, il posto si riempie anche dallo stesso gruppo;
 - conteggi presi dalle sezioni, mai fatti a mente.
 
+**Primi tre.** Lo script li propone e stampa anche i «candidati per i primi tre» (le prime 6 adatte
+nell'ordine). Tieni i suoi tre, salvo quando la prova della persona dice che uno non serve adesso (per
+esempio la scheda stessa, in «quando non ti serve», esclude il suo caso): allora sostituiscilo con il
+candidato successivo e scrivi il motivo in «Perché ora». Mai una scheda fuori dai candidati, mai più di due
+dello stesso gruppo.
+
 Esce 0 e stampa un **riassunto compatto**: conteggi, primi tre, e per ogni sezione l'elenco degli slug
 con una parola (gruppo, esito o motivo). **Leggi quello, non l'intero `piano-preparato.json`** (circa
 110 KB): apri il JSON solo per i campi di una scheda precisa (`prova`, `motivo`, `titolo`, `scheda`).
@@ -178,18 +184,20 @@ del punto 2: esito esplicito, `Prova:` e `Perché:`, a ogni tono. `controlla_pia
    **l'elenco dei file esclusi** (quelli segnalati da `cerca-segreti` e quelli che la persona ha
    escluso, con la frase della regola ferma 14 di `onboarding`), il tono, la lingua e l'indice. Leggi
    la sua ultima riga «File della persona aperti» (regola ferma 15 di `onboarding`). Correggi. Poi scrivi
-   `second-brain/PIANO-UPGRADE.md`.
+   `second-brain/PIANO-UPGRADE.md`. L'ordine è questo: prima la revisione, poi il piano scritto, poi il
+   controllo del passo 6, una volta sola. Non controllare prima della revisione: rifaresti il lavoro due volte.
 6. Esegui `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/controlla_piano.py"
    "<cartella>/second-brain/PIANO-UPGRADE.md" --preparato "<cartella>/second-brain/.onboarding/piano-preparato.json"`.
    Con `--preparato` controlla anche che ogni scheda stia nella sezione decisa dallo script e che i
-   primi tre coincidano; le sole schede che puoi spostare sono le «Da chiarire», dopo la risposta della
-   persona. Se un confronto dice «il tuo è migliore», la sezione «Dove il tuo setup è migliore» deve
+   primi tre vengano dai candidati; le sole schede che puoi spostare sono le «Da chiarire», dopo la
+   risposta della persona. Se un confronto dice «il tuo è migliore», la sezione «Dove il tuo setup è migliore» deve
    esistere. Se esce 1, correggi l'elenco degli errori e rilancialo;
    non mostrare il piano finché non esce 0. Solo allora genera l'HTML con `pagina.py`.
 7. Stato: `piano.data`, `piano.file`, `piano.rimisura_dal` in una chiamata `stato.py imposta-molti`;
-   `piano.passi` con `imposta` a parte (lista di
+   `piano.passi` con `stato.py aggiungi piano.passi '<oggetto JSON>'`, una chiamata per passo (oggetto
    `{"scheda": "<slug>", "missione": "<id della missione di installa, se diverso>", "titolo":
-   "<breve>", "minuti": N}`). Il campo `missione` serve alla riga di ripresa: per esempio
+   "<breve, massimo 40 caratteri>", "minuti": N}`); se la lista c'era già da un giro precedente, prima
+   `stato.py imposta piano.passi '[]'`. Il campo `missione` serve alla riga di ripresa: per esempio
    `sicurezza-permessi-deny-ask` si fa con la missione `regole-deny`. In `piano.passi` vanno solo i
    primi tre (lo stato accetta al massimo 300 caratteri per valore): l'elenco intero vive nel PIANO.
    Quando i primi tre sono fatti o saltati e la persona vuole andare avanti, aggiungi il passo dopo

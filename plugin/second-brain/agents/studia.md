@@ -134,7 +134,9 @@ Gli esiti ammessi sono `si`, `in parte`, `no`, `non so`:
 - `no`: hai cercato i segni e non ci sono;
 - `non so`: i segni sono vuoti, la cartella non era autorizzata o la prova non basta.
 
-`ha_server` dice se la persona ha un server, senza fare domande: `si` con la prova se `~/.ssh/config`
+`ha_server` dice se la persona ha un server, senza fare domande. **Prima** guarda se `~/.ssh` è fra le
+cartelle autorizzate e non è in una regola deny: se non lo è, non provarci e scrivi `non so` (o usa solo
+`CLAUDE.md` e gli script). Se è autorizzata: `si` con la prova se `~/.ssh/config`
 ha almeno una riga `Host` (solo Grep con `output_mode: count` sul pattern `^\s*Host\s`: il file non si
 apre con Read, contiene indirizzi e utenti), oppure se il `CLAUDE.md` o gli script nominano un VPS o
 un server, o ci sono script di deploy (`deploy.sh`, workflow di deploy); `no` se hai cercato e non c'è;

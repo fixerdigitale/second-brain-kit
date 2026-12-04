@@ -215,3 +215,15 @@ def test_senza_git_le_schede_di_git_vanno_in_non_adesso(tmp_path):
     assert "git" in dati["non_adesso"][0]["motivo"]
     r, dati = prepara_con(tmp_path, schede, STATO_BASE, esiti, {"usa_git": {"esito": "si", "prova": "2 .git"}})
     assert dati["non_adesso"] == []
+
+
+def test_candidati_per_i_primi_tre_sono_le_prime_sei_adatte(tmp_path):
+    nomi = ["s%d" % n for n in range(1, 9)]
+    schede = [scheda(n, "1-non-perdere" if i % 2 else "3-non-rifare") for i, n in enumerate(nomi)]
+    esiti = {n: {"esito": "no", "prova": ""} for n in nomi}
+    r, dati = prepara_con(tmp_path, schede, STATO_BASE, esiti)
+    assert r.returncode == 0, r.stderr
+    adatte = [x["slug"] for x in dati["inizia_da_qui"] + dati["altri_adatti"]]
+    assert len(dati["candidati_inizio"]) == 6
+    assert set(x["slug"] for x in dati["inizia_da_qui"]) <= set(dati["candidati_inizio"]) <= set(adatte)
+    assert "candidati per i primi tre:" in r.stdout
