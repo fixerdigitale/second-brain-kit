@@ -167,6 +167,7 @@ SEGNI = {
     "skill-brand-e-logo": "skill con descrizioni per strategia di brand, voce, identita', naming, linee guida o progettazione di loghi",
     "skill-cerca-strumento": "una skill o procedura che confronta strumenti da piu' fonti, controlla manutenzione, permessi, licenza e codice, e registra anche quelli scartati",
     "skill-copy-italiano": "una skill di copy in italiano che controlla tono concreto, urgenza e scarsita' vere, garanzie e tic da testo AI",
+    "skill-video-dal-copione": "una skill video con trattamento, timeline in secondi, controllo dei fatti, fotogrammi di prova e verifica del render",
     "skill-design-dodici": "un gruppo di almeno 5 skill di design e un modello di brief che le elenca e chiede cosa ha cambiato ciascuna",
     "skill-grilling": "una skill grilling / intervista che fa domande a round sulle decisioni difficili e propone una risposta per ciascuna",
     "skill-media": "skill o script per almeno 3 fra immagini, video, trascrizione, voce, musica, sfondo o lipsync, con servizi e costi indicati",
