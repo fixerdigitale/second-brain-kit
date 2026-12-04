@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/a_che_punto.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

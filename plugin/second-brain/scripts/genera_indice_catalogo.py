@@ -128,6 +128,7 @@ SEGNI = {
     "automazioni-semaforo-consumi": "statusLine o script che registra i limiti del piano e ferma o rinvia i lavori lunghi quando il consumo supera una soglia",
     "hook-domanda-breve": "un hook UserPromptSubmit che riconosce le domande brevi e chiede una risposta corta senza avviare lavoro",
     "hook-piu-temi-un-elenco": "un hook UserPromptSubmit che riconosce messaggi lunghi con piu' temi e chiede un elenco iniziale di cio' che ha capito",
+    "hook-a-che-punto": "un hook UserPromptSubmit che riconosce richieste di stato o riepilogo e chiede le quattro parti fatto, manca, prossimo passo, serve da te",
     "hook-guardia-email": "un hook PreToolUse che cerca indirizzi email in comandi o richieste web e blocca le destinazioni non autorizzate",
     "hook-plugin-claude-council": "plugin, skill o comando council / secondo parere che manda la stessa domanda a piu' modelli",
     "hook-smistatore-procedure": "un hook UserPromptSubmit che abbina le parole del messaggio a procedure o skill da aprire",
