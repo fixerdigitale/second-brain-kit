@@ -24,3 +24,5 @@ stato: versione per PC del mio
 **Come prenderlo.** Copia `call_in_markdown.py` in `~/.claude/strumenti/` e `scheda-call/` in `~/.claude/skills/scheda-call/`. Scarica le trascrizioni in una cartella e lancia `python3 call_in_markdown.py <cartella-trascrizioni> <cartella-vault>/Call`; poi in Claude Code «fammi la scheda della call». La versione che parte da sola a fine call chiede un server.
 
 Istruzioni passo per passo: [LEGGIMI del pacchetto](../../pacchetti/ricerca-call-trascritte/LEGGIMI.md).
+
+Se hai solo audio o video, prima puoi creare TXT e SRT con le [trascrizioni locali](ricerca-trascrizioni-locali.md).

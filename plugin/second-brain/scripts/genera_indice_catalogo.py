@@ -195,6 +195,7 @@ SEGNI = {
     "ricerca-archivio-soluzioni": "una cartella soluzioni/ o simile con problemi risolti e la loro causa",
     "ricerca-inventario-notturno": "un INVENTARIO.md o simile, rigenerato da uno script",
     "ricerca-call-trascritte": "trascrizioni di call in Markdown nel vault (cartella Call/ o simile)",
+    "ricerca-trascrizioni-locali": "uno script locale che usa faster-whisper o Whisper e scrive trascrizioni TXT e sottotitoli SRT con i tempi",
     "agenti-esecutore-costruttore": "sotto-agenti in .claude/agents/ con un modello piu' piccolo (haiku, sonnet)",
     "agenti-regia-e-smistamento": "una skill o una regola che dice chi fa quale lavoro e chi controlla la consegna",
     "agenti-revisore-prima-di-mandare": "un sotto-agente o una skill di revisione prima di pubblicare o mandare",

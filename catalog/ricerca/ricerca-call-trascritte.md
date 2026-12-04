@@ -24,3 +24,5 @@ status: "PC version of mine"
 **How to get it.** Copy `call_in_markdown.py` into `~/.claude/strumenti/` and `scheda-call/` into `~/.claude/skills/scheda-call/`. Download the transcripts to a folder and run `python3 call_in_markdown.py <transcripts-folder> <vault-folder>/Call`; then in Claude Code "make me the call note". The version that starts by itself at the end of a call needs a server.
 
 Step-by-step instructions: [package guide](../../pacchetti/ricerca-call-trascritte/LEGGIMI.md).
+
+If you only have audio or video, first create TXT and SRT with [local transcription](ricerca-trascrizioni-locali.md).

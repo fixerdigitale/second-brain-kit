@@ -24,3 +24,5 @@ status: "PC version of mine"
 **How to get it.** Copy `raccogli_chat.py` into `~/.claude/strumenti/` and `fatti-del-giorno/` into `~/.claude/skills/fatti-del-giorno/`, write the `chat-di-lavoro.txt` list, export the chats from your phone and run the script as in the package guide. Then in Claude Code: "fatti del giorno" (facts of the day).
 
 Step-by-step instructions: [package guide](../../pacchetti/memoria-fatti-da-chat-e-vocali/LEGGIMI.md).
+
+To transcribe voice notes without pay-per-use services I use the [local transcription](../ricerca/ricerca-trascrizioni-locali.md) package.
