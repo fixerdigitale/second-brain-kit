@@ -1,19 +1,21 @@
-# Lavori lunghi su Codex (Claude decide, ChatGPT esegue)
+# Lavori lunghi su Codex
 
-**Cosa fa.** Se paghi sia Claude sia ChatGPT, i lavori lunghi (pagine, script grossi) li fa Codex con l'abbonamento ChatGPT, mentre Claude scrive il brief e controlla il risultato. Così la quota di Claude resta per decidere e rivedere.
+**Cosa fa.** Oltre circa 15 minuti o quando un lavoro tocca più file, Claude prova prima a passarlo a Codex con l'abbonamento ChatGPT. Claude decide, scrive le parti difficili e rivede. Codex esegue il lavoro lungo. La consegna non viene accettata sulla parola.
 
 **Richiede.** Codex CLI installata (`npm install -g @openai/codex`) e collegata al tuo account ChatGPT (`codex login`). Funziona su Windows, Mac e Linux.
 
-**Dove si copia.** `.claude/skills/lavoro-lungo-codex/SKILL.md` → `~/.claude/skills/lavoro-lungo-codex/SKILL.md`.
+**Dove si copia.** Copia `.claude/skills/lavoro-lungo-codex/` in `~/.claude/skills/lavoro-lungo-codex/`.
 
-**Come si prova.** In un progetto di prova (cartella con `git init`) chiedi: «passa a Codex: crea una pagina HTML che elenca i file .md di questa cartella». Controlla che compaiano `BRIEF-…md`, `CONSEGNA.md` e che Claude ti dica cosa ha verificato.
+**Come si prova.** In un repository di prova chiedi: «passa a Codex: crea una pagina HTML che elenca i file Markdown». Devono comparire brief, consegna, diff controllato e prova della pagina. Chiedi poi una correzione: deve partire un nuovo `codex exec`, non la ripresa della sessione precedente.
 
-**Come si toglie.** Cancella la cartella della skill. Codex resta installato finché non lo disinstalli (`npm uninstall -g @openai/codex`).
+**Controllo del piano.** Prima del lancio, `codex login status` dovrebbe indicare un accesso con ChatGPT. Dopo il lancio, cerca il file `rollout-*.jsonl` più recente in `$CODEX_HOME/sessions/` oppure `~/.codex/sessions/` e leggi soltanto il campo `plan_type`. Nelle sessioni osservate durante la preparazione di questo pacchetto il valore dell'abbonamento era `prolite`. Non è un'interfaccia pubblica documentata: un valore diverso o assente significa **piano non verificato**, non prova di consumo o di assenza di consumo. Non stampare token o altri campi della sessione.
 
-**Attenzione.** `--sandbox workspace-write` lascia scrivere Codex solo nella cartella indicata. Non usare `--dangerously-bypass-approvals-and-sandbox`.
+**Checklist prima di accettare.** File toccati uguali al brief; diff letto; ogni criterio spuntato con una prova; test eseguiti davvero; pagina o uscita guardata; nessun dato inatteso; piano controllato o dichiarato non verificato; limiti e parti incomplete scritti.
+
+**Come si toglie.** Cancella la cartella della skill. Codex resta installato finché non esegui `npm uninstall -g @openai/codex`.
+
+**Attenzione.** `--sandbox workspace-write` limita la scrittura alla cartella di lavoro. Non usare opzioni che saltano sandbox e approvazioni. Non passare dati riservati a un altro fornitore senza averlo deciso.
 
 ## English
 
-A skill that hands long jobs (pages, components, long scripts, integrations) to OpenAI's Codex CLI, using a ChatGPT subscription you already pay for. Claude writes the brief to a file, launches `codex exec`, then checks the delivery itself before telling you it's done.
-
-Install: `npm install -g @openai/codex`, run `codex login` with your ChatGPT account, then copy `.claude/skills/lavoro-lungo-codex/` into `~/.claude/skills/lavoro-lungo-codex/`. Don't use it on client data you promised to keep with a single provider.
+For jobs longer than about 15 minutes or touching several files, Claude tries Codex first through the ChatGPT subscription. Claude decides, writes hard parts and reviews; Codex executes. Every correction uses a fresh `codex exec`. Before accepting delivery, check the diff, every acceptance criterion, tests, visible output and the plan evidence. `plan_type` in the latest Codex session is the closest observed check, but it is not a documented stable interface: if it is absent or unfamiliar, report “plan not verified”.
