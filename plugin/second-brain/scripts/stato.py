@@ -26,6 +26,8 @@ passa sempre --cartella con la cartella di lavoro confermata dalla persona):
   stato.py aggiungi <chiave.sotto> <valore>  aggiunge a una lista
   stato.py ora <chiave.sotto>          scrive l'ora di adesso (ISO, ora locale)
   stato.py minuti <chiave-inizio> <chiave-fine>   minuti fra due ore salvate
+  stato.py copia-datata <file>          crea <file>.bak-AAAAMMGG-second-brain senza
+                                       sovrascrivere; se esiste aggiunge ora e numero
   stato.py fase <n>                    passa alla fase n e la segna come iniziata
   stato.py missione <id> <fatta|saltata|in-corso>
       <id> puo' essere lo slug della scheda o il nome della missione: la riga
@@ -199,6 +201,38 @@ def salva(p, dati):
     os.replace(tmp, p)
 
 
+def copia_datata(sorgente):
+    """Copia un file accanto all'originale, conservando i metadati e senza sovrascrivere."""
+    sorgente = os.path.abspath(os.path.expanduser(sorgente))
+    if not os.path.isfile(sorgente):
+        raise ErroreUso("file non trovato: " + sorgente)
+    giorno = dt.date.today().strftime("%Y%m%d")
+    base = sorgente + ".bak-" + giorno + "-second-brain"
+    ora = dt.datetime.now().strftime("%H%M")
+    candidati = [base, base + "-" + ora]
+    candidati += [base + "-" + ora + "-" + str(n) for n in range(2, 1000)]
+    for destinazione in candidati:
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+        if hasattr(os, "O_BINARY"):
+            flags |= os.O_BINARY
+        try:
+            fd = os.open(destinazione, flags, 0o600)
+        except FileExistsError:
+            continue
+        try:
+            with open(sorgente, "rb") as origine, os.fdopen(fd, "wb") as copia:
+                shutil.copyfileobj(origine, copia)
+            shutil.copystat(sorgente, destinazione)
+        except Exception:
+            try:
+                os.unlink(destinazione)
+            except OSError:
+                pass
+            raise
+        return destinazione
+    raise ErroreUso("troppe copie datate esistenti per: " + sorgente)
+
+
 def valore(testo):
     try:
         v = json.loads(testo)
@@ -298,6 +332,9 @@ def main(argv):
     except ValueError as e:
         print("valore non valido: %s" % e, file=sys.stderr)
         return 2
+    except OSError as e:
+        print("errore sul file: %s" % e, file=sys.stderr)
+        return 2
 
 
 def _main(argv):
@@ -318,6 +355,10 @@ def _main(argv):
         return 2
     p = percorso(cartella)
     cmd, resto = argv[0], argv[1:]
+
+    if cmd == "copia-datata" and len(resto) == 1:
+        print("copia creata: " + copia_datata(resto[0]))
+        return 0
 
     if cmd == "crea":
         # prima la cartella, poi l'esistenza: uno stato vecchio nella cartella personale

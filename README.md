@@ -60,6 +60,9 @@ People usually only talk about what works. I also kept a list of what I tried an
 
 **How long it takes.** Install: 2 minutes if you already have Claude Code. First result: 15-25 minutes. Full walk-through: 30-45 minutes, also across several sittings.
 
+In non-interactive mode (`claude -p`), allow `Read` and `Bash(python3:*)`; otherwise the onboarding
+cannot read its state or run the kit's checks, and Claude Code will stop those steps.
+
 Tested with Claude Code 2.1.332 on Linux (CI also runs the scripts' tests on macOS and Windows), 27/11/2026. A full session on Mac or Windows is not tried yet: issues welcome.
 
 Other ways in (zip, catalog only) and the details for Mac, Windows and Linux are in [docs/INSTALL.md](docs/INSTALL.md).

@@ -46,10 +46,14 @@ Li fai quando vuoi, uno alla volta: scrivi il numero e partiamo da quello.
 …
 
 ## Ce l'hai, migliorabile
-- [<titolo>](<link>): tu hai <X>; la scheda aggiunge <Y> · <N> min
+- [<titolo>](<link>): <Il tuo è migliore / Equivalente / Il kit aggiunge X>. Prova: <file, impostazione o conteggio>. Perché: <caso in più, stessa copertura o cosa scoperta>. · <N> min
 
 ## Ce l'hai già
-- [<titolo>](<link>): <dove l'ho visto, in poche parole> <(«il tuo è migliore su …», se lo è)>
+- [<titolo>](<link>): <Il tuo è migliore / Equivalente / Il kit aggiunge X>. Prova: <file, impostazione o conteggio>. Perché: <una riga>.
+
+## Dove il tuo setup è migliore
+<!-- Solo se c'è almeno una voce. Non ripetere qui il link alla scheda. -->
+- <capacità>. Prova: <file, impostazione o conteggio>. Perché: <caso in più o freno più sicuro>.
 
 ## Da chiarire
 Dai file non si capisce. Rispondi e la metto al posto giusto.

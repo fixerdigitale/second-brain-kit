@@ -46,10 +46,14 @@ Do them whenever you like, one at a time: write the number and we start from the
 …
 
 ## You have it, could be better
-- [<title>](<link>): you have <X>; the card adds <Y> · <N> min
+- [<title>](<link>): <Yours is better / Equivalent / The kit adds X>. Evidence: <file, setting or count>. Why: <extra case, same coverage or uncovered case>. · <N> min
 
 ## You already have it
-- [<title>](<link>): <where I saw it, in a few words> <("yours is better at …", when it is)>
+- [<title>](<link>): <Yours is better / Equivalent / The kit adds X>. Evidence: <file, setting or count>. Why: <one line>.
+
+## Where your setup is better
+<!-- Only when there is at least one item. Do not repeat the card link here. -->
+- <capability>. Evidence: <file, setting or count>. Why: <extra case or safer control>.
 
 ## To clarify
 The files don't tell. Answer and I'll put it in the right place.

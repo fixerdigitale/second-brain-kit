@@ -54,79 +54,57 @@ il numero degli altri (sezione 5); l'elenco intero sta nel PIANO, da leggere qua
 3. Le cose provate e lasciate, con il motivo, sono in `catalogo/scartati.md`: aprile se la persona
    chiede «e X? l'hai provato?».
 
-## 1. Filtra le schede
+## 1. Prepara classificazione, ordine e conteggi
 
-Leggi da `stato.json`: `tono`, `ritmo`, `aree`, `saltati`, `missioni`, `primo_risultato`,
-`pezzo_ripetibile`. Leggi da `MAPPA.md` le prove e «Dove si inceppa».
+Non riclassificare il catalogo nel modello. Usa i file già scritti dallo studio:
 
-Per ogni scheda decidi una sola etichetta:
+```text
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/prepara_piano.py" --stato "<cartella>/second-brain/.onboarding/stato.json" --studio "<cartella>/second-brain/studio-segni.json"
+```
 
-| Etichetta | Quando |
-|---|---|
-| **ce l'hai** | `studia` ha trovato i `segni_che_ce_l_hai`, completi |
-| **ce l'hai, migliorabile** | segni trovati in parte, o la cosa c'è ma è ferma da più di 90 giorni |
-| **non so se ce l'hai** | `segni_che_ce_l_hai` è vuoto: dai file non si può sapere. Non darla per mancante: vedi sotto |
-| **adatta** | non ce l'ha (segni cercati e non trovati), il tono basta (`tono_minimo` ≤ tono), l'area non è «non serve adesso», e la sua situazione non è quella di `quando_non_serve` |
-| **non adesso** | tutto il resto: tono troppo alto, `dove_gira: server` senza un computer sempre acceso, `PC acceso` se la persona spegne il PC (`pc_acceso_di_notte: false` nello stato; se non lo sai, chiedilo prima di scegliere), area che non le serve, già saltata da lei |
+Lo script legge `catalogo-indice.json`, lo stato su disco e gli esiti `si | in parte | no | non so`.
+Applica senza giudizio queste regole, documentate anche nel codice:
+- server solo con `dove_puo_girare: server`; `PC acceso` solo se lo stato lo permette;
+- livello della scheda non oltre tono e livello dell'area;
+- schede `proposta` in «Non adesso» per T0-T1 o area a 0-1;
+- gruppi sempre nell'ordine non perdere, non rispiegare, non rifare, delegare;
+- primi tre con al massimo due dello stesso gruppo;
+- conteggi presi dalle sezioni, mai fatti a mente.
 
-**Segni vuoti.** Molte schede non hanno ancora `segni_che_ce_l_hai`. Per quelle «non trovato» non
-vuol dire «non ce l'hai». Prima di sceglierla come passo, oppure prima di elencarla fra le `adatta`,
-fai una domanda sola, con il problema della scheda e non con il suo nome: «Ti capita già di <cosa fa
-la scheda, dal campo `problema`>? Se sì, come lo fai oggi?» (EN: «Do you already <what the card
-does>? If so, how do you do it today?»). Con la risposta l'etichetta diventa **ce l'hai**, **ce
-l'hai, migliorabile** o **adatta**. Al massimo 5 domande così per piano, una per messaggio in T0-T1
-(in T2-T3 anche tutte in un messaggio, numerate): se ne servirebbero di più, fai quelle delle schede
-che entrerebbero fra i primi dieci miglioramenti e lascia le altre come «da chiarire» nel PIANO,
-con la domanda già scritta. Se la persona non vuole rispondere, la scheda resta «da chiarire».
+Leggi una volta `second-brain/.onboarding/piano-preparato.json`. È la fonte per sezioni, ordine,
+primi tre e totali. Non rileggere tutte le schede o tutto il piano per rifare questi calcoli. Per le
+voci «Non adesso» usa il `motivo` dello script, una riga per scheda. Per «Ce l'hai già» usa una riga
+per scheda. Le voci «Da chiarire» restano l'unica classificazione da risolvere con una domanda: al
+massimo 5, una per messaggio in T0-T1; le altre restano con la domanda già scritta.
 
-`dove_gira: server` si propone solo se la persona ha o vuole un computer sempre acceso; in quel
-caso dillo chiaro: «ha senso solo con un computer sempre acceso; qui c'è solo l'idea, non un
-pacchetto». Con `T0` proponi solo `livello: base`.
+## 2. Scrivi i confronti che richiedono giudizio
 
-Chi non ha nessuna copia fuori dal PC ha sempre almeno un passo che la crea: `sicurezza-copia-settimanale`
-(base, funziona anche a PC spento) oppure `sicurezza-backup-notturno` se il PC resta acceso (su Mac basta
-che vada in stop invece di spegnersi: launchd fa al risveglio il giro saltato; a Mac spento no). `sicurezza-prova-ripristino` ha senso solo
-quando una copia c'è già: senza copia è «non adesso».
+Per chi ha già un setup suo (T2-T3 o modo `confronta`), ogni scheda «ce l'hai» e «ce l'hai,
+migliorabile» deve avere **uno** di questi tre esiti espliciti:
 
-## 2. Metti in ordine tutte le schede adatte
+| Esito | Quando | Riga obbligatoria |
+|---|---|---|
+| **Il tuo è migliore** | copre un caso che la scheda non copre, oppure lo copre in modo più sicuro | `Il tuo è migliore: <X>. Prova: <file/impostazione/conteggio>. Perché: <caso in più o freno più sicuro>.` |
+| **Equivalente** | copre gli stessi casi con la stessa forza | `Equivalente. Prova: <file/impostazione/conteggio>. Perché: <stesso caso e stesso freno>.` |
+| **Il kit aggiunge X** | manca un caso concreto presente nella scheda | `Il kit aggiunge <X>. Prova: <file/impostazione/conteggio>. Perché: <cosa oggi resta scoperto>.` |
 
-Tutte le schede **adatta** e **ce l'hai, migliorabile** entrano nell'elenco, nessuna esclusa. L'ordine
-è per gruppi, in quest'ordine. Per i **primi tre** («inizia da qui») vale **al massimo 2 dallo stesso
-gruppo**: il terzo viene dal gruppo dopo, così l'inizio non è fatto solo di sicurezza. Unica
-eccezione, l'emergenza: una chiave già finita online **e** nessuna copia fuori dal PC; allora i primi
-tre possono essere tutti «non perdere», e lo dici. Dal quarto in poi l'elenco segue l'ordine dei
-gruppi senza tetti.
+La prova non può essere «sembra»: serve un file, un'impostazione o un conteggio. «Migliore» vale
+quando la persona copre un caso in più o lo copre in modo più sicuro, anche se usa nomi diversi.
+Per ogni scheda `adatta` il modello scrive solo una riga di perché, usando la prova della mappa.
+Niente migrazioni: il passo si adatta ai suoi cassetti, formati e nomi.
 
-1. **Non perdere** (`1-non-perdere`: backup, segreti, permessi). Entra **sempre per primo** se
-   l'area Sicurezza e ripristino è a 0-1, se c'è una chiave in chiaro, se il backup non si
-   ripristina o se il repository del backup è pubblico.
-2. **Non rispiegare** (`2-non-rispiegare`: contesto, memoria, correzioni, ricerca). Prima l'area con
-   il voto più basso.
-3. **Non rifare** (`3-non-rifare`: skill e procedure). Prima quella che rende ripetibile il primo
-   risultato, se la fase 3 ha messo solo il pezzo minimo.
-4. **Delegare** (`4-delegare`: agenti, canali, automazioni). Va in fondo all'elenco finché i primi
-   tre gruppi non sono a posto (aree a 2 o più) o «non servono adesso»: si vede, ma con la nota
-   «dopo i passi sopra».
-
-Dentro un gruppo, a parità: prima la scheda legata a una frase della persona o a un numero di «Dove
-si inceppa», poi `livello: base`, poi quella con il pacchetto (si installa davvero) prima di quella
-«solo idea». Non riproporre niente che la persona ha saltato in passato (`saltati`), salvo alla
-rimisura e una volta sola.
-
-Con `T3`, prima di scegliere, una domanda: «Cosa hai già provato e lasciato perdere, e perché?»
-(EN: «What have you already tried and dropped, and why?»). Quello che dice non si ripropone.
-
-Per chi ha già un setup suo (T2-T3, oppure modo `confronta` dell'onboarding): per **ogni** scheda
-«ce l'hai, migliorabile» e per ogni «adatta» scrivi il confronto «tu hai X (`file` o conteggio), la
-scheda aggiunge Y, costa Z», e adatta la scheda alla sua struttura (i suoi cassetti, il formato delle
-sue note, i suoi nomi). Per le «ce l'hai» una riga «tu hai X: equivale alla scheda», oppure «il tuo è
-migliore su …» quando lo è: dirlo è utile anche a lei. Niente migrazioni.
+Prima di scrivere «su nessuna scheda il tuo setup è migliore», controlla l'elenco
+`capacita_avanzate` di `piano-preparato.json`. Per **ogni** capacità deve esserci una riga interna con
+scheda vicina, esito, prova e perché. Se anche una non è giustificata, la frase è vietata. Se c'è
+almeno un esito «Il tuo è migliore», crea nel PIANO la sezione autonoma «Dove il tuo setup è
+migliore» (EN: «Where your setup is better»), senza ripetere il link alla scheda: capacità, prova e
+perché in una riga. La stessa sezione va nella MAPPA.
 
 ## 3. Per i primi tre, tutti questi campi; per gli altri, la riga corta
 
-**Riga corta** (dal quarto in poi, e per le «ce l'hai, migliorabile»): titolo con il link alla scheda,
-la riga del perché in una frase, minuti, e «pacchetto» o «solo idea». Per chi ha un setup suo, al
-posto del perché va il confronto «tu hai X, aggiunge Y».
+**Riga corta** (dal quarto in poi): titolo con il link alla scheda, la riga del perché in una frase,
+minuti, e «pacchetto» o «solo idea». Per ogni «ce l'hai, migliorabile» usa invece la matrice completa
+del punto 2: esito esplicito, `Prova:` e `Perché:`. `controlla_piano.py` la rifiuta se manca uno dei tre.
 
 **Primi tre, campi completi:**
 
@@ -167,13 +145,16 @@ posto del perché va il confronto «tu hai X, aggiunge Y».
    le basi», «hai detto che non ti serve»). In fondo il conteggio: «N schede in tutto: A adatte, B
    migliorabili, C che hai già, D da chiarire, E non adesso». Le somme devono tornare al numero di
    schede dell'indice.
-5. Fai rileggere il testo al sotto-agente `revisore`. Gli passi il testo, le cartelle autorizzate,
+5. Fai rileggere al sotto-agente `revisore` solo: domande «Da chiarire», righe del perché e matrice
+   dei confronti. Non gli chiedere di riclassificare, riordinare o ricontare. Gli passi anche le cartelle autorizzate,
    **l'elenco dei file esclusi** (quelli segnalati da `cerca-segreti` e quelli che la persona ha
    escluso, con la frase della regola ferma 14 di `onboarding`), il tono, la lingua e l'indice. Leggi
    la sua ultima riga «File della persona aperti» (regola ferma 15 di `onboarding`). Correggi. Poi scrivi
-   `second-brain/PIANO-UPGRADE.md` e `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pagina.py"
-   second-brain/PIANO-UPGRADE.md --lingua <it|en>`.
-6. Stato: `piano.data`, `piano.file`, `piano.rimisura_dal` in una chiamata `stato.py imposta-molti`;
+   `second-brain/PIANO-UPGRADE.md`.
+6. Esegui `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/controlla_piano.py"
+   "<cartella>/second-brain/PIANO-UPGRADE.md"`. Se esce 1, correggi l'elenco degli errori e rilancialo;
+   non mostrare il piano finché non esce 0. Solo allora genera l'HTML con `pagina.py`.
+7. Stato: `piano.data`, `piano.file`, `piano.rimisura_dal` in una chiamata `stato.py imposta-molti`;
    `piano.passi` con `imposta` a parte (lista di
    `{"scheda": "<slug>", "missione": "<id della missione di installa, se diverso>", "titolo":
    "<breve>", "minuti": N}`). Il campo `missione` serve alla riga di ripresa: per esempio
@@ -181,7 +162,7 @@ posto del perché va il confronto «tu hai X, aggiunge Y».
    primi tre (lo stato accetta al massimo 300 caratteri per valore): l'elenco intero vive nel PIANO.
    Quando i primi tre sono fatti o saltati e la persona vuole andare avanti, aggiungi il passo dopo
    dell'elenco con `stato.py aggiungi piano.passi '<oggetto JSON>'`, uno alla volta. Salva anche i
-   numeri delle sezioni con `imposta-molti piano.totali.adatte=N piano.totali.migliorabili=N
+   numeri già prodotti da `prepara_piano.py` con `imposta-molti piano.totali.adatte=N piano.totali.migliorabili=N
    piano.totali.ce_l_hai=N piano.totali.da_chiarire=N piano.totali.non_adesso=N`.
 
 ## 5. In chat
@@ -220,7 +201,7 @@ permesso di cambiare il file delle impostazioni: puoi dire sì, oppure no se pre
 - Link alle schede con percorsi sul disco, o frasi in prima persona dell'autore copiate dalla scheda.
 - Tagliare l'elenco: una scheda adatta che non compare nel PIANO, o somme che non tornano al numero
   di schede dell'indice.
-- Più di 2 dallo stesso gruppo fra i primi tre (fuori dall'emergenza), o passi fuori dall'indice.
+- Più di 2 dallo stesso gruppo fra i primi tre, o passi fuori dall'indice.
 - Scaricare in chat l'elenco intero a chi è in T0-T1: in chat il primo passo e i numeri, il resto nel
   PIANO.
 - Saltare l'ordine (per esempio un agente prima del backup quando il backup manca).

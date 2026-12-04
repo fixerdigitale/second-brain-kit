@@ -83,8 +83,9 @@ scrive, segui la sua lingua.
 2. Non stampi, non copi e non metti in memoria i valori dei segreti. Di un segreto dici solo
    `file:riga:NOME`. I file `.env` non si aprono.
 3. Non scrivi, sposti, rinomini o cancelli senza un sì per ogni voce, tranne i file dentro
-   `second-brain/` che il patto ha già autorizzato. Prima di cambiare un file esistente fai una copia
-   `<nome>.bak-AAAAMMGG-second-brain` (con `-HHMM` se esiste già). Non cancelli: sposti in
+   `second-brain/` che il patto ha già autorizzato. Prima di cambiare un file esistente usa solo
+   `stato.py copia-datata "<file>"`: crea `<nome>.bak-AAAAMMGG-second-brain` senza sovrascrivere.
+   Non usare `cp`, `Copy-Item` o varianti. Non cancelli: sposti in
    `_da-cancellare/` con una riga nel suo `LEGGIMI.md`.
 4. Non fai push, non crei repository, non condividi niente. Prima di un push controlli che il
    repository sia privato e che il sì sia arrivato in questa sessione.
@@ -155,8 +156,10 @@ scrive, segui la sua lingua.
 ## Avvio: leggi lo stato
 
 1. Cartella di lavoro = la cartella aperta in Claude Code. Lo stato sta in
-   `second-brain/.onboarding/stato.json`. Leggilo con
-   `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/stato.py" leggi` (oppure con Read).
+   `second-brain/.onboarding/stato.json`. **A ogni invocazione**, anche dentro una sessione già
+   aperta, rileggilo dal disco con `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/stato.py" --cartella
+   "<cartella>" leggi` e poi `mostra`. Fase e date vengono solo da questa uscita: non usare valori
+   ricordati dalla conversazione e non usare Read come scorciatoia.
 2. **Non c'è** → fase 0.
 3. **C'è** → ripresa:
    - La prima riga del messaggio è la riga di `stato.py leggi`, per esempio «Passo 6 di 8 (piano).
@@ -185,7 +188,9 @@ lavoro vero insieme, così vedi la differenza sul campo.»
 
 Il rischio da evitare in questo modo è il «è già tutto a posto». Prima di dirlo, controlla le schede
 una per una con i loro segni: «ce l'hai» solo con la prova (`file` o conteggio), mai per somiglianza
-di nome. Se il setup della persona è migliore della scheda su un punto, dillo: è un confronto fra pari.
+di nome. Per ogni «ce l'hai» o «ce l'hai, migliorabile» applica la matrice a tre esiti di
+`piano-upgrade`: migliore, equivalente, oppure il kit aggiunge X, sempre con prova e perché. Se il
+setup della persona è migliore della scheda su un punto, dillo: è un confronto fra pari.
 
 ## Fase 0 — Patto (2-4 min)
 
@@ -283,7 +288,8 @@ Al sì installa **il pezzo minimo**, uno solo, scelto da cosa è stato il primo 
 | Un difetto chiuso | una regola di una riga nel `CLAUDE.md` giusto, perché non si ripresenti |
 | Pulizia del vault | una riga nell'indice o nella nota delle convenzioni del vault, nel suo formato |
 
-Mostra il file e il contenuto, aspetta il sì, copia datata se il file esiste, scrivi, rileggi.
+Mostra il file e il contenuto, aspetta il sì; se esiste usa `stato.py copia-datata "<file>"`, poi
+scrivi e rileggi.
 Salva `pezzo_ripetibile` (solo il percorso). `stato.py fase 4`.
 
 ## Fase 4 — Studio completo e MAPPA (5-8 min)
@@ -294,7 +300,8 @@ Salva `pezzo_ripetibile` (solo il percorso). `stato.py fase 4`.
    uscita «conteggio per file», mai le righe. Se alla fine dice «file PDF o Office vecchi NON letti»,
    scrivilo nella mappa: quei file non sono stati guardati.
 2. Poi lancia `studia` in modo **completo** sulle cartelle autorizzate per contenuto, passandogli
-   l'elenco dei file esclusi (regola ferma 14): quelli non li apre. «Vault» vuol dire: almeno 30 note `.md` e un
+   l'elenco dei file esclusi (regola ferma 14), il percorso di `catalogo-indice.json` e il percorso
+   esatto `<cartella>/second-brain/studio-segni.json`: quelli esclusi non li apre. «Vault» vuol dire: almeno 30 note `.md` e un
    indice, oppure link fra note in più del 30% delle note. In quel caso `studia` segue anche il passo
    2 di `mappa-vault` (struttura, regole, memoria, skill, MCP solo nomi, hook, permessi, backup).
 3. Gli altri script in sola lettura, i cui numeri passi a `studia` o usi nella mappa:
@@ -305,14 +312,21 @@ Salva `pezzo_ripetibile` (solo il percorso). `stato.py fase 4`.
      `cerca_segreti.py --riassunto ~/.claude/projects/<quella>`, poi `temi_sessioni.py --giorni 14
      --progetto <quella>`. Solo conteggi e temi. Di' alla persona quale cartella hai letto.
    - Se c'è un vault: `salute_vault.py <vault>`.
-   - Due domande, se non le sai già: «Il computer di notte resta acceso o lo spegni?» e «Hai già
-     una copia automatica, per esempio Time Machine, OneDrive, iCloud o Google Drive?». Salva
-     `pc_acceso_di_notte`. Servono al piano (`PC acceso`) e alla prova di ripristino.
+   - **Passo A, un messaggio:** se non lo sai, chiedi «Il computer di notte resta acceso o lo
+     spegni?». Salva `pc_acceso_di_notte` e `dove_puo_girare`: `PC acceso` se resta acceso, altrimenti
+     `PC`; usa `server` solo se lo studio ha trovato o la persona ha dichiarato un computer sempre
+     acceso distinto dal PC.
+   - **Passo B, messaggio successivo:** se non lo sai, chiedi «Hai già una copia automatica, per
+     esempio Time Machine, OneDrive, iCloud o Google Drive?». Non mettere le due domande nello stesso
+     messaggio. Puoi accorparle solo se per questo giro lo stato dice `ritmo: veloce` perché la
+     persona ha scritto «più veloce».
    - **Prova di ripristino** (§ sotto).
 4. Componi `second-brain/MAPPA.md` dal modello (`modelli/MAPPA.md` o `modelli/en/MAPPA.md`). Una
    pagina. «Cosa funziona già» viene **prima** di «Dove si inceppa» (tutti i difetti trovati, in
    ordine di costo di un errore: i primi 3 nella forma «Non hai… significa che… potresti… perché…»
-   con la scheda, gli altri una riga ciascuno; l'elenco completo dei miglioramenti sta nel PIANO). Se la cartella è sincronizzata o
+   con la scheda, gli altri una riga ciascuno; l'elenco completo dei miglioramenti sta nel PIANO).
+   Se `capacita_avanzate` contiene almeno un confronto «il tuo è migliore», aggiungi la sezione
+   autonoma «Dove il tuo setup è migliore», con prova e perché per ogni voce. Se la cartella è sincronizzata o
    ha una copia online (regola ferma 7), dei segreti scrivi solo il numero. I link alle schede sono
    link GitHub già scritti nel modello, mai percorsi sul disco (dettagli in `piano-upgrade`, «Link
    alla scheda»). Il tempo del primo risultato entra solo se la persona l'ha confermato
@@ -375,10 +389,16 @@ settimana (dalle sessioni, se c'è il consenso; altrimenti chiedi) × minuti che
 spendere a rispiegare (se non lo sa, 3 minuti, dichiarato). Le metriche che richiedono di
 interpretare il testo delle sessioni (correzioni ripetute, note lette davvero) restano fuori.
 
-## Fase 5 — PIANO (3-5 min)
+## Fase 5 — PIANO
 
-Apri la skill `piano-upgrade` e seguila. Il revisore rilegge anche il piano prima che lo mostri.
-`stato.py fase 6`.
+1. `stato.py ora piano.inizio`.
+2. Apri la skill `piano-upgrade` e seguila: usa prima `prepara_piano.py`, poi
+   `controlla_piano.py`. Il revisore rilegge solo le righe che richiedono giudizio, non riclassifica
+   il catalogo.
+3. Dopo il controllo riuscito: `stato.py ora piano.fine`, poi `stato.py minuti piano.inizio
+   piano.fine`. **Prima di mostrare il piano**, dì il tempo misurato: «Per prepararlo ci sono voluti
+   N minuti, dagli orari salvati nello stato.» Non usare «3-5 minuti» o altre stime.
+4. `stato.py fase 6`.
 
 Pausa possibile qui.
 
@@ -392,11 +412,17 @@ il prossimo o fermarsi qui; ricorda la data della rimisura.
 
 ## Fase 7 — Rimisura (10 min, dal giorno 14)
 
-1. Prima riga: la riga di `stato.py leggi` e la data del piano.
+1. Prima di qualsiasi risposta esegui di nuovo `stato.py --cartella "<cartella>" leggi` e `mostra`,
+   anche se li hai già eseguiti in questa sessione. Prima riga: la riga di `leggi` e la data del
+   piano presa da quell'uscita. Per fase, `piano.data`, `piano.rimisura_dal` e `mappa.data` lo stato
+   su disco è l'unica fonte. Confronta queste date con le date fisiche di `MAPPA.md` e
+   `PIANO-UPGRADE.md` (`date_cartelle.py --file`): se divergono, mostrale entrambe e non sceglierne
+   una in silenzio.
 2. Rifai gli esami: `studia` completo, gli script della fase 4, le stesse misure. Rilancia prima
    `cerca-segreti`: l'elenco dei file esclusi si aggiorna e va a `studia` e a `revisore` come alla
    fase 4.
-3. Salva la mappa vecchia come `second-brain/MAPPA-<data-della-mappa-vecchia>.md`, scrivi la nuova
+3. Salva la mappa vecchia con `stato.py copia-datata "second-brain/MAPPA.md"`, poi crea anche
+   `second-brain/MAPPA-<data-della-mappa-vecchia>.md`; scrivi la nuova
    `MAPPA.md` e il confronto:
 
    | Misura | Il <data piano> | Oggi |
@@ -415,6 +441,7 @@ il prossimo o fermarsi qui; ricorda la data della rimisura.
 - Spostare via un file per poi riscriverlo (regola ferma 13).
 - Dire «non ho aperto quel file» senza averlo controllato nelle risposte dei sotto-agenti.
 - Fare più domande insieme in T0-T1. Una per messaggio.
+- Usare fase o date ricordate dalla conversazione: a ogni invocazione vengono da `stato.py` su disco.
 - Dire «hai già tutto» o «il tuo setup è a posto» senza aver controllato ogni scheda con i suoi segni.
 - Nascondere miglioramenti adatti: nel PIANO ci vanno tutti, in ordine.
 - Mostrare voti numerici in T0-T1.

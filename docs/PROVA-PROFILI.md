@@ -251,6 +251,28 @@ Nota: la HOME locale era vuota, ma dopo l’accesso Claude ha sincronizzato skil
 
 **Correzione proposta:** nel metodo di prova e nella guida manuale distinguere sempre “locale creato dalla persona”, “fornito da Claude” e “sincronizzato dall’account”; non contare gli ultimi due come setup personale.
 
+## Dopo le correzioni
+
+La prova è stata rifatta il 4 dicembre 2026 con Claude Code 2.1.336. Ho usato di nuovo una HOME isolata, `--plugin-dir`, `claude -p` e `--resume`. Le credenziali sono state copiate solo per la durata della prova. Il costo qui sotto è l'incremento del solo turno che genera il piano, non il totale della sessione.
+
+| Profilo | Tempo piano prima | Tempo piano dopo | Costo piano prima | Costo piano dopo | Confronto prima | Confronto dopo |
+|---|---:|---:|---:|---:|---|---|
+| A | 296,74 s | **166,56 s** | $1,826 | **$1,248** | Classificazioni senza esito esplicito | 4 confronti con esito, prova e perché; nessuna superiorità inventata |
+| C | 660,41 s | **119,21 s** | $2,627 | **$0,966** | «Su nessuna scheda il tuo setup è risultato migliore» | **7 punti migliori**, tutti con prova e perché |
+
+I due obiettivi di tempo sono rispettati: A resta sotto 3 minuti e C sotto 5 minuti. `controlla_piano.py` esce con codice 0 su entrambi i piani. In ogni piano compaiono tutte le 107 schede una volta sola, i conteggi tornano, i link sono validi e «Inizia da qui» contiene tre voci.
+
+Nel profilo C il nuovo confronto riconosce, fra gli altri:
+
+- il pre-commit fail-closed, provato in `.git/hooks/pre-commit:2-5`;
+- il backup con checksum, provato in `backups/ultimo-esito.txt:1`;
+- 15 regole deny contro le 13 del kit, provate con il conteggio delle impostazioni;
+- la separazione fra fatti stabili e lavoro aperto, provata in `SISTEMA.md:5` e `CLAUDE.md:4`.
+
+La prima generazione C ha fatto emergere un difetto nel controllo: i conteggi erano giusti, ma 12 righe «migliorabile» non dichiaravano l'esito con le tre forme richieste. Ho esteso il validatore anche a esito, prova e perché, ho azzerato solo gli artefatti del piano e ho rimisurato un turno unico. Il dato nella tabella è questa seconda generazione valida.
+
+La rilettura dello stato a ogni invocazione, la divergenza fra data nello stato e data sul file e `copia-datata` sono coperti anche da test automatici dedicati. La modalità non interattiva ora documenta i permessi `Read` e `Bash(python3:*)`.
+
 ## Cosa non è stato possibile provare
 
 - Un giro reale su Windows o macOS: tutte le prove sono state eseguite su Linux con HOME isolate.

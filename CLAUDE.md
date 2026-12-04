@@ -43,6 +43,9 @@ If they cannot or will not install the plugin, work from the catalog by hand (st
 Base the three on what you actually saw, in this order: don't lose things (backup, keys,
 permissions), don't re-explain (context, memory, corrections), don't redo (skills, procedures),
 delegate (agents, automations). Show the whole list if they ask: do not hide cards that fit.
+For each of the first three always include: card title, why it fits, minutes, and the evidence from
+their setup. Claude skills and connectors synced from the person's Claude account are supplied by
+Claude: do not count them as setup the person built or already has.
 
 **Step 3. Working from the catalog by hand.** `catalog/README.md` (Italian: `catalogo/README.md`)
 lists every card with where it runs (PC, PC left on, server), level and status ("I use it", "PC
@@ -51,6 +54,10 @@ it**: read that part before proposing it. Cards with a package have ready files 
 `pacchetti/<slug>/` with a `LEGGIMI.md` (Italian read-me with an English section) that says what it
 does, where to copy it, how to test it and how to remove it. Follow it one step at a time with your
 person: show, wait for the yes, copy, run the test written there.
+
+If the person asks for the full list, read `plugin/second-brain/catalogo-indice.json`, put every card
+in exactly one section (fits, could be better, already there, to clarify, not now), and close with
+the same count as the plan: total, then the five section counts. Their sum must equal the catalog.
 
 **Step 4. Before you say "you already have everything".** Check card by card. "You have it" only
 with evidence (a file, a setting, a count). If their setup is better on a point, say so.
@@ -106,6 +113,9 @@ Se non può o non vuole installare il plugin, lavora dal catalogo a mano (passo 
 Scegli i tre da quello che hai visto davvero, in quest'ordine: non perdere (backup, chiavi, permessi),
 non rispiegare (contesto, memoria, correzioni), non rifare (skill, procedure), delegare (agenti,
 automazioni). Se la persona chiede l'elenco intero, mostralo: non nascondere schede adatte.
+Per ognuno dei primi tre scrivi sempre: titolo della scheda, perché è adatta, minuti e prova dal suo
+setup. Skill e connettori sincronizzati dall'account Claude sono forniti da Claude: non contarli come
+setup costruito dalla persona né come cose che «ce l'ha».
 
 **Passo 3. Dal catalogo, a mano.** `catalogo/README.md` elenca ogni scheda con dove gira (PC, PC
 acceso, server), livello e stato («la uso», «versione per PC», «proposta»). Ogni scheda dice il
@@ -113,6 +123,10 @@ problema, come è stato risolto, perché, e **quando non serve**: leggila prima 
 con un pacchetto hanno i file pronti in `pacchetti/<slug>/`, con un `LEGGIMI.md` che dice cosa fa,
 dove si copia, come si prova e come si toglie. Seguilo con la persona un passo alla volta: mostra,
 aspetta il sì, copia, fai la prova scritta lì.
+
+Se la persona chiede l'elenco intero, leggi `plugin/second-brain/catalogo-indice.json`, metti ogni
+scheda una volta sola fra adatte, migliorabili, già presenti, da chiarire e non adesso, e chiudi con
+lo stesso conteggio del piano: totale e cinque sezioni. La somma deve tornare al totale del catalogo.
 
 **Passo 4. Prima di dire «hai già tutto».** Controlla scheda per scheda. «Ce l'hai» solo con una
 prova (un file, un'impostazione, un conteggio). Se il suo setup è migliore su un punto, diglielo.

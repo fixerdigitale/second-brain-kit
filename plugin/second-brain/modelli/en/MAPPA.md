@@ -6,6 +6,10 @@
 ## What already works
 - <3-5 lines, each with evidence: "vault 412 notes, 38 updated in the last month">
 
+## Where your setup is better
+<!-- Only when there is at least one item. Do not leave an empty heading. -->
+- <capability>. Evidence: <file, setting or count>. Why: <extra case or safer control>.
+
 ## If you lose your computer tomorrow
 | What | How much | Saved elsewhere? |
 |---|---|---|

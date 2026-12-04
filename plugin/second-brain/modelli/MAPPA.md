@@ -6,6 +6,10 @@
 ## Cosa funziona già
 - <3-5 righe, ognuna con la prova: "vault 412 note, 38 aggiornate nell'ultimo mese">
 
+## Dove il tuo setup è migliore
+<!-- Solo se c'è almeno una voce. Nessun titolo vuoto. -->
+- <capacità>. Prova: <file, impostazione o conteggio>. Perché: <caso in più o freno più sicuro>.
+
 ## Se domani perdi il PC
 | Cosa | Quanto | Salvato altrove? |
 |---|---|---|
