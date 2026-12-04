@@ -17,6 +17,7 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 
 ## Memoria
 - `memoria-a-livelli` (PC, medio, T1): La memoria a livelli: cosa è sempre letto, cosa si cerca, cosa si archivia — senza pacchetto (nessuno: solo idea)
+- `memoria-brain-di-squadra` (PC + un posto condiviso, medio, T1): Il brain della squadra resta all'azienda, non a una persona
 - `memoria-fatti-da-chat-e-vocali` (PC, medio, T1): Fatti da chat e vocali verso il vault
 - `memoria-fatti-vs-correzioni` (PC, base, T0): Fatti nel vault, correzioni nella memoria
 - `memoria-raccolta-sessioni` (PC acceso, medio, T1): Raccolta delle richieste fatte nelle altre sessioni
@@ -74,6 +75,7 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `ricerca-inventario-notturno` (PC, base, T0): Inventario di cosa c'è davvero
 - `ricerca-per-significato-server` (server, avanzato, T3): Ricerca per significato in tutta la memoria — senza pacchetto (nessuno: solo idea)
 - `ricerca-qmd-sul-pc` (PC, medio, T1): Ricerca per significato sul PC con QMD
+- `ricerca-trascrizioni-locali` (PC, base, T0): Trascrizioni locali: audio e video restano sul PC
 - `skill-web-research` (PC, base, T0): Ricerche sul web con le fonti accanto
 
 ## Automazioni e canali
@@ -93,7 +95,7 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `canali-lavori-in-background` (PC acceso, medio, T1): Lavori lunghi in background, con avviso alla fine
 - `canali-lavoro-notte` (PC acceso, medio, T1): Il lavoro della notte, da rivedere al mattino
 - `canali-pannello-approvazioni` (PC, medio, T1): Le richieste di ok in un posto solo
-- `canali-pannello-di-controllo` (server, avanzato, T3): Il mio pannello di controllo: cinque domande, un posto solo — senza pacchetto (nessuno: solo idea)
+- `canali-pannello-di-controllo` (server, avanzato, T3): Il mio pannello di controllo: cinque domande, un posto solo
 - `canali-report-pagine` (PC, base, T0): Come consegno pagine e report
 - `canali-slack-tempo-reale` (server, avanzato, T3): Slack e WhatsApp a eventi, non a orario — senza pacchetto (nessuno: solo idea)
 - `canali-whatsapp-assistente` (server, avanzato, T3): WhatsApp con il mio assistente, anche a vocali — senza pacchetto (nessuno: solo idea)

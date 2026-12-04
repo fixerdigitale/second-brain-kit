@@ -10,7 +10,7 @@ Tutto quello che uso, come opzione. Ogni scheda racconta il problema che avevo, 
 
 **Come leggere le colonne.** *Dove gira*: PC, PC acceso (serve il computer acceso a quell'ora) o server (lo uso così io, sul PC va adattato). *Livello*: base, medio, avanzato. *Stato*: «la uso» vuol dire che la uso così; «versione per PC» vuol dire che io la uso in un'altra forma (di solito sul server) e la scheda racconta come la adatterei a un PC; «proposta» vuol dire che non la uso così, è un'idea che metto a disposizione. *Pacchetto*: i file pronti da copiare, quando ci sono; «solo scheda» vuol dire che racconto come lo faccio, senza file.
 
-In tutto **98 schede** in 8 aree: 53 «la uso», 41 «versione per PC», 4 «proposta».
+In tutto **100 schede** in 8 aree: 55 «la uso», 41 «versione per PC», 4 «proposta».
 
 Quello che ho provato e lasciato sta in [scartati.md](scartati.md).
 
@@ -27,7 +27,7 @@ Quello che ho provato e lasciato sta in [scartati.md](scartati.md).
 
 ## Memoria
 
-Dove tengo fatti, correzioni e lavoro aperto. 12 schede.
+Dove tengo fatti, correzioni e lavoro aperto. 13 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
@@ -37,6 +37,7 @@ Dove tengo fatti, correzioni e lavoro aperto. 12 schede.
 | Memoria a file, indice compatto e Regole d'oro | PC | base | la uso | [scheda](memoria/memoria-indice-e-regole-doro.md) · [pacchetto](../pacchetti/memoria-indice-e-regole-doro/LEGGIMI.md) |
 | Un CLAUDE.md a sezioni fisse | PC | base | la uso | [scheda](memoria/memoria-claude-md-a-sezioni.md) · [pacchetto](../pacchetti/memoria-claude-md-a-sezioni/LEGGIMI.md) |
 | Fatti da chat e vocali verso il vault | PC | medio | versione per PC | [scheda](memoria/memoria-fatti-da-chat-e-vocali.md) · [pacchetto](../pacchetti/memoria-fatti-da-chat-e-vocali/LEGGIMI.md) |
+| Il brain della squadra resta all'azienda, non a una persona | PC + un posto condiviso | medio | la uso | [scheda](memoria/memoria-brain-di-squadra.md) · [pacchetto](../pacchetti/memoria-brain-di-squadra/LEGGIMI.md) |
 | La memoria a livelli: cosa è sempre letto, cosa si cerca, cosa si archivia | PC | medio | la uso | [scheda](memoria/memoria-a-livelli.md) · solo scheda |
 | Raccolta delle richieste fatte nelle altre sessioni | PC acceso | medio | versione per PC | [scheda](memoria/memoria-raccolta-sessioni.md) · [pacchetto](../pacchetti/memoria-raccolta-sessioni/LEGGIMI.md) |
 | Revisore notturno delle sessioni | PC | medio | versione per PC | [scheda](memoria/memoria-revisore-notturno.md) · [pacchetto](../pacchetti/memoria-revisore-notturno/LEGGIMI.md) |
@@ -46,12 +47,13 @@ Dove tengo fatti, correzioni e lavoro aperto. 12 schede.
 
 ## Ricerca
 
-Come ritrovo le cose. 7 schede.
+Come ritrovo le cose. 8 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
 | Archivio delle soluzioni | PC | base | la uso | [scheda](ricerca/ricerca-archivio-soluzioni.md) · [pacchetto](../pacchetti/ricerca-archivio-soluzioni/LEGGIMI.md) |
 | Inventario di cosa c'è davvero | PC | base | versione per PC | [scheda](ricerca/ricerca-inventario-notturno.md) · [pacchetto](../pacchetti/ricerca-inventario-notturno/LEGGIMI.md) |
+| Trascrizioni locali: audio e video restano sul PC | PC | base | la uso | [scheda](ricerca/ricerca-trascrizioni-locali.md) · [pacchetto](../pacchetti/ricerca-trascrizioni-locali/LEGGIMI.md) |
 | Alternativa: Basic Memory, memoria che Claude scrive e rilegge | PC | medio | proposta | [scheda](ricerca/ricerca-basic-memory.md) · solo scheda |
 | Call trascritte: ricercabili e senza impegni persi | PC | medio | versione per PC | [scheda](ricerca/ricerca-call-trascritte.md) · [pacchetto](../pacchetti/ricerca-call-trascritte/LEGGIMI.md) |
 | Ricerca per significato sul PC con QMD | PC | medio | proposta | [scheda](ricerca/ricerca-qmd-sul-pc.md) · [pacchetto](../pacchetti/ricerca-qmd-sul-pc/LEGGIMI.md) |
@@ -120,7 +122,7 @@ Da dove arrivano le richieste e dove vanno i risultati. 15 schede.
 | Il lavoro della notte, da rivedere al mattino | PC acceso | medio | versione per PC | [scheda](canali/canali-lavoro-notte.md) · [pacchetto](../pacchetti/canali-lavoro-notte/LEGGIMI.md) |
 | Lavori lunghi in background, con avviso alla fine | PC acceso | medio | versione per PC | [scheda](canali/canali-lavori-in-background.md) · [pacchetto](../pacchetti/canali-lavori-in-background/LEGGIMI.md) |
 | Le richieste di ok in un posto solo | PC | medio | versione per PC | [scheda](canali/canali-pannello-approvazioni.md) · [pacchetto](../pacchetti/canali-pannello-approvazioni/LEGGIMI.md) |
-| Il mio pannello di controllo: cinque domande, un posto solo | server | avanzato | versione per PC | [scheda](canali/canali-pannello-di-controllo.md) · solo scheda |
+| Il mio pannello di controllo: cinque domande, un posto solo | server | avanzato | versione per PC | [scheda](canali/canali-pannello-di-controllo.md) · [pacchetto](../pacchetti/canali-pannello-di-controllo/LEGGIMI.md) |
 | Il mio sistema dentro claude.ai, dal telefono | server | avanzato | la uso | [scheda](canali/canali-connettore-telefono.md) · solo scheda |
 | La mia giornata con l'AI | server | avanzato | la uso | [scheda](canali/canali-giornata-con-ai.md) · solo scheda |
 | Slack e WhatsApp a eventi, non a orario | server | avanzato | la uso | [scheda](canali/canali-slack-tempo-reale.md) · solo scheda |

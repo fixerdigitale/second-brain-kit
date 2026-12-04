@@ -10,7 +10,7 @@ Everything I use, offered as an option. Each card tells the problem I had, how I
 
 **How to read the columns.** *Runs on*: PC, PC on (the computer has to be on at that time) or server (that's how I use it; on a PC it needs adapting). *Level*: basic, intermediate, advanced. *Status*: "I use it" means I use it this way; "PC version" means I use it in another form (usually on the server) and the card describes how I'd adapt it to a PC; "proposal" means I don't use it this way, it's an idea I'm sharing. *Package*: ready-to-copy files, when there are any; "card only" means I describe how I do it, without files.
 
-**98 cards** in 8 areas: 53 "I use it", 41 "PC version", 4 "proposal". The cards are available in English (this folder) and Italian (catalogo/); the packages' read-me files are in Italian with a short English section. Claude Code can read and explain any of them for you.
+**100 cards** in 8 areas: 55 "I use it", 41 "PC version", 4 "proposal". The cards are available in English (this folder) and Italian (catalogo/); the packages' read-me files are in Italian with a short English section. Claude Code can read and explain any of them for you.
 
 What I tried and let go is in [discarded.md](discarded.md).
 
@@ -27,7 +27,7 @@ What I tried and let go is in [discarded.md](discarded.md).
 
 ## Memory
 
-Where I keep facts, corrections and open work. 12 cards.
+Where I keep facts, corrections and open work. 13 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
@@ -41,17 +41,19 @@ Where I keep facts, corrections and open work. 12 cards.
 | Facts from chats and voice notes into the vault | PC | intermediate | PC version | [card](memoria/memoria-fatti-da-chat-e-vocali.md) · [package](../pacchetti/memoria-fatti-da-chat-e-vocali/LEGGIMI.md) |
 | Memory in levels: what is always read, what is searched, what is archived | PC | intermediate | I use it | [card](memoria/memoria-a-livelli.md) · card only |
 | Nightly session reviewer | PC | intermediate | PC version | [card](memoria/memoria-revisore-notturno.md) · [package](../pacchetti/memoria-revisore-notturno/LEGGIMI.md) |
+| The team's brain belongs to the company, not one person | PC + un posto condiviso | intermediate | I use it | [card](memoria/memoria-brain-di-squadra.md) · [package](../pacchetti/memoria-brain-di-squadra/LEGGIMI.md) |
 | Tidy-up: from work diaries to the facts sheet | PC | intermediate | PC version | [card](memoria/memoria-riordino-handoff.md) · [package](../pacchetti/memoria-riordino-handoff/LEGGIMI.md) |
 | The archivist brings corrections to the agents | server | advanced | I use it | [card](memoria/memoria-archivista-correzioni-agli-agenti.md) · card only |
 
 ## Search
 
-How I find things again. 7 cards.
+How I find things again. 8 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
 | Archive of solutions | PC | basic | I use it | [card](ricerca/ricerca-archivio-soluzioni.md) · [package](../pacchetti/ricerca-archivio-soluzioni/LEGGIMI.md) |
 | Inventory of what's really there | PC | basic | PC version | [card](ricerca/ricerca-inventario-notturno.md) · [package](../pacchetti/ricerca-inventario-notturno/LEGGIMI.md) |
+| Local transcripts: audio and video stay on your PC | PC | basic | I use it | [card](ricerca/ricerca-trascrizioni-locali.md) · [package](../pacchetti/ricerca-trascrizioni-locali/LEGGIMI.md) |
 | Alternative: Basic Memory, a memory Claude writes and rereads | PC | intermediate | proposal | [card](ricerca/ricerca-basic-memory.md) · card only |
 | Search by meaning on the PC with QMD | PC | intermediate | proposal | [card](ricerca/ricerca-qmd-sul-pc.md) · [package](../pacchetti/ricerca-qmd-sul-pc/LEGGIMI.md) |
 | Transcribed calls: searchable, with no commitments lost | PC | intermediate | PC version | [card](ricerca/ricerca-call-trascritte.md) · [package](../pacchetti/ricerca-call-trascritte/LEGGIMI.md) |
@@ -120,7 +122,7 @@ Where requests come from and where results go. 15 cards.
 | Long jobs in the background, with a notice at the end | PC on | intermediate | PC version | [card](canali/canali-lavori-in-background.md) · [package](../pacchetti/canali-lavori-in-background/LEGGIMI.md) |
 | Night work, to review in the morning | PC on | intermediate | PC version | [card](canali/canali-lavoro-notte.md) · [package](../pacchetti/canali-lavoro-notte/LEGGIMI.md) |
 | Requests for my ok in one place | PC | intermediate | PC version | [card](canali/canali-pannello-approvazioni.md) · [package](../pacchetti/canali-pannello-approvazioni/LEGGIMI.md) |
-| My control panel: five questions, one place | server | advanced | PC version | [card](canali/canali-pannello-di-controllo.md) · card only |
+| My control panel: five questions, one place | server | advanced | PC version | [card](canali/canali-pannello-di-controllo.md) · [package](../pacchetti/canali-pannello-di-controllo/LEGGIMI.md) |
 | My day with AI | server | advanced | I use it | [card](canali/canali-giornata-con-ai.md) · card only |
 | My system inside claude.ai, from the phone | server | advanced | I use it | [card](canali/canali-connettore-telefono.md) · card only |
 | Slack and WhatsApp by events, not on a schedule | server | advanced | I use it | [card](canali/canali-slack-tempo-reale.md) · card only |

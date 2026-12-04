@@ -2,7 +2,7 @@
 
 # Second Brain Kit
 
-**Claude Code forgets everything between sessions. Here's what I kept, the 45 things I dropped, and a guided onboarding that looks at your setup first and helps you improve it.**
+**Claude Code forgets everything between sessions. Here's what I kept, the 46 things I dropped, and a guided onboarding that looks at your setup first and helps you improve it.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 [![Version](https://img.shields.io/badge/version-2.0.0-informational)](CHANGELOG.md)
@@ -25,7 +25,7 @@ Think of it as a piece of my second brain you can borrow. The onboarding guides 
 
 ## What I dropped
 
-People usually only talk about what works. I also kept a list of what I tried and let go: 45 entries, each with the reason and when it might still suit you. These aren't verdicts: they're choices made for the way I work. Three examples:
+People usually only talk about what works. I also kept a list of what I tried and let go: 46 entries, each with the reason and when it might still suit you. These aren't verdicts: they're choices made for the way I work. Three examples:
 
 - **Agent memory systems (Mem0, Letta and similar).** I dropped them because they add a second source of truth next to my notes, and the real problem turned out to be raw transcripts drowning the good notes in search. They might suit you if you're starting from zero and paying per use is fine with you. [More](catalog/discarded.md#agent-memory-systems-as-an-alternative-to-a-vault-of-notes-mem0-letta-graphiti-cognee-lightrag-claude-mem-and-similar)
 - **Trusting a "clean" scan.** I stopped because a scan said "no keys found" after reading zero commits, with the error hidden. A scanner still suits you if you check how many files or commits it actually read. [More](catalog/discarded.md#trusting-a-clean-scan-without-looking-at-what-it-read)
@@ -67,9 +67,9 @@ Other ways in (zip, catalog only) and the details for Mac, Windows and Linux are
 | Part | What it does | Where |
 |---|---|---|
 | **Onboarding** | First it looks at what you already have, with your permission: names and counts in your personal folders; full read of the Claude folder and the work folder you choose. Then it gives you a first concrete result in 15-25 minutes, a map of your setup and a plan of at most 3 steps. After 14 days it takes the same measurements again. | [plugin/second-brain/](plugin/second-brain/) |
-| **Catalog** | 96 cards in 8 areas: memory, search, learning, automations, agents, channels, skills, security. I don't use them all the same way: 51 "I use it", 41 "PC version" (adapted from my original, used much less), 4 "proposal" (ideas I don't use this way); the Status column in the catalog says which for each one. Each card covers the problem, how I solved it, why I did it that way, and when you **don't** need it. | [catalog/](catalog/README.md) |
-| **Discarded** | 45 tools and ideas I tried or evaluated and then set aside, with the reason and when they might still be useful to you. | [catalog/discarded.md](catalog/discarded.md) |
-| **Packages** | Ready-to-copy files for 64 cards: skills, hooks, scripts, note templates. Each one has a LEGGIMI (read-me) explaining what it does, where it goes and how to remove it. | [pacchetti/](pacchetti/) |
+| **Catalog** | 100 cards in 8 areas: memory, search, learning, automations, agents, channels, skills, security. I don't use them all the same way: 55 "I use it", 41 "PC version" (adapted from my original, used much less), 4 "proposal" (ideas I don't use this way); the Status column in the catalog says which for each one. Each card covers the problem, how I solved it, why I did it that way, and when you **don't** need it. | [catalog/](catalog/README.md) |
+| **Discarded** | 46 tools and ideas I tried or evaluated and then set aside, with the reason and when they might still be useful to you. | [catalog/discarded.md](catalog/discarded.md) |
+| **Packages** | Ready-to-copy files for 70 cards: skills, hooks, scripts, note templates. Each one has a LEGGIMI (read-me) explaining what it does, where it goes and how to remove it. | [pacchetti/](pacchetti/) |
 
 **Languages.** Cards: English and Italian. Package read-mes: Italian with an English section. The onboarding speaks English, but the files it writes into your folder (CLAUDE.md block, memory templates), the guides and the script messages are still in Italian. Claude Code reads them fine, and you can ask it to explain or translate any of them as you go.
 

@@ -2,7 +2,7 @@
 
 # Second Brain Kit
 
-**Claude Code si dimentica tutto fra una sessione e l'altra. Ecco cosa ho tenuto, le 45 cose che ho scartato e un onboarding guidato che prima guarda il tuo sistema e poi ti aiuta a migliorarlo.**
+**Claude Code si dimentica tutto fra una sessione e l'altra. Ecco cosa ho tenuto, le 46 cose che ho scartato e un onboarding guidato che prima guarda il tuo sistema e poi ti aiuta a migliorarlo.**
 
 [![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-informational)](LICENSE)
 [![Versione](https://img.shields.io/badge/versione-2.0.0-informational)](CHANGELOG.md)
@@ -25,7 +25,7 @@ Pensalo come un pezzo del mio second brain che puoi prendere in prestito. L'onbo
 
 ## Cosa ho scartato
 
-Di solito si racconta solo quello che funziona. Io ho tenuto anche l'elenco di quello che ho provato e lasciato: 45 voci, ognuna con il motivo e con quando a te potrebbe servire lo stesso. Non sono bocciature: sono scelte fatte per il mio modo di lavorare. Tre esempi:
+Di solito si racconta solo quello che funziona. Io ho tenuto anche l'elenco di quello che ho provato e lasciato: 46 voci, ognuna con il motivo e con quando a te potrebbe servire lo stesso. Non sono bocciature: sono scelte fatte per il mio modo di lavorare. Tre esempi:
 
 - **Sistemi di memoria per agenti (Mem0, Letta e simili).** Li ho lasciati perché aggiungono una seconda fonte di verità accanto alle mie note, e il problema vero erano le trascrizioni grezze che nella ricerca coprivano le note buone. Potrebbero servirti se parti da zero e un servizio a consumo ti va bene. [Di più](catalogo/scartati.md#sistemi-di-memoria-per-agenti-alternativi-a-un-vault-di-note-mem0-letta-graphiti-cognee-lightrag-claude-mem-e-simili)
 - **Fidarsi di una scansione «pulita».** Ho smesso perché una scansione diceva «nessuna chiave trovata» dopo aver letto zero commit, con l'errore nascosto. Uno scanner ti serve lo stesso, se controlli quanti file o commit ha letto davvero. [Di più](catalogo/scartati.md#fidarsi-di-una-scansione-pulita-senza-guardare-cosa-ha-letto)
@@ -67,9 +67,9 @@ Le altre strade (zip, solo catalogo) e i dettagli per Mac, Windows e Linux sono 
 | Parte | Cosa fa | Dove |
 |---|---|---|
 | **Onboarding** | Prima guarda cosa hai già, con il tuo permesso: nomi e conteggi nelle tue cartelle personali; lettura completa della cartella di Claude e della cartella di lavoro che scegli tu. Poi ti dà un primo risultato concreto in 15-25 minuti, una mappa del tuo sistema e un piano di al massimo 3 passi. Dopo 14 giorni rifà le stesse misure. | [plugin/second-brain/](plugin/second-brain/) |
-| **Catalogo** | 96 schede in 8 aree: memoria, ricerca, impara, automazioni, agenti, canali, skill, sicurezza. Non le uso tutte allo stesso modo: 51 «la uso», 41 «versione per PC» (adattate dal mio originale, usate molto meno), 4 «proposta» (idee che non uso così); la colonna Stato del catalogo lo dice per ognuna. Ogni scheda dice il problema, come l'ho risolto, perché così e quando **non** ti serve. | [catalogo/](catalogo/README.md) |
-| **Scarti** | 45 strumenti e idee che ho provato o valutato e poi lasciato, con il motivo e quando a te potrebbero servire lo stesso. | [catalogo/scartati.md](catalogo/scartati.md) |
-| **Pacchetti** | I file pronti da copiare per 64 schede: skill, hook, script, modelli di note. Ognuno ha un LEGGIMI con cosa fa, dove si copia e come si toglie. | [pacchetti/](pacchetti/) |
+| **Catalogo** | 100 schede in 8 aree: memoria, ricerca, impara, automazioni, agenti, canali, skill, sicurezza. Non le uso tutte allo stesso modo: 55 «la uso», 41 «versione per PC» (adattate dal mio originale, usate molto meno), 4 «proposta» (idee che non uso così); la colonna Stato del catalogo lo dice per ognuna. Ogni scheda dice il problema, come l'ho risolto, perché così e quando **non** ti serve. | [catalogo/](catalogo/README.md) |
+| **Scarti** | 46 strumenti e idee che ho provato o valutato e poi lasciato, con il motivo e quando a te potrebbero servire lo stesso. | [catalogo/scartati.md](catalogo/scartati.md) |
+| **Pacchetti** | I file pronti da copiare per 70 schede: skill, hook, script, modelli di note. Ognuno ha un LEGGIMI con cosa fa, dove si copia e come si toglie. | [pacchetti/](pacchetti/) |
 
 **Lingue.** Schede: italiano e inglese. LEGGIMI dei pacchetti: italiano, con una sezione in inglese. L'onboarding parla anche inglese, ma i file che scrive nella tua cartella (blocco del CLAUDE.md, modelli della memoria), le guide e i messaggi degli script sono per ora solo in italiano. Claude Code li legge senza problemi, e puoi chiedergli di spiegarli o tradurli mentre vai avanti.
 
