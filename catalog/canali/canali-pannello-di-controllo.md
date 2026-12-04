@@ -5,7 +5,7 @@ area: canali
 where_it_runs: server
 level: advanced
 cost: "For mine: weeks of work, on the server I already pay for. For a file version: an hour."
-package: "none: idea only"
+package: "pacchetti/canali-pannello-di-controllo/"
 status: "PC version of mine"
 ---
 
@@ -21,4 +21,4 @@ status: "PC version of mine"
 
 **When you DON'T need it.** If you work alone or with few projects: a board you already use, plus the vault, is enough. Building and keeping a panel secure is real work, not a gadget.
 
-**How to get it.** Don't start from the panel. Write the five questions and make a `STATO.md` file that Claude updates at the end of the day: to do, waiting for me, produced today, costs. When that file feels tight, move to a board. The parts already described: [task board](canali-board-task.md), [approvals](canali-pannello-approvazioni.md), [catalogue of everything](canali-catalogo-elementi.md), [reports as pages](canali-report-pagine.md).
+**How to get it.** You do not need to copy my software. `pannello.py` reads the local files you already have and generates one HTML page that opens with a double click. The pieces stay separate: [task board](canali-board-task.md), [approvals](canali-pannello-approvazioni.md), [catalogue of everything](canali-catalogo-elementi.md), [reports as pages](canali-report-pagine.md). Instructions: [package guide](../../pacchetti/canali-pannello-di-controllo/LEGGIMI.md).
