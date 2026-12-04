@@ -124,6 +124,8 @@ def main():
     a = ap.parse_args()
 
     progetto = Path(a.progetto).expanduser().resolve()
+    if not progetto.is_dir():
+        ap.error('la cartella del progetto non esiste: %s' % progetto)
     uscita = Path(a.uscita).expanduser() if a.uscita else progetto / 'INVENTARIO.md'
     if a.se_vecchio and uscita.is_file() and time.time() - uscita.stat().st_mtime < a.se_vecchio * 3600:
         return 0
