@@ -25,7 +25,7 @@ Il modello di immagine lo sceglie OpenAI: se ti serve un modello preciso, usa un
 
 **Come si prova.** `python3 immagine.py "un cerchio rosso su sfondo bianco" -o prova.png`, poi apri il file.
 
-**Limite onesto.** L'ho provato con un Codex finto, non su un PC Windows o Mac con un account vero.
+**Limite onesto.** L'ho provato il 04/12/2026 con il Codex vero (codex-cli 0.174.0, account ChatGPT) su Linux: un'immagine nuova in circa 18 secondi, una modifica da un'immagine di partenza in circa 19. Non l'ho provato su Windows o Mac.
 Nel mio sistema la stessa chiamata gira su un server dietro una coda, con uno stop quando l'uso
 settimanale di ChatGPT passa il 70%: qui la soglia la guardi tu.
 
@@ -49,4 +49,4 @@ Prima di installare una skill di terzi, passala dal metodo di `pacchetti/skill-c
 
 `immagine.py` generates or edits images from the command line with OpenAI's Codex CLI, using a ChatGPT subscription instead of pay-per-image services; this guide also has the table of services I use for video, music, voice and transcription, with their public sources.
 
-Install: install and log into Codex CLI (https://github.com/openai/codex), copy `immagine.py` wherever you like and run it as described above. It was tested only with a fake Codex. Check each service's data terms before uploading client material.
+Install: install and log into Codex CLI (https://github.com/openai/codex), copy `immagine.py` wherever you like and run it as described above. Tested on 4 Dec 2026 with the real Codex CLI (0.174.0, ChatGPT account) on Linux: a new image in about 18 seconds, an edit from a starting image in about 19. Not tested on Windows or Mac. Check each service's data terms before uploading client material.

@@ -5,7 +5,7 @@
 **Claude Code forgets everything between sessions. Here's what I kept, the 46 things I dropped, and a guided onboarding that looks at your setup first and helps you improve it.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.0.0-informational)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.0.0-informational)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-informational)](docs/INSTALL.md)
 [![Language](https://img.shields.io/badge/language-English%20%7C%20italiano-informational)](README.it.md)
 
@@ -179,6 +179,7 @@ Never paste passwords or keys into the chat, not even here.
 - It's one person's setup, shaped by my work (a small digital studio) and my subscriptions (Claude Max and ChatGPT). Some choices only make sense there.
 - Cards marked "server" describe how I do it: on a PC they need adapting, and some have no package.
 - The PC versions are adaptations of my originals: I've used them for much less time.
+- I tested the packages one by one on Linux, in a fake user folder: installed, tried, removed. Not on Windows or Mac: the scripts are written to run there too, but a real test is missing. The ones that talk to outside services (Google, Slack, ChatGPT…) were tested up to the call, not with your account. Results are in [`docs/PROVA-PACCHETTI.md`](docs/PROVA-PACCHETTI.md) (Italian).
 - Claude Code changes often. Some commands or settings may already be different by the time you read this.
 - The block the kit offers to add to your `CLAUDE.md` is long (about 970 words), in Italian only, and assumes you work with several clients. It asks before adding it: read [`CLAUDE-blocco.md`](plugin/second-brain/modelli/CLAUDE-blocco.md) first and keep only the parts that fit you. Splitting it into modules is next on my list.
 - Everything was written in Italian first; the English version is a translation.

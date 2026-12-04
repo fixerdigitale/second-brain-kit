@@ -5,7 +5,7 @@
 **Claude Code si dimentica tutto fra una sessione e l'altra. Ecco cosa ho tenuto, le 46 cose che ho scartato e un onboarding guidato che prima guarda il tuo sistema e poi ti aiuta a migliorarlo.**
 
 [![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-informational)](LICENSE)
-[![Versione](https://img.shields.io/badge/versione-2.0.0-informational)](CHANGELOG.md)
+[![Versione](https://img.shields.io/badge/versione-3.0.0-informational)](CHANGELOG.md)
 [![Plugin per Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-informational)](docs/INSTALLA.md)
 [![Lingua](https://img.shields.io/badge/lingua-italiano%20%7C%20English-informational)](README.md)
 
@@ -179,6 +179,7 @@ Non incollare mai password o chiavi nella chat, nemmeno qui.
 - È il sistema di una persona sola, con il suo lavoro (un piccolo studio digitale) e i suoi abbonamenti (Claude Max e ChatGPT). Alcune scelte hanno senso solo lì.
 - Le schede marcate «server» descrivono come lo faccio io: sul PC vanno adattate, e alcune non hanno un pacchetto.
 - Le versioni per PC sono adattamenti dei miei originali: le ho usate molto meno a lungo.
+- I pacchetti li ho provati uno per uno su Linux, in una cartella utente finta: installati, provati, tolti. Su Windows e Mac no: gli script sono scritti per girare anche lì, ma una prova vera manca. Quelli che parlano con servizi esterni (Google, Slack, ChatGPT…) li ho provati fino alla chiamata, non con un tuo account. Gli esiti sono in [`docs/PROVA-PACCHETTI.md`](docs/PROVA-PACCHETTI.md).
 - Claude Code cambia spesso. Qualche comando o impostazione potrebbe essere già diverso quando leggi.
 - Il blocco che il kit propone di aggiungere al tuo `CLAUDE.md` è lungo (circa 970 parole), solo in italiano, e dà per scontato che lavori con più clienti. Chiede prima di aggiungerlo: leggi prima [`CLAUDE-blocco.md`](plugin/second-brain/modelli/CLAUDE-blocco.md) e tieni solo le parti che ti servono. Dividerlo in moduli è il prossimo lavoro che ho in lista.
 - I testi sono nati in italiano; la versione inglese è una traduzione.

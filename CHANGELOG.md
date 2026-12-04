@@ -2,6 +2,19 @@
 
 *English below.*
 
+## 3.0.0 (in preparazione)
+
+- **Il piano non si ferma a 3 passi.** L'onboarding mette nel piano ogni scheda che ti serve, in ordine: prima non perdere, poi non rispiegare, poi non rifare, poi delegare. I primi 3 sono «Inizia da qui», gli altri sono numerati e li fai quando vuoi. Ogni scheda ha un'etichetta: ti serve, ce l'hai ma si può migliorare, ce l'hai già, da chiarire, non adesso.
+- **Modo confronto.** `/second-brain:onboarding confronta` (in inglese `compare`) è per chi ha già un setup suo: niente esercizio iniziale, confronto scheda per scheda, e se il tuo setup è migliore su un punto te lo dice.
+- **Riconosce cosa hai già.** Tutte le 107 schede hanno i «segni» che l'onboarding cerca sul disco (prima 36 su 96).
+- **Prompt da incollare nel README** e un `CLAUDE.md` per l'assistente che legge la repo: un Claude che apre il kit sa da dove consigliarti di partire.
+- **Tutti i pacchetti provati davvero.** Ognuno installato, provato e tolto in una cartella utente finta; 12 correzioni, fra cui un percorso che poteva uscire dalla cartella del cliente. Gli esiti sono in `docs/PROVA-*.md`.
+- **Schede nuove**: commit senza chiavi, repo solo private, contraddizioni nella memoria di notte, più temi in un elenco, «a che punto siamo», task verificate sulla fonte, come sta il sistema, trascrizioni in locale, brain di squadra, metodo di design, pipeline del copy, video dal copione.
+- **78 pacchetti** (erano 64): i nuovi coprono le schede sopra, più il deck con la scaletta prima, il pannello di controllo locale e il file unico delle chiavi.
+- **Dal brain personale a quello della squadra**: una sezione nuova nel README e un pacchetto con i file di partenza.
+- Tolta: le 12 skill di design sempre accese. Ora c'è il metodo di design (prima l'idea, poche skill per fase); il perché è in `catalogo/scartati.md`.
+- `skill-media` provata con il Codex vero su Linux.
+
 ## 2.2.0 (2026-12-02)
 
 - Nuova: la memoria a livelli (cosa è sempre letto, cosa si cerca, cosa si archivia).
@@ -36,6 +49,19 @@ Kit distribuito solo come zip, con onboarding a otto tappe pensato per chi inizi
 ---
 
 ## English
+
+### 3.0.0 (in preparation)
+
+- **The plan no longer stops at 3 steps.** The onboarding puts every card that fits you into the plan, in order: don't lose, don't re-explain, don't redo, delegate. The first 3 are "Start here", the others are numbered and you do them when you like. Every card gets a label: fits you, you have it but it could be better, you already have it, to clarify, not now.
+- **Compare mode.** `/second-brain:onboarding compare` (Italian `confronta`) is for people who already have their own setup: no first exercise, a card-by-card comparison, and it tells you where your setup is better.
+- **It recognises what you already have.** All 107 cards now carry the "signs" the onboarding looks for on disk (36 of 96 before).
+- **Prompts to paste in the README** and a `CLAUDE.md` for the assistant reading the repo: a Claude that opens the kit knows where to suggest you start.
+- **Every package really tested.** Each one installed, tried and removed in a fake user folder; 12 fixes, including a path that could leave the client folder. Results in `docs/PROVA-*.md`.
+- **New cards**: commits without keys, private-only repos, nightly memory contradictions, several topics in one list, "where are we", tasks checked at the source, how the system is doing, local transcripts, team brain, design method, copy pipeline, video from the script.
+- **78 packages** (64 before): the new ones cover the cards above, plus the deck with the outline first, the local control panel and the single keys file.
+- **From a personal brain to a team one**: a new README section and a package with starter files.
+- Removed: the 12 design skills always on. Replaced by the design method (idea first, few skills per phase); the reason is in `catalog/discarded.md`.
+- `skill-media` tested with the real Codex on Linux.
 
 ### 2.2.0 (2026-12-02)
 
