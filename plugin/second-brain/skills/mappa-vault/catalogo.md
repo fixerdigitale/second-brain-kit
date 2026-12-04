@@ -57,12 +57,14 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `skill-book-to-skill` (PC, medio, T1): Da un libro a una skill — senza pacchetto (nessuno: skill di terzi dalla fonte)
 - `skill-brand-e-logo` (PC, base, T0): Brand, voce e logo con metodo — senza pacchetto (nessuno: skill di terzi dalla fonte)
 - `skill-copy-italiano` (PC, base, T0): Copy persuasivo, ma in italiano e in regola
-- `skill-design-dodici` (PC, medio, T1): Le 12 skill di design e il brief che le nomina tutte
 - `skill-media` (PC, medio, T1): Immagini, video e voce: cosa uso e quanto costa
+- `skill-metodo-design` (PC, medio, T1): Metodo design: prima l'idea, poi poche skill per fase
 - `skill-pagine-legali` (PC, avanzato, T2): Pagine legali scritte su quello che il sito fa davvero
+- `skill-pipeline-copy` (PC, base, T0): Una pipeline corta per il copy: prove prima, stile dopo
 - `skill-qa-percorso-utente` (PC, medio, T1): Prova della pagina come la usa un utente vero
 - `skill-segnalazioni` (server, avanzato, T3): Segnalazioni dal browser con la foto della pagina — senza pacchetto (nessuno: solo idea)
 - `skill-suite-gstack-stitch` (PC, avanzato, T2): Suite di skill prese da fuori: gstack e Stitch — senza pacchetto (nessuno: skill di terzi dalla fonte)
+- `skill-video-dal-copione` (PC, medio, T1): Video dal copione: regia, tempi e controlli prima del render
 
 ## Ricerca
 - `ricerca-archivio-soluzioni` (PC, base, T0): Archivio delle soluzioni
@@ -84,7 +86,7 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `canali-brief-mattino` (PC acceso, base, T0): Il brief del mattino
 - `canali-catalogo-elementi` (PC, base, T0): Un catalogo di tutto quello che produco
 - `canali-connettore-telefono` (server, avanzato, T3): Il mio sistema dentro claude.ai, dal telefono — senza pacchetto (nessuno: solo idea)
-- `canali-deck-scaletta-prima` (PC, medio, T1): Deck e slide: prima la scaletta approvata, poi la grafica — senza pacchetto (nessuno: solo idea)
+- `canali-deck-scaletta-prima` (PC, medio, T1): Deck e slide: prima la scaletta approvata, poi la grafica
 - `canali-demo-private` (server, medio, T3): Demo e prototipi: un posto privato, la copia pubblica solo se decido io — senza pacchetto (nessuno: solo idea)
 - `canali-drive-cartelle-cliente` (PC, base, T0): Drive condiviso con le stesse cartelle per ogni cliente
 - `canali-giornata-con-ai` (server, avanzato, T3): La mia giornata con l'AI — senza pacchetto (nessuno: solo idea)

@@ -10,7 +10,7 @@ Everything I use, offered as an option. Each card tells the problem I had, how I
 
 **How to read the columns.** *Runs on*: PC, PC on (the computer has to be on at that time) or server (that's how I use it; on a PC it needs adapting). *Level*: basic, intermediate, advanced. *Status*: "I use it" means I use it this way; "PC version" means I use it in another form (usually on the server) and the card describes how I'd adapt it to a PC; "proposal" means I don't use it this way, it's an idea I'm sharing. *Package*: ready-to-copy files, when there are any; "card only" means I describe how I do it, without files.
 
-**96 cards** in 8 areas: 51 "I use it", 41 "PC version", 4 "proposal". The cards are available in English (this folder) and Italian (catalogo/); the packages' read-me files are in Italian with a short English section. Claude Code can read and explain any of them for you.
+**98 cards** in 8 areas: 53 "I use it", 41 "PC version", 4 "proposal". The cards are available in English (this folder) and Italian (catalogo/); the packages' read-me files are in Italian with a short English section. Claude Code can read and explain any of them for you.
 
 What I tried and let go is in [discarded.md](discarded.md).
 
@@ -115,7 +115,7 @@ Where requests come from and where results go. 15 cards.
 | How I deliver pages and reports | PC | basic | PC version | [card](canali/canali-report-pagine.md) · [package](../pacchetti/canali-report-pagine/LEGGIMI.md) |
 | Shared Drive with the same folders for every client | PC | basic | PC version | [card](canali/canali-drive-cartelle-cliente.md) · [package](../pacchetti/canali-drive-cartelle-cliente/LEGGIMI.md) |
 | The morning brief | PC on | basic | PC version | [card](canali/canali-brief-mattino.md) · [package](../pacchetti/canali-brief-mattino/LEGGIMI.md) |
-| Decks and slides: approved outline first, graphics after | PC | intermediate | I use it | [card](canali/canali-deck-scaletta-prima.md) · card only |
+| Decks and slides: approved outline first, graphics after | PC | intermediate | I use it | [card](canali/canali-deck-scaletta-prima.md) · [package](../pacchetti/canali-deck-scaletta-prima/LEGGIMI.md) |
 | Demos and prototypes: a private place, the public copy only if I decide | server | intermediate | PC version | [card](canali/canali-demo-private.md) · card only |
 | Long jobs in the background, with a notice at the end | PC on | intermediate | PC version | [card](canali/canali-lavori-in-background.md) · [package](../pacchetti/canali-lavori-in-background/LEGGIMI.md) |
 | Night work, to review in the morning | PC on | intermediate | PC version | [card](canali/canali-lavoro-notte.md) · [package](../pacchetti/canali-lavoro-notte/LEGGIMI.md) |
@@ -128,11 +128,12 @@ Where requests come from and where results go. 15 cards.
 
 ## Skills
 
-Method and craft. 20 cards.
+Method and craft. 22 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
 | A Claude that doesn't just agree with me | PC | basic | I use it | [card](skill/skill-contro-parere.md) · [package](../pacchetti/skill-contro-parere/LEGGIMI.md) |
+| A short copy pipeline: evidence first, style after | PC | basic | I use it | [card](skill/skill-pipeline-copy.md) · [package](../pacchetti/skill-pipeline-copy/LEGGIMI.md) |
 | Brand, voice and logo with a method | PC | basic | I use it | [card](skill/skill-brand-e-logo.md) · card only |
 | Grilling: the interview before hard choices | PC | basic | I use it | [card](skill/skill-grilling.md) · card only |
 | Persuasive copy, but in Italian and within the rules | PC | basic | I use it | [card](skill/skill-copy-italiano.md) · [package](../pacchetti/skill-copy-italiano/LEGGIMI.md) |
@@ -140,12 +141,13 @@ Method and craft. 20 cards.
 | Triage: what I do first when everything is urgent | PC | basic | I use it | [card](skill/skill-triage.md) · card only |
 | Web research with the sources alongside | PC | basic | PC version | [card](skill/skill-web-research.md) · [package](../pacchetti/skill-web-research/LEGGIMI.md) |
 | Animations that feel right | PC | intermediate | I use it | [card](skill/skill-animazioni.md) · card only |
+| Design method: idea first, then a few skills per phase | PC | intermediate | I use it | [card](skill/skill-metodo-design.md) · [package](../pacchetti/skill-metodo-design/LEGGIMI.md) |
 | Evaluating a tool before installing it | PC | intermediate | I use it | [card](skill/skill-cerca-strumento.md) · [package](../pacchetti/skill-cerca-strumento/LEGGIMI.md) |
 | From a book to a skill | PC | intermediate | I use it | [card](skill/skill-book-to-skill.md) · card only |
 | Images, video and voice: what I use and what it costs | PC | intermediate | PC version | [card](skill/skill-media.md) · [package](../pacchetti/skill-media/LEGGIMI.md) |
 | Roadmap: who, when, where we stand | PC | intermediate | I use it | [card](skill/skill-roadmap-lavoro.md) · [package](../pacchetti/skill-roadmap-lavoro/LEGGIMI.md) |
 | Testing the page the way a real user uses it | PC | intermediate | I use it | [card](skill/skill-qa-percorso-utente.md) · [package](../pacchetti/skill-qa-percorso-utente/LEGGIMI.md) |
-| The 12 design skills and the brief that names them all | PC | intermediate | I use it | [card](skill/skill-design-dodici.md) · [package](../pacchetti/skill-design-dodici/LEGGIMI.md) |
+| Video from a script: direction, timing and checks before rendering | PC | intermediate | I use it | [card](skill/skill-video-dal-copione.md) · [package](../pacchetti/skill-video-dal-copione/LEGGIMI.md) |
 | Work pipelines: corrections don't get lost anymore | PC | intermediate | I use it | [card](skill/skill-pipeline-di-lavoro.md) · [package](../pacchetti/skill-pipeline-di-lavoro/LEGGIMI.md) |
 | Arena: many versions of Claude competing on the same task | PC | advanced | I use it | [card](skill/skill-arena.md) · card only |
 | Legal pages written from what the site really does | PC | advanced | I use it | [card](skill/skill-pagine-legali.md) · [package](../pacchetti/skill-pagine-legali/LEGGIMI.md) |

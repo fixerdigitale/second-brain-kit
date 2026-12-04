@@ -169,7 +169,7 @@ SEGNI = {
     "skill-copy-italiano": "una skill di copy in italiano che controlla tono concreto, urgenza e scarsita' vere, garanzie e tic da testo AI",
     "skill-pipeline-copy": "una skill o procedura copy con brief su pubblico, azione e prove, testo approvato bloccato, filtro italiano e controllo dei tic AI",
     "skill-video-dal-copione": "una skill video con trattamento, timeline in secondi, controllo dei fatti, fotogrammi di prova e verifica del render",
-    "skill-design-dodici": "un gruppo di almeno 5 skill di design e un modello di brief che le elenca e chiede cosa ha cambiato ciascuna",
+    "skill-metodo-design": "un modello di brief design con idea prima delle skill, poche skill per fase, screenshot a 1440x900 e 2560x1080 e contrasto misurato",
     "skill-grilling": "una skill grilling / intervista che fa domande a round sulle decisioni difficili e propone una risposta per ciascuna",
     "skill-media": "skill o script per almeno 3 fra immagini, video, trascrizione, voce, musica, sfondo o lipsync, con servizi e costi indicati",
     "skill-pagine-legali": "una skill che scansiona un sito e prepara privacy, cookie, termini o testi del banner lasciando da verificare i dati senza fonte",
