@@ -5,3 +5,4 @@
 | `sicurezza-commit-senza-chiavi` | Copiato l'hook, attivato `core.hooksPath`, commit pulito, commit con chiave finta, rimosso `core.hooksPath`. | OK: il pulito passa, la chiave è bloccata senza mostrarla; 18 test verdi. |
 | `sicurezza-repo-solo-private` | Messo un `gh` finto nel PATH: un repo ammesso e uno inatteso; giro normale, `--applica` con NO, poi con SI. | OK: nessuna modifica nei primi due giri; modifica solo dopo SI; 1 test verde. |
 | `sicurezza-controlli-salute` | Simulata una pagina 200 con script e CSS 200 ma font 404; creato un log vecchio e poi aggiornato. | OK: il font porta il sito in rosso; il log passa da rosso a verde; 2 test verdi. |
+| `memoria-contraddizioni-notturne` | HOME con memoria e regola opposte, `claude` finto nel PATH, rapporto e hook SessionStart; poi rimossi i file di stato. | OK: rapporto e avviso creati senza cambiare la memoria; 1 test verde. |

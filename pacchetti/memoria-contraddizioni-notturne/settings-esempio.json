@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/contraddizioni_sessione.py\" --aperte \"$HOME/.controllo-contraddizioni/aperte.json\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

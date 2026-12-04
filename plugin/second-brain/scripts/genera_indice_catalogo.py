@@ -188,6 +188,7 @@ SEGNI = {
     "memoria-handoff-e-sistema": "file HANDOFF.md o SISTEMA.md (o simili: STATO.md, NOTE-PROGETTO.md) nelle cartelle dei lavori lunghi",
     "memoria-riordino-handoff": "uno script o una skill che sposta i fatti stabili dagli HANDOFF a una scheda",
     "memoria-raccolta-sessioni": "un riepilogo periodico delle sessioni passate (file datati generati da uno script)",
+    "memoria-contraddizioni-notturne": "uno script o un'attivita' notturna che confronta la memoria di Claude Code con CLAUDE.md e le regole d'oro e scrive un rapporto",
     "memoria-revisore-notturno": "un giro programmato (cron, timer, Utilita' di pianificazione) che rilegge le sessioni",
     "memoria-fatti-da-chat-e-vocali": "esportazioni di chat o trascrizioni di vocali portate nel vault",
     "ricerca-qmd-sul-pc": "QMD o un'altra ricerca per significato installata (server MCP di ricerca nelle note)",
