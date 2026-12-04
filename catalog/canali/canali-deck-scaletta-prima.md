@@ -5,7 +5,7 @@ area: canali
 where_it_runs: PC
 level: medium
 cost: "No extra cost. About 30 minutes for the outline, then the graphics."
-package: "none: idea only"
+package: "pacchetti/canali-deck-scaletta-prima/"
 status: "I use it"
 ---
 
@@ -21,4 +21,4 @@ status: "I use it"
 
 **When you DON'T need it.** For a single slide or a five-minute deck, go straight in. And for one-to-one training, a list of questions sometimes works better than slides.
 
-**How to get it.** Write the six steps in a skill or in CLAUDE.md and add the rule "no graphics before my yes on the outline". Ask for the draft as a PDF, not in chat. In the brief for the graphics, paste the sources and the path to the style guide.
+**How to get it.** Copy `deck-scaletta/` into Claude's skills and the two templates into your work folder. The skill stops before graphics until you approve the ghost deck. Step-by-step instructions: [package guide](../../pacchetti/canali-deck-scaletta-prima/LEGGIMI.md).
