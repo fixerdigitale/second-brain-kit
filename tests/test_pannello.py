@@ -72,3 +72,29 @@ def test_file_di_stato_rotti_o_assenti_non_fermano(tmp_path):
     r = esegui(SCRIPT, "--cartella", radice, "--uscita", uscita, "--salute", rotto, "--limiti", tmp_path / "manca.json")
     assert r.returncode == 0, r.stdout + r.stderr
     assert "Nessun file dei consumi trovato." in uscita.read_text(encoding="utf-8")
+
+
+def test_taglia_file_oltre_200_kb_ed_esclude_forme_di_chiave(tmp_path):
+    radice = tmp_path / "vault"; radice.mkdir()
+    (radice / "TASK.md").write_text("prima riga\n" + "x" * (210 * 1024), encoding="utf-8")
+    prefisso = "ghp" + "_"
+    (radice / "DA-APPROVARE.md").write_text("chiave=" + prefisso + "A1b2C3d4" * 5, encoding="utf-8")
+    uscita = tmp_path / "pannello.html"
+    r = esegui(SCRIPT, "--cartella", radice, "--uscita", uscita, "--salute", "", "--limiti", "")
+    assert r.returncode == 0
+    pagina = uscita.read_text(encoding="utf-8")
+    assert "… file tagliato" in pagina
+    assert "escluso: sembra contenere una chiave" in pagina
+    assert prefisso + "A1b2C3d4" not in pagina
+
+
+def test_scanner_indicato_decide_se_escludere_senza_stampare_valori(tmp_path):
+    radice = tmp_path / "vault"; radice.mkdir()
+    (radice / "TASK.md").write_text("contenuto normale\n", encoding="utf-8")
+    scanner = tmp_path / "scanner.py"
+    scanner.write_text("import sys; print(sys.argv[1] + ':1:password'); raise SystemExit(1)\n", encoding="utf-8")
+    uscita = tmp_path / "pannello.html"
+    r = esegui(SCRIPT, "--cartella", radice, "--uscita", uscita, "--scanner", scanner,
+               "--salute", "", "--limiti", "")
+    assert r.returncode == 0
+    assert "escluso: sembra contenere una chiave" in uscita.read_text(encoding="utf-8")

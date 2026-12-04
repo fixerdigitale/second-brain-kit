@@ -1,5 +1,6 @@
 import json
 import os
+import importlib.util
 
 from conftest import PACCHETTI, env_pulito, esegui
 
@@ -37,3 +38,41 @@ def test_claude_finto_scrive_rapporto_e_hook_mostra_massimo_cinque(tmp_path):
     for p in stato.iterdir():
         p.unlink()
     stato.rmdir()
+
+
+def test_file_di_memoria_cancellato_sparisce_dalle_aperte(tmp_path):
+    memoria = tmp_path / "memory"; memoria.mkdir()
+    regole = tmp_path / "CLAUDE.md"; regole.write_text("# Regole\n", encoding="utf-8")
+    stato = tmp_path / "stato"; stato.mkdir()
+    (stato / "stato.json").write_text(json.dumps({"ultimo": 0, "hash_regole": "altro", "coda": ["cancellato.md"]}), encoding="utf-8")
+    (stato / "aperte.json").write_text(json.dumps([{"file": "cancellato.md", "memoria_dice": "vecchio"}]), encoding="utf-8")
+    claude = tmp_path / "claude"
+    claude.write_text("#!/bin/sh\necho '{\"contraddizioni\":[]}'\n", encoding="utf-8")
+    claude.chmod(0o755)
+    r = esegui(PACCHETTO / "contraddizioni.py", "--memoria", memoria, "--claude-md", regole,
+               "--stato", stato, "--claude", claude)
+    assert r.returncode == 0
+    assert json.loads((stato / "aperte.json").read_text(encoding="utf-8")) == []
+
+
+def test_comando_claude_risolto_e_subprocess_utf8(monkeypatch):
+    script = PACCHETTO / "contraddizioni.py"
+    spec = importlib.util.spec_from_file_location("contraddizioni_comando", script)
+    modulo = importlib.util.module_from_spec(spec); spec.loader.exec_module(modulo)
+    visto = {}
+    monkeypatch.setattr(modulo.shutil, "which", lambda comando: "/finto/claude.cmd")
+    def run(args, **kwargs):
+        visto.update({"args": args, **kwargs})
+        return type("R", (), {"returncode": 0, "stdout": '{"contraddizioni":[]}', "stderr": ""})()
+    monkeypatch.setattr(modulo.subprocess, "run", run)
+    assert modulo.risposta_claude("attività 🚀", "claude") == []
+    assert visto["args"][0] == "/finto/claude.cmd"
+    assert visto["encoding"] == "utf-8" and visto["errors"] == "replace"
+
+
+def test_hook_contraddizioni_utf8_con_stdio_cp1252(tmp_path):
+    aperte = tmp_path / "aperte.json"
+    aperte.write_text(json.dumps([{"file": "attività.md", "memoria_dice": "pronta 🚀", "regola_dice": "verifica"}], ensure_ascii=False), encoding="utf-8")
+    env = env_pulito(PYTHONIOENCODING="cp1252", PYTHONUTF8="0")
+    r = esegui(PACCHETTO / "contraddizioni_sessione.py", "--aperte", aperte, env=env, stdin="{}")
+    assert r.returncode == 0 and "attività.md" in r.stdout and "🚀" in r.stdout

@@ -21,6 +21,8 @@ Due scelte dello script:
 3. `python3 versioni_locali.py storia pagine index.html` mostra le versioni.
 4. `python3 versioni_locali.py recupera pagine <codice> index.html ~/index-vecchia.html` salva la versione vecchia accanto, senza toccare l'originale.
 
+Ogni comando aggiorna `~/.versioni-locali/ultimo.json` con data, semaforo e una riga di dettaglio. Posso scegliere un altro file con `--esito <file>`. Il recupero copia i byte originali: non cambia gli a capo di Windows.
+
 ## Farlo girare da solo, ogni sera prima del backup
 
 Mettilo un quarto d'ora prima del backup (pacchetto `sicurezza-backup-notturno`), così la storia nuova entra nella copia della notte. Se il backup gira alle 21:00:
@@ -44,4 +46,4 @@ Togli l'attività dal pianificatore e cancella lo script. La storia sta in `~/.v
 
 `versioni_locali.py` keeps local version history of pages and documents without GitHub: a nightly commit of what changed, no remote, no push, with the .git kept outside the folder and only text files under 5 MB. Two commands show a file's versions and restore an old one next to the original.
 
-Install: write your folders in `versioni_locali.py`, run it once, then schedule it a quarter of an hour before your backup.
+Install: write your folders in `versioni_locali.py`, run it once, then schedule it a quarter of an hour before your backup. Each run writes a dated traffic-light result to `~/.versioni-locali/ultimo.json`; `--esito` changes that path. Restores preserve the original bytes and Windows line endings.

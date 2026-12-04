@@ -29,7 +29,11 @@ SOTTOCARTELLE = {
 
 
 def crea(nome: str) -> Path:
-    if not nome.strip() or Path(nome).name != nome or nome in {".", ".."}:
+    riservato = nome.rstrip(" .").split(".", 1)[0].upper()
+    nomi_windows = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)),
+                    *(f"LPT{i}" for i in range(1, 10))}
+    if (not nome.strip() or "/" in nome or "\\" in nome or nome in {".", ".."} or
+            nome != nome.rstrip(" .") or riservato in nomi_windows):
         raise ValueError("Il nome deve essere una sola cartella, senza / o \\.")
     base = RADICE / nome
     for sotto in SOTTOCARTELLE.values():

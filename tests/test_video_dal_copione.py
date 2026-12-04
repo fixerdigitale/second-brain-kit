@@ -52,3 +52,13 @@ def test_qa_video_help_e_file_mancante(tmp_path):
     assert esegui(QA, "--help").returncode == 0
     risultato = esegui(QA, tmp_path / "manca.mp4")
     assert risultato.returncode == 2
+
+
+def test_timeline_calcola_la_battuta_con_il_denominatore(tmp_path):
+    piano = timeline_minima()
+    piano["meta"].update({"clock": "music", "bpm": 120, "meter": "6/8", "dur": 4.5, "loop": True})
+    piano["scenes"][0]["end"] = 4.5
+    file = tmp_path / "timeline.json"
+    file.write_text("\ufeff" + json.dumps(piano), encoding="utf-8")
+    risultato = esegui(TIMELINE, file)
+    assert risultato.returncode == 0, risultato.stdout + risultato.stderr

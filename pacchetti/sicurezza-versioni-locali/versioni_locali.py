@@ -15,6 +15,7 @@ Uso:
 Su Windows: py versioni_locali.py ...
 """
 import datetime
+import json
 import pathlib
 import subprocess
 import sys
@@ -36,6 +37,19 @@ NOMI_VIETATI = (".env", ".pem", ".key", "id_rsa", "credentials", "secrets")
 def git(nome, *argomenti):
     opz = [f"--git-dir={CARTELLA_STORIA / (nome + '.git')}", f"--work-tree={CARTELLE[nome]}"]
     return subprocess.run(["git", *opz, *argomenti], capture_output=True, text=True)
+
+
+def git_bytes(nome, *argomenti):
+    opz = [f"--git-dir={CARTELLA_STORIA / (nome + '.git')}", f"--work-tree={CARTELLE[nome]}"]
+    return subprocess.run(["git", *opz, *argomenti], capture_output=True)
+
+
+def scrivi_esito(percorso, stato, dettaglio):
+    p = pathlib.Path(percorso).expanduser()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"data": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+                             "stato": stato, "dettaglio": dettaglio}, ensure_ascii=False) + "\n",
+                 encoding="utf-8")
 
 
 def prepara(nome):
@@ -84,35 +98,54 @@ def commit(nome, messaggio):
 
 def main() -> int:
     a = sys.argv[1:]
+    esito = CARTELLA_STORIA / "ultimo.json"
+    if "--esito" in a:
+        i = a.index("--esito")
+        if i + 1 >= len(a):
+            print("--esito richiede un percorso")
+            return 2
+        esito = pathlib.Path(a[i + 1]).expanduser()
+        del a[i:i + 2]
+    if a[:1] in (["-h"], ["--help"]):
+        print(__doc__)
+        return 0
+
+    def fine(codice, dettaglio, stato=None):
+        scrivi_esito(esito, stato or ("verde" if codice == 0 else "rosso"), dettaglio)
+        return codice
+
     if a and a[0] in {"storia", "recupera"}:
         richiesti = 3 if a[0] == "storia" else 5
         if len(a) != richiesti or len(a) < 2 or a[1] not in CARTELLE:
             print(__doc__)
             print("Nome sconosciuto. Scegli fra: " + ", ".join(CARTELLE))
-            return 2
+            return fine(2, "argomenti non validi")
     if a and a[0] == "storia" and len(a) == 3:
         print(git(a[1], "log", "--format=%h  %ad  %s", "--date=format:%d/%m/%Y %H:%M", "--", a[2]).stdout
               or "Nessuna versione per questo file.")
-        return 0
+        return fine(0, "storia letta")
     if a and a[0] == "recupera" and len(a) == 5:
-        r = git(a[1], "show", f"{a[2]}:{a[3]}")
+        r = git_bytes(a[1], "show", "--end-of-options", f"{a[2]}:{a[3]}")
         if r.returncode != 0:
-            print("Non trovo quella versione: " + r.stderr.strip()[:200])
-            return 1
+            print("Non trovo quella versione: " + r.stderr.decode("utf-8", "replace").strip()[:200])
+            return fine(1, "versione non trovata")
         dest = pathlib.Path(a[4]).expanduser()
         if dest.exists():
             print(f"{dest} esiste già: scegli un altro nome, non sovrascrivo.")
-            return 1
-        dest.write_text(r.stdout, encoding="utf-8")
+            return fine(1, "destinazione già esistente")
+        dest.write_bytes(r.stdout)
         print(f"Versione {a[2]} salvata in {dest}. L'originale non è stato toccato.")
-        return 0
+        return fine(0, f"versione recuperata in {dest}")
     messaggio = a[0] if a else f"versioni automatiche {datetime.datetime.now():%d/%m/%Y %H:%M}"
     ok = True
+    righe = []
     for nome in CARTELLE:
-        riga, esito = commit(nome, messaggio)
+        riga, riuscito = commit(nome, messaggio)
         print(riga)
-        ok = ok and esito
-    return 0 if ok else 1
+        righe.append(riga)
+        ok = ok and riuscito
+    stato = "rosso" if not ok else ("giallo" if any("salto" in r for r in righe) else "verde")
+    return fine(0 if ok else 1, " | ".join(righe), stato)
 
 
 if __name__ == "__main__":

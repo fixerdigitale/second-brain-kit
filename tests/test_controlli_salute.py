@@ -1,5 +1,7 @@
 import importlib.util
+import json
 import os
+import sys
 import time
 
 from conftest import PACCHETTI
@@ -32,3 +34,48 @@ def test_lavoro_fermo_guarda_la_modifica_del_file(tmp_path):
     assert not ok and "nessun aggiornamento" in dettaglio
     os.utime(esito, None)
     assert MOD.controllo_lavoro_fermo({"percorso": str(esito), "ore_max": 3})[0]
+
+
+def test_sito_browser_ignora_terze_parti_e_segue_import_css(monkeypatch):
+    risposte = {
+        "https://sito.invalid/": (200, b'<link rel="stylesheet" href="/base.css"><script src="https://cdn.invalid/app.js"></script>'),
+        "https://sito.invalid/base.css": (200, b'@import "tema.css"; .x{mask:url(#icona)}'),
+        "https://sito.invalid/tema.css": (200, b'@font-face{src:url("font.woff2")}'),
+        "https://sito.invalid/font.woff2": (200, b"font"),
+    }
+    chiamate = []
+    monkeypatch.setattr(MOD, "leggi_url", lambda u, timeout=20: (chiamate.append(u), risposte[u])[1])
+    ok, dettaglio = MOD.controllo_sito_browser({"url": "https://sito.invalid/"})
+    assert ok, dettaglio
+    assert "https://cdn.invalid/app.js" not in chiamate
+    assert "https://sito.invalid/tema.css" in chiamate
+    assert not any(u.endswith("#icona") for u in chiamate)
+
+
+def test_un_controllo_rotto_non_ferma_il_giro_e_stato_corrotto_riparte(tmp_path, capsys, monkeypatch):
+    stato = tmp_path / "stato.json"
+    stato.write_text("{rotto", encoding="utf-8")
+    (tmp_path / "x").write_text("esito", encoding="utf-8")
+    config = tmp_path / "controlli.json"
+    config.write_text(json.dumps({"file_stato": str(stato), "controlli": [
+        {"nome": "config incompleta", "tipo": "lavoro_fermo", "percorso": str(tmp_path / "x")},
+        {"nome": "continua", "tipo": "comando", "comando": [sys.executable, "-c", "pass"]},
+    ]}), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["controlli.py", "--config", str(config)])
+    assert MOD.main() == 1
+    testo = capsys.readouterr().out
+    assert "stato precedente illeggibile" in testo
+    assert "errore: KeyError" in testo and "OK    continua" in testo
+    salvato = json.loads(stato.read_text(encoding="utf-8"))
+    assert set(salvato) == {"config incompleta", "continua"}
+
+
+def test_controlli_utf8_con_stdio_cp1252(tmp_path):
+    from conftest import env_pulito, esegui
+    config = tmp_path / "controlli.json"
+    config.write_text(json.dumps({"file_stato": str(tmp_path / "stato.json"), "controlli": [
+        {"nome": "attività 🚀", "tipo": "comando", "comando": [sys.executable, "-c", "pass"]}
+    ]}, ensure_ascii=False), encoding="utf-8")
+    env = env_pulito(PYTHONIOENCODING="cp1252", PYTHONUTF8="0")
+    r = esegui(SCRIPT, "--config", config, "--prova", env=env)
+    assert r.returncode == 0 and "attività 🚀" in r.stdout

@@ -84,7 +84,7 @@ def caption_rate(text, secs):
 
 def read_json(path):
     try:
-        return json.loads(Path(path).read_text())
+        return json.loads(Path(path).read_text(encoding="utf-8-sig"))
     except OSError as e:
         report([f"can't read {path}: {e.strerror}"], [])
     except ValueError as e:  # bad JSON, or not UTF-8
@@ -92,6 +92,11 @@ def read_json(path):
 
 
 def main():
+    try:
+        sys.stdin.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("timeline", help="percorso del file timeline.json")
     args = parser.parse_args()
@@ -133,13 +138,13 @@ def main():
         err('meta.clock must be "music", "voice" or "reads"')
 
     if clock == "music":
-        meter = re.fullmatch(r"([1-9]\d*)/[1-9]\d*", str(meta.get("meter", "4/4")))
+        meter = re.fullmatch(r"([1-9]\d*)/([1-9]\d*)", str(meta.get("meter", "4/4")))
         if not (is_num(meta.get("bpm")) and meta["bpm"] > 0):
             err("music clock needs a positive meta.bpm")
         elif not meter:
             err(f"meta.meter {meta.get('meter')!r} should look like 4/4")
         elif meta.get("loop"):
-            bar = int(meter.group(1)) * 60.0 / float(meta["bpm"])
+            bar = int(meter.group(1)) * 4 / int(meter.group(2)) * 60.0 / float(meta["bpm"])
             n = dur / bar
             if abs(n - round(n)) * bar > 0.002:
                 err(f"loop is {n:.3f} bars; a music loop must be whole bars ({bar:.4f} s each)")

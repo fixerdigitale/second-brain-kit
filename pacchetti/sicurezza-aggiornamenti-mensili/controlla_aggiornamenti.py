@@ -14,6 +14,7 @@ storia nuova accanto alla tua senza cambiare i file che usi.
 Uso:  python3 controlla_aggiornamenti.py            (Windows: py controlla_aggiornamenti.py)
 La nota va in CARTELLA_NOTE/aggiornamenti-AAAA-MM.md.
 """
+import argparse
 import datetime
 import json
 import pathlib
@@ -82,7 +83,11 @@ def controlla_npm():
     return righe + [""]
 
 
-def main() -> int:
+def main(argv=()) -> int:
+    ap = argparse.ArgumentParser(description="Controlla aggiornamenti disponibili senza installarli.")
+    ap.add_argument("--esito", default="~/.controllo-aggiornamenti/ultimo.md",
+                    help="file di esito breve; default: ~/.controllo-aggiornamenti/ultimo.md")
+    args = ap.parse_args(argv)
     oggi = datetime.date.today()
     repo = []
     if CARTELLE_SKILL.is_dir():
@@ -110,9 +115,14 @@ def main() -> int:
     CARTELLA_NOTE.mkdir(parents=True, exist_ok=True)
     nota = CARTELLA_NOTE / f"aggiornamenti-{oggi:%Y-%m}.md"
     nota.write_text("\n".join(righe), encoding="utf-8")
+    esito = pathlib.Path(args.esito).expanduser()
+    esito.parent.mkdir(parents=True, exist_ok=True)
+    colore = "giallo" if cambiati else "verde"
+    esito.write_text(f"Data: {datetime.datetime.now().astimezone().isoformat(timespec='seconds')} | {colore} | "
+                     f"{len(repo)} cartelle controllate, {cambiati} cambiate a monte\n", encoding="utf-8")
     print(f"Nota scritta: {nota} ({len(repo)} cartelle controllate, {cambiati} cambiate a monte)")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

@@ -1,4 +1,5 @@
 import shutil
+import json
 
 from conftest import PACCHETTI
 
@@ -14,3 +15,10 @@ def test_skill_ha_tutti_i_controlli_e_non_segna_assente_rosso(tmp_path):
     assert "prova | data" in testo
     shutil.rmtree(installata)
     assert not installata.exists()
+
+
+def test_fonti_esempio_corrispondono_agli_esiti_dei_pacchetti():
+    fonti = json.loads((PACCHETTI / "skill-come-sta-il-sistema/fonti-esempio.json").read_text(encoding="utf-8"))
+    assert fonti["aggiornamenti"] == "~/.controllo-aggiornamenti/ultimo.md"
+    assert fonti["versioni_locali"] == "~/.versioni-locali/ultimo.json"
+    assert fonti["repo_private"] == "~/.repo-solo-private/ultimo.txt"

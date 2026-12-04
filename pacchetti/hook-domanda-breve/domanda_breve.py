@@ -8,6 +8,8 @@ Solo libreria standard. Mac, Windows, Linux.
 """
 import json
 import argparse
+import contextlib
+import io
 import re
 import sys
 
@@ -51,7 +53,19 @@ def e_domanda_breve(testo):
 
 
 def main(argv=None):
-    argparse.ArgumentParser(description="Hook Claude Code per domande brevi.").parse_args(argv)
+    try:
+        sys.stdin.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+    with contextlib.redirect_stderr(io.StringIO()):
+        try:
+            _, sconosciuti = argparse.ArgumentParser(
+                description="Hook Claude Code per domande brevi.").parse_known_args(argv)
+        except (SystemExit, argparse.ArgumentError):
+            return 0
+    if sconosciuti:
+        return 0
     try:
         if e_domanda_breve(json.load(sys.stdin).get("prompt", "")):
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",

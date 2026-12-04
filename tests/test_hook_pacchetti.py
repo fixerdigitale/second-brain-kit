@@ -2,6 +2,8 @@
 import json
 import shutil
 
+import pytest
+
 from conftest import PACCHETTI, env_pulito, esegui
 
 
@@ -46,6 +48,31 @@ def test_domanda_breve_normale_e_input_rotto(tmp_path):
     assert r.returncode == 0 and "DOMANDA BREVE" in r.stdout
     r = esegui(script, env=env_pulito(home=tmp_path / "home"), cwd=lavoro, stdin="non-json")
     assert r.returncode == 0 and r.stdout == ""
+
+
+@pytest.mark.parametrize("pacchetto,script", [
+    ("hook-domanda-breve", "domanda_breve.py"),
+    ("hook-piu-temi-un-elenco", "piu_temi.py"),
+    ("hook-a-che-punto", "a_che_punto.py"),
+])
+def test_hook_prompt_ignora_argomenti_sconosciuti(tmp_path, pacchetto, script):
+    percorso = PACCHETTI / pacchetto / script
+    r = esegui(percorso, "--argomento-nuovo", env=env_pulito(home=tmp_path / "home"),
+               stdin=json.dumps({"prompt": "a che punto siamo?"}))
+    assert r.returncode == 0 and r.stdout == "" and r.stderr == ""
+
+
+@pytest.mark.parametrize("pacchetto,script,prompt", [
+    ("hook-domanda-breve", "domanda_breve.py", "perché l’attività è già conclusa?"),
+    ("hook-piu-temi-un-elenco", "piu_temi.py", "Prima attività completata; inoltre c’è un secondo tema?"),
+    ("hook-a-che-punto", "a_che_punto.py", "A che punto è l’attività 📌?"),
+])
+def test_hook_prompt_usa_utf8_anche_con_stdio_cp1252(tmp_path, pacchetto, script, prompt):
+    percorso = PACCHETTI / pacchetto / script
+    env = env_pulito(home=tmp_path / "home", PYTHONIOENCODING="cp1252", PYTHONUTF8="0")
+    r = esegui(percorso, env=env, stdin=json.dumps({"prompt": prompt}, ensure_ascii=False))
+    assert r.returncode == 0
+    assert "�" not in r.stdout + r.stderr
 
 
 def test_guardia_email_normale_e_input_rotto(tmp_path):
@@ -107,6 +134,16 @@ def test_stato_inizio_normale_e_input_rotto(tmp_path):
     assert r.returncode == 0 and "Progetto finto attivo" in r.stdout
     r = esegui(hooks / "stato_inizio.py", env=env, cwd=lavoro, stdin="rotto")
     assert r.returncode == 0 and json.loads(r.stdout)["hookSpecificOutput"]["hookEventName"] == "SessionStart"
+
+
+def test_stato_inizio_utf8_con_stdio_cp1252(tmp_path):
+    hooks = _copia_pacchetto(tmp_path, "hook-stato-a-inizio-sessione")
+    stato = tmp_path / "attività.md"
+    stato.write_text("Attività pronta 🚀\n", encoding="utf-8")
+    (hooks / "stato_file.txt").write_text(str(stato) + "\n", encoding="utf-8")
+    env = env_pulito(home=tmp_path / "home", PYTHONIOENCODING="cp1252", PYTHONUTF8="0")
+    r = esegui(hooks / "stato_inizio.py", env=env, stdin='{"source":"avvio"}')
+    assert r.returncode == 0 and "Attività pronta 🚀" in r.stdout
 
 
 def test_statusline_normale_e_input_rotto(tmp_path):

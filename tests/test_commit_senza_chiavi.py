@@ -1,6 +1,7 @@
 import os
 import shutil
 import subprocess
+import zipfile
 
 from conftest import FINTO_GITHUB, PACCHETTI, SCRIPTS, env_pulito
 
@@ -63,3 +64,48 @@ def test_hook_preferisce_gitleaks_quando_presente(tmp_path):
     r = subprocess.run([str(PACCHETTO / "pre-commit")], env=env, capture_output=True, text=True)
     assert r.returncode == 0
     assert "git --pre-commit --staged --redact" in registro.read_text(encoding="utf-8")
+
+
+def test_hook_senza_gitleaks_blocca_docx_e_nome_pem_in_stage(tmp_path):
+    home = tmp_path / "home"
+    hooks = home / ".config/second-brain-kit/git-hooks"
+    hooks.mkdir(parents=True)
+    for nome in ("pre-commit", "cerca_segreti.py"):
+        shutil.copy2(PACCHETTO / nome, hooks / nome)
+    os.chmod(hooks / "pre-commit", 0o755)
+    binario = tmp_path / "bin"
+    binario.mkdir()
+    for nome in ("git", "python3", "env"):
+        os.symlink(shutil.which(nome), binario / nome)
+    env = env_pulito(home=home, PATH=binario, GIT_CONFIG_GLOBAL=home / ".gitconfig")
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    assert git(repo, env, "init").returncode == 0
+    git(repo, env, "config", "user.name", "Persona di prova")
+    git(repo, env, "config", "user.email", "prova@invalid.local")
+    git(repo, env, "config", "--global", "core.hooksPath", str(hooks))
+    valore_finto = "Venditore" + "8832x"
+    with zipfile.ZipFile(repo / "a.docx", "w") as z:
+        z.writestr("word/document.xml", "<w:p><w:t>pass" + "word: " + valore_finto + "</w:t></w:p>")
+    (repo / "my.pem").write_text("certificato finto\n", encoding="utf-8")
+    git(repo, env, "add", "a.docx", "my.pem")
+    r = git(repo, env, "commit", "-m", "da bloccare")
+    assert r.returncode != 0
+    uscita = r.stdout + r.stderr  # git inoltra l'output dell'hook sul proprio stderr
+    assert "a.docx:1:password" in uscita
+    assert "my.pem:0:" in uscita
+    assert valore_finto not in r.stdout + r.stderr
+
+
+def test_hook_ripiega_sullo_scanner_se_gitleaks_non_conosce_git(tmp_path):
+    binario = tmp_path / "bin"
+    binario.mkdir()
+    for nome in ("python3", "git", "env"):
+        os.symlink(shutil.which(nome), binario / nome)
+    gitleaks = binario / "gitleaks"
+    gitleaks.write_text("#!/bin/sh\necho 'unknown command git' >&2\nexit 1\n", encoding="utf-8")
+    os.chmod(gitleaks, 0o755)
+    r = subprocess.run([str(PACCHETTO / "pre-commit")], env=env_pulito(PATH=binario), cwd=tmp_path,
+                       capture_output=True, text=True)
+    assert r.returncode == 2
+    assert "possibile chiave" not in r.stderr

@@ -3,6 +3,8 @@
 import argparse
 import html
 import json
+import re
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -20,6 +22,11 @@ SALUTE = ("ESITO-CONTROLLI.md", "SALUTE.md", "controlli-esito.md")
 SALUTE_DEFAULT = "~/.controlli-salute/stato.json"      # sicurezza-controlli-salute
 LIMITI_DEFAULT = "~/.claude/limiti-ultimi.json"         # automazioni-semaforo-consumi
 MASSIMO_PER_SEZIONE = 8
+MASSIMO_FILE = 200 * 1024
+QUI = Path(__file__).resolve().parent
+FORME_CHIAVE = re.compile(
+    rb"(?:sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}|ghp_[A-Za-z0-9]{30,}|"
+    rb"AKIA[0-9A-Z]{16}|-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----)")
 
 
 def visibile(radice, percorso):
@@ -68,13 +75,40 @@ def blocco(titolo, testo):
     return f'<article><h3>{html.escape(titolo)}</h3><pre>{html.escape(testo)}</pre></article>'
 
 
-def blocco_file(radice, percorso):
-    testo = percorso.read_text(encoding="utf-8", errors="replace")
+def leggi_sicuro(percorso, scanner=None):
+    if scanner:
+        try:
+            r = subprocess.run([sys.executable, str(scanner), str(percorso)], capture_output=True, timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            return "escluso: controllo chiavi non riuscito"
+        if r.returncode == 1:
+            return "escluso: sembra contenere una chiave"
+        if r.returncode != 0:
+            return "escluso: controllo chiavi non riuscito"
+    dati = percorso.read_bytes()[:MASSIMO_FILE + 1]
+    tagliato = len(dati) > MASSIMO_FILE
+    dati = dati[:MASSIMO_FILE]
+    if not scanner and FORME_CHIAVE.search(dati):
+        return "escluso: sembra contenere una chiave"
+    testo = dati.decode("utf-8", "replace")
+    if tagliato:
+        testo = testo.rsplit("\n", 1)[0] + "\n… file tagliato"
+    return testo
+
+
+def blocco_file(radice, percorso, scanner=None):
+    testo = leggi_sicuro(percorso, scanner)
     return blocco(str(percorso.relative_to(radice)), testo)
 
 
-def blocco_salute(percorso):
-    stato = leggi_json(percorso)
+def blocco_salute(percorso, scanner=None):
+    testo = leggi_sicuro(percorso, scanner)
+    if testo.startswith("escluso:"):
+        return blocco(percorso.name, testo)
+    try:
+        stato = json.loads(testo)
+    except ValueError:
+        stato = None
     if not isinstance(stato, dict) or not stato:
         return ""
     righe = []
@@ -88,8 +122,14 @@ def blocco_salute(percorso):
     return blocco(titolo, "\n".join(sorted(righe, key=lambda r: not r.startswith("ROTTO"))))
 
 
-def blocco_limiti(percorso):
-    dati = leggi_json(percorso)
+def blocco_limiti(percorso, scanner=None):
+    testo = leggi_sicuro(percorso, scanner)
+    if testo.startswith("escluso:"):
+        return blocco(percorso.name, testo)
+    try:
+        dati = json.loads(testo)
+    except ValueError:
+        dati = None
     if not isinstance(dati, dict):
         return ""
     nomi = {"five_hour": "Finestra di 5 ore", "seven_day": "Settimana"}
@@ -104,7 +144,7 @@ def blocco_limiti(percorso):
     return blocco("Limiti dell'abbonamento" + lettura, "\n".join(righe))
 
 
-def pagina(radice, salute, limiti):
+def pagina(radice, salute, limiti, scanner=None):
     blocchi = []
     for titolo, nomi, vuoto in SEZIONI:
         file = file_per_nome(radice, nomi)
@@ -115,10 +155,10 @@ def pagina(radice, salute, limiti):
                 file.insert(0, brief)
             file += [p for p in file_per_nome(radice, SALUTE) if p not in file]
             if salute and salute.is_file():
-                extra.append(blocco_salute(salute))
+                extra.append(blocco_salute(salute, scanner))
         if titolo == "Quanto costa?" and limiti and limiti.is_file():
-            extra.append(blocco_limiti(limiti))
-        contenuto = "".join(extra) + "".join(blocco_file(radice, p) for p in file[:MASSIMO_PER_SEZIONE])
+            extra.append(blocco_limiti(limiti, scanner))
+        contenuto = "".join(extra) + "".join(blocco_file(radice, p, scanner) for p in file[:MASSIMO_PER_SEZIONE])
         if not contenuto:
             contenuto = f'<p class="vuoto">{html.escape(vuoto)}</p>'
         blocchi.append(f'<section><h2>{html.escape(titolo)}</h2>{contenuto}</section>')
@@ -142,6 +182,7 @@ def main(argv=None):
                         help=f"stato dei controlli di salute; default {SALUTE_DEFAULT}")
     parser.add_argument("--limiti", default=LIMITI_DEFAULT,
                         help=f"ultima lettura dei limiti dell'abbonamento; default {LIMITI_DEFAULT}")
+    parser.add_argument("--scanner", help="cerca_segreti.py da usare prima di inserire i file")
     args = parser.parse_args(argv)
     radice = Path(args.cartella).expanduser().resolve()
     if not radice.is_dir():
@@ -150,9 +191,11 @@ def main(argv=None):
     uscita = Path(args.uscita).expanduser() if args.uscita else radice / "pannello.html"
     salute = Path(args.salute).expanduser() if args.salute else None
     limiti = Path(args.limiti).expanduser() if args.limiti else None
+    scanner = Path(args.scanner).expanduser() if args.scanner else (QUI / "cerca_segreti.py")
+    scanner = scanner if scanner.is_file() else None
     try:
         uscita.parent.mkdir(parents=True, exist_ok=True)
-        uscita.write_text(pagina(radice, salute, limiti), encoding="utf-8")
+        uscita.write_text(pagina(radice, salute, limiti, scanner), encoding="utf-8")
     except OSError as errore:
         print(f"Pannello non scritto: {errore}", file=sys.stderr)
         return 1

@@ -17,6 +17,8 @@ Drive la carica da solo.
 **Come si prova.** `python3 cartella_cliente.py crea "Cliente Prova"`, poi `python3 cartella_cliente.py elenco`.
 Controlla sul sito di Drive che le cartelle siano comparse. Poi cancella «Cliente Prova» a mano.
 
+Il nome non può contenere `/` o `\`. Lo script rifiuta anche i nomi riservati da Windows, come `con`, `nul`, `aux`, `com1` e `lpt1`, anche quando gira su Mac o Linux.
+
 **Limiti.** Un Google Doc o un Foglio vero (non un file .docx) si crea dal sito o con un connettore
 di Google; lo script crea solo cartelle. Lo script non cancella e non sposta mai niente.
 
@@ -26,4 +28,4 @@ di Google; lo script crea solo cartelle. Lo script non cancella e non sposta mai
 
 A script that creates the same five folders for every client inside a folder synced with Google Drive for desktop (initial documents, materials, requests, deliveries, internal work), plus a rule for CLAUDE.md so new files are born in the right place. It lists what never goes into the shared drive (credentials, contracts, invoices, personal data).
 
-Install: copy `cartella_cliente.py`, set `RADICE` to the local path of the shared drive's Clients folder and paste `regola-per-CLAUDE.md` into your CLAUDE.md. The script only creates folders; it never deletes or moves anything. Folder names are Italian: rename them in the script if you like.
+Install: copy `cartella_cliente.py`, set `RADICE` to the local path of the shared drive's Clients folder and paste `regola-per-CLAUDE.md` into your CLAUDE.md. The script only creates folders; it never deletes or moves anything. It rejects both path separators and Windows-reserved names on every operating system.

@@ -8,12 +8,14 @@
 
 **Come si usa.** `python pannello.py --cartella <cartella-vault> --uscita <cartella-vault>/pannello.html`. Poi apri `pannello.html` con un doppio clic. Rilancia il comando quando cambiano i file.
 
+Prima di copiare un file nella pagina, lo script usa `cerca_segreti.py` se si trova accanto a `pannello.py` o se lo indico con `--scanner <percorso>`. Altrimenti controlla le forme più note di chiavi. Un file sospetto viene sostituito da `escluso: sembra contenere una chiave`. Di ogni file entrano al massimo 200 KB; oltre quel limite compaiono le prime righe e `… file tagliato`.
+
 **Come si prova.** Crea una cartella di prova con `TASK.md`, `DA-APPROVARE.md` ed `ELEMENTI.md`. Genera il pannello e aprilo senza connessione. Le cinque domande devono comparire e il contenuto dei tre file deve stare nella sezione giusta.
 
 **Come si toglie.** Cancella lo script e `pannello.html`. I file sorgente non vengono modificati.
 
-**Attenzione.** La pagina è locale ma contiene una copia leggibile dei file. Chi può aprire l'HTML può leggere tutto ciò che è entrato nel pannello. Non mettere credenziali nei file sorgente e non pubblicare l'HTML.
+**Attenzione.** La pagina è locale ma contiene una copia leggibile dei file. Chi può aprire l'HTML può leggere tutto ciò che è entrato nel pannello. Il filtro riduce il rischio, ma non sostituisce una buona separazione delle credenziali. Non pubblico l'HTML.
 
 ## English
 
-`pannello.py` reads local kit files and generates one self-contained `pannello.html` answering five questions: what waits for me, what is happening, what was produced, what it costs, and who can see what. It starts no server and uses no network. It also reads, when present, the health-check state (`~/.controlli-salute/stato.json`, `--salute`) and the last subscription-limit reading (`~/.claude/limiti-ultimi.json`, `--limiti`). Run `python pannello.py --cartella <vault> --uscita <vault>/pannello.html`, then open the result with a double click. Delete the script and HTML to remove it; source files are never changed.
+`pannello.py` reads local kit files and generates one self-contained `pannello.html` answering five questions. It starts no server and uses no network. Before including a file it uses a nearby or `--scanner` secret scanner, otherwise a small built-in check. Suspicious files are excluded and each file is capped at 200 KB. Run `python pannello.py --cartella <vault> --uscita <vault>/pannello.html`, then open the result with a double click.

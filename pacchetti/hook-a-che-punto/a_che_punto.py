@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Hook UserPromptSubmit: per richieste di stato impone quattro parti semplici."""
 import argparse
+import contextlib
+import io
 import json
 import pathlib
 import re
@@ -17,9 +19,20 @@ FORMATO = ("RICHIESTA DI STATO: rispondi con quattro titoli, in questo ordine: "
 
 
 def main(argv=None):
+    try:
+        sys.stdin.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
     ap = argparse.ArgumentParser(description="Hook Claude Code per risposte di stato chiare.")
     ap.add_argument("--stato", help="file di stato facoltativo da mettere nel contesto")
-    args = ap.parse_args(argv)
+    with contextlib.redirect_stderr(io.StringIO()):
+        try:
+            args, sconosciuti = ap.parse_known_args(argv)
+        except (SystemExit, argparse.ArgumentError):
+            return 0
+    if sconosciuti:
+        return 0
     try:
         prompt = json.load(sys.stdin).get("prompt", "")
     except (ValueError, AttributeError):

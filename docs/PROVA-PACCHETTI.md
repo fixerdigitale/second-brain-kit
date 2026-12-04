@@ -84,3 +84,17 @@ modificate le copie di `cerca_segreti.py` perché devono restare identiche alla 
 
 Mac e Windows non sono stati eseguiti. Le istruzioni per launchd, cron, Utilità di pianificazione,
 percorsi `%USERPROFILE%` e comandi `schtasks` sono state controllate come testo e percorsi, non avviate.
+
+## Correzioni dopo la revisione
+
+1. Il pre-commit conserva nome ed estensione dei file in stage, mostra solo i riferimenti sicuri dello scanner e ripiega dalle vecchie versioni di gitleaks; prova: `test_hook_senza_gitleaks_blocca_docx_e_nome_pem_in_stage`.
+2. Gli hook, i controlli salute, la timeline e il controllo contraddizioni forzano UTF-8; prove: `test_hook_prompt_usa_utf8_anche_con_stdio_cp1252`, `test_stato_inizio_utf8_con_stdio_cp1252`, `test_controlli_utf8_con_stdio_cp1252`, `test_hook_contraddizioni_utf8_con_stdio_cp1252` e `test_timeline_calcola_la_battuta_con_il_denominatore`.
+3. I tre hook UserPromptSubmit ignorano argomenti errati senza bloccare il prompt; prova: `test_hook_prompt_ignora_argomenti_sconosciuti`.
+4. Ogni controllo salute isola le eccezioni, recupera uno stato corrotto e il controllo browser segue gli import CSS senza dipendere dai CDN esterni; prove: `test_un_controllo_rotto_non_ferma_il_giro_e_stato_corrotto_riparte` e `test_sito_browser_ignora_terze_parti_e_segue_import_css`.
+5. La trascrizione conserva tutti i punti del nome e passa a ffmpeg un percorso assoluto; prova: `test_nome_con_punti_non_viene_tagliato_e_nome_con_trattino_e_assoluto`.
+6. Il lettore `.env` accetta BOM ed `export`, tratta i commenti senza rompere i valori quotati, vieta le variabili di iniezione e su Windows restituisce il codice del figlio; prove: `test_bom_export_commenti_e_cancelletto_tra_virgolette` e `test_su_windows_restituisce_il_codice_del_figlio`.
+7. Aggiornamenti, versioni locali e repository privati scrivono un esito datato nei percorsi letti dalla skill; prove: `test_controlla_aggiornamenti_scrive_esito_leggibile_dalla_skill`, `test_versioni_locali_scrive_esito_e_recupera_byte_identici` e `test_organizzazioni_su_due_pagine_ed_eof_senza_terminale`.
+8. L'elenco delle organizzazioni GitHub appiattisce più pagine e l'applicazione senza terminale esce pulita; prova: `test_organizzazioni_su_due_pagine_ed_eof_senza_terminale`.
+9. L'hook dei più temi richiede due segnali distinti e ignora testo lungo a un tema e log; prove: `test_non_scatta_su_testo_lungo_a_un_tema_o_log_incollato` e `test_scatta_su_due_temi_veri_dettati_a_voce`.
+10. Il pannello limita ogni file a 200 KB e lo esclude se lo scanner o le forme minime trovano una chiave; prove: `test_taglia_file_oltre_200_kb_ed_esclude_forme_di_chiave` e `test_scanner_indicato_decide_se_escludere_senza_stampare_valori`.
+11. I cinque dubbi erano veri: 6/8 richiede il denominatore (`test_timeline_calcola_la_battuta_con_il_denominatore`), il recupero conserva byte e separa revisioni che iniziano con `-` (`test_versioni_locali_scrive_esito_e_recupera_byte_identici`, `test_versioni_locali_separa_un_commit_che_inizia_con_trattino`), macOS usa `hw.memsize` (`test_memoria_macos_usa_sysctl_se_sysconf_non_disponibile`), i nomi cartella sono portabili (`test_cartella_cliente_rifiuta_separatori_e_nomi_riservati_windows`) e le contraddizioni cancellate spariscono (`test_file_di_memoria_cancellato_sparisce_dalle_aperte`).

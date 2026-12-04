@@ -4,16 +4,18 @@ import argparse
 import os
 import pathlib
 import re
+import subprocess
 import sys
 
 
 NOME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
-VIETATI = re.compile(r"^(?:PATH|HOME|SHELL|ENV|IFS|CDPATH|USER|LOGNAME|TMPDIR|TEMP|TMP|PYTHON.*|LD_.*|DYLD_.*|GIT_.*)$", re.I)
+VIETATI = re.compile(r"^(?:PATH|HOME|SHELL|ENV|IFS|CDPATH|USER|LOGNAME|TMPDIR|TEMP|TMP|PYTHON.*|LD_.*|DYLD_.*|GIT_.*|NODE_OPTIONS|BASH_ENV|PERL5OPT|RUBYOPT|JAVA_TOOL_OPTIONS)$", re.I)
+WINDOWS = os.name == "nt"
 
 
 def leggi_nomi(percorso):
     nomi = set()
-    for numero, riga in enumerate(pathlib.Path(percorso).read_text(encoding="utf-8").splitlines(), 1):
+    for numero, riga in enumerate(pathlib.Path(percorso).read_text(encoding="utf-8-sig").splitlines(), 1):
         riga = riga.strip()
         if not riga or riga.startswith("#"):
             continue
@@ -25,11 +27,12 @@ def leggi_nomi(percorso):
 
 def leggi_env(percorso, ammessi):
     scelti = {}
-    for numero, riga in enumerate(pathlib.Path(percorso).read_text(encoding="utf-8").splitlines(), 1):
+    for numero, riga in enumerate(pathlib.Path(percorso).read_text(encoding="utf-8-sig").splitlines(), 1):
         if not riga.strip() or riga.lstrip().startswith("#"):
             continue
         if "=" not in riga:
             raise ValueError(f"riga {numero}: serve NOME=valore")
+        riga = re.sub(r"^\s*export\s+", "", riga, flags=re.I)
         nome, valore = riga.split("=", 1)
         nome = nome.strip()
         if not NOME.fullmatch(nome):
@@ -37,9 +40,17 @@ def leggi_env(percorso, ammessi):
         valore = valore.strip()
         if len(valore) >= 2 and valore[0] == valore[-1] and valore[0] in "\"'":
             valore = valore[1:-1]
+        else:
+            valore = re.sub(r"\s+#.*$", "", valore).rstrip()
         if nome in ammessi:
             scelti[nome] = valore
     return scelti
+
+
+def esegui_comando(comando, ambiente):
+    if WINDOWS:
+        return subprocess.run(comando, env=ambiente).returncode
+    os.execvpe(comando[0], comando, ambiente)
 
 
 def main(argv=None):
@@ -59,7 +70,7 @@ def main(argv=None):
     ambiente = os.environ.copy()
     ambiente.update(chiavi)
     try:
-        os.execvpe(comando[0], comando, ambiente)
+        return esegui_comando(comando, ambiente)
     except FileNotFoundError:
         print("con-chiavi: comando non trovato", file=sys.stderr)
         return 127
