@@ -156,6 +156,7 @@ SEGNI = {
     "sicurezza-aggiornamenti-mensili": "uno script o un'attivita' mensile che controlla aggiornamenti di skill, plugin o pacchetti e scrive un rapporto senza installarli",
     "sicurezza-classificatore-permessi": "una regola nel CLAUDE.md che, dopo un permesso negato, impone di fermarsi, spiegare l'azione e non aggirare il blocco con altri strumenti",
     "sicurezza-controlli-salute": "uno script o un'attivita' pianificata con un elenco di pagine, file o comandi da controllare e avvisi solo quando lo stato cambia",
+    "sicurezza-commit-senza-chiavi": "core.hooksPath configurato e un hook pre-commit che esegue gitleaks o cerca_segreti.py sui file in stage",
     "sicurezza-produzione-come-base": "una regola nel CLAUDE.md o nelle procedure che impone di partire dalla versione o dal commit davvero in produzione",
     "sicurezza-registro-modifiche": "un REGISTRO-MODIFICHE.md, CHANGELOG operativo o simile con data, autore, cosa, perche', ripristino e verifica",
     "sicurezza-scan-prima-di-installare": "una skill o procedura che fa analisi statica di skill, MCP, plugin o repo prima di installarli, con un verdetto o punteggio",
