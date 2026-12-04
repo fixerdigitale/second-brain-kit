@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Hook git globale: blocca i commit se i file in stage contengono possibili segreti."""
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+
+
+QUI = pathlib.Path(__file__).resolve().parent
+
+
+def esegui(*args, **kwargs):
+    return subprocess.run(args, capture_output=True, **kwargs)
+
+
+def file_in_stage():
+    r = esegui("git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z")
+    if r.returncode:
+        print("Controllo chiavi non riuscito: git non ha letto i file in stage.", file=sys.stderr)
+        return None
+    return [x.decode("utf-8", "surrogateescape") for x in r.stdout.split(b"\0") if x]
+
+
+def controlla_con_riserva():
+    nomi = file_in_stage()
+    if nomi is None:
+        return 2
+    if not nomi:
+        return 0
+    with tempfile.TemporaryDirectory(prefix="controllo-commit-") as td:
+        radice = pathlib.Path(td)
+        copiati = []
+        for numero, nome in enumerate(nomi):
+            r = esegui("git", "show", ":" + nome)
+            if r.returncode:
+                print(f"Controllo chiavi non riuscito sul file in stage: {nome}", file=sys.stderr)
+                return 2
+            destinazione = radice / str(numero)
+            destinazione.write_bytes(r.stdout)
+            copiati.append(str(destinazione))
+        return subprocess.run([sys.executable, str(QUI / "cerca_segreti.py"), *copiati],
+                              stdout=subprocess.DEVNULL).returncode
+
+
+def main():
+    if any(x in ("-h", "--help") for x in sys.argv[1:]):
+        print("Hook pre-commit globale: controlla i file in stage con gitleaks o cerca_segreti.py.")
+        return 0
+    gitleaks = shutil.which("gitleaks")
+    if gitleaks:
+        codice = subprocess.run([gitleaks, "git", "--pre-commit", "--staged", "--redact",
+                                 "--no-banner", "--log-level", "error"]).returncode
+    else:
+        codice = controlla_con_riserva()
+    if codice == 0:
+        return 0
+    if codice == 1:
+        print("\nCOMMIT BLOCCATO: nei file in stage c'è una possibile chiave o password.", file=sys.stderr)
+        print("Togli il valore dal file e riprova. Per saltare una sola volta: git commit --no-verify", file=sys.stderr)
+        return 1
+    print("\nCOMMIT BLOCCATO: il controllo delle chiavi non è riuscito.", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

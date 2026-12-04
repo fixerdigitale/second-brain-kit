@@ -17,6 +17,8 @@ attivo, cosa è spento) e non vuoi che Claude si basi su una memoria vecchia.
    `matcher: "startup"` = solo sessioni nuove (non quelle riprese o compresse).
    Windows: `python` al posto di `python3`, o il percorso completo.
 
+Se l'elenco sta altrove, usa `--elenco <file>`. Con `--righe N` cambi il limite per file. I percorsi arrivano sempre dalla configurazione, mai dallo script.
+
 ## Come si prova
 
     echo '{}' | python3 stato_inizio.py

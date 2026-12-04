@@ -20,4 +20,4 @@ stato: versione per PC del mio
 
 **Quando non ti serve.** Se non hai niente che gira da solo, non c'è niente da controllare. La versione per PC controlla solo quando il PC è acceso: per un sito che deve stare su anche di notte serve un servizio di monitoraggio esterno o un server. E se un servizio ha già i suoi avvisi affidabili, non lo duplico.
 
-**Come prenderlo.** Scrivi i tuoi controlli in `controlli.json`, provali con `--prova`, poi programma `controlli.py` ogni ora. Istruzioni: [LEGGIMI](../../pacchetti/sicurezza-controlli-salute/LEGGIMI.md).
+**Come prenderlo.** Scrivi i tuoi controlli in `controlli.json`. Per un sito usa `sito_browser`: apre la pagina e controlla anche script, CSS e font. Per un lavoro programmato usa `lavoro_fermo`: il suo file di esito o log deve continuare a cambiare entro N ore. Provali con `--prova`, poi programma `controlli.py` ogni ora. Istruzioni: [LEGGIMI](../../pacchetti/sicurezza-controlli-salute/LEGGIMI.md).

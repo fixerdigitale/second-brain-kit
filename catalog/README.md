@@ -10,7 +10,7 @@ Everything I use, offered as an option. Each card tells the problem I had, how I
 
 **How to read the columns.** *Runs on*: PC, PC on (the computer has to be on at that time) or server (that's how I use it; on a PC it needs adapting). *Level*: basic, intermediate, advanced. *Status*: "I use it" means I use it this way; "PC version" means I use it in another form (usually on the server) and the card describes how I'd adapt it to a PC; "proposal" means I don't use it this way, it's an idea I'm sharing. *Package*: ready-to-copy files, when there are any; "card only" means I describe how I do it, without files.
 
-**96 cards** in 8 areas: 51 "I use it", 41 "PC version", 4 "proposal". The cards are available in English (this folder) and Italian (catalogo/); the packages' read-me files are in Italian with a short English section. Claude Code can read and explain any of them for you.
+**103 cards** in 8 areas: 56 "I use it", 43 "PC version", 4 "proposal". The cards are available in English (this folder) and Italian (catalogo/); the packages' read-me files are in Italian with a short English section. Claude Code can read and explain any of them for you.
 
 What I tried and let go is in [discarded.md](discarded.md).
 
@@ -27,7 +27,7 @@ What I tried and let go is in [discarded.md](discarded.md).
 
 ## Memory
 
-Where I keep facts, corrections and open work. 12 cards.
+Where I keep facts, corrections and open work. 13 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
@@ -41,6 +41,7 @@ Where I keep facts, corrections and open work. 12 cards.
 | Facts from chats and voice notes into the vault | PC | intermediate | PC version | [card](memoria/memoria-fatti-da-chat-e-vocali.md) · [package](../pacchetti/memoria-fatti-da-chat-e-vocali/LEGGIMI.md) |
 | Memory in levels: what is always read, what is searched, what is archived | PC | intermediate | I use it | [card](memoria/memoria-a-livelli.md) · card only |
 | Nightly session reviewer | PC | intermediate | PC version | [card](memoria/memoria-revisore-notturno.md) · [package](../pacchetti/memoria-revisore-notturno/LEGGIMI.md) |
+| Old memory no longer silently overrides new rules | PC on | intermediate | PC version | [card](memoria/memoria-contraddizioni-notturne.md) · [package](../pacchetti/memoria-contraddizioni-notturne/LEGGIMI.md) |
 | Tidy-up: from work diaries to the facts sheet | PC | intermediate | PC version | [card](memoria/memoria-riordino-handoff.md) · [package](../pacchetti/memoria-riordino-handoff/LEGGIMI.md) |
 | The archivist brings corrections to the agents | server | advanced | I use it | [card](memoria/memoria-archivista-correzioni-agli-agenti.md) · card only |
 
@@ -70,7 +71,7 @@ How the system improves from corrections. 3 cards.
 
 ## Automations and hooks
 
-Things that happen on their own inside Claude Code. 15 cards.
+Things that happen on their own inside Claude Code. 17 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
@@ -78,9 +79,11 @@ Things that happen on their own inside Claude Code. 15 cards.
 | A sound when Claude is done or waiting for me | PC | basic | PC version | [card](automazioni/hook-suono-fine-lavoro.md) · [package](../pacchetti/hook-suono-fine-lavoro/LEGGIMI.md) |
 | Automatic cleanup of idle sessions | PC on | basic | PC version | [card](automazioni/automazioni-pulizia-sessioni-ferme.md) · [package](../pacchetti/automazioni-pulizia-sessioni-ferme/LEGGIMI.md) |
 | Context warning and automatic compaction | PC | basic | I use it | [card](automazioni/hook-contesto-avviso-e-compressione.md) · [package](../pacchetti/hook-contesto-avviso-e-compressione/LEGGIMI.md) |
+| For multi-topic messages, first list what I asked | PC | basic | I use it | [card](automazioni/hook-piu-temi-un-elenco.md) · [package](../pacchetti/hook-piu-temi-un-elenco/LEGGIMI.md) |
 | Real state in the context at session start | PC | basic | PC version | [card](automazioni/hook-stato-a-inizio-sessione.md) · [package](../pacchetti/hook-stato-a-inizio-sessione/LEGGIMI.md) |
 | Short question: an answer, not a job | PC | basic | I use it | [card](automazioni/hook-domanda-breve.md) · [package](../pacchetti/hook-domanda-breve/LEGGIMI.md) |
 | Status line with model, context and limits | PC | basic | proposal | [card](automazioni/hook-statusline-contesto.md) · [package](../pacchetti/hook-statusline-contesto/LEGGIMI.md) |
+| “Where are we?” always gets a readable answer | PC | basic | I use it | [card](automazioni/hook-a-che-punto.md) · [package](../pacchetti/hook-a-che-punto/LEGGIMI.md) |
 | A guard that stops wrong commands and explains the right ones | PC | intermediate | PC version | [card](automazioni/hook-guardia-comandi.md) · [package](../pacchetti/hook-guardia-comandi/LEGGIMI.md) |
 | claude-council plugin: a second opinion from other models | PC | intermediate | I use it | [card](automazioni/hook-plugin-claude-council.md) · card only |
 | HANDOFF saved when the session gets compacted | PC | intermediate | PC version | [card](automazioni/hook-handoff-prima-compressione.md) · [package](../pacchetti/hook-handoff-prima-compressione/LEGGIMI.md) |
@@ -106,11 +109,12 @@ Who does the work and who checks it. 7 cards.
 
 ## Channels and my day
 
-Where requests come from and where results go. 15 cards.
+Where requests come from and where results go. 16 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
 | A catalog of everything I produce | PC | basic | PC version | [card](canali/canali-catalogo-elementi.md) · [package](../pacchetti/canali-catalogo-elementi/LEGGIMI.md) |
+| Before reporting a task, I return to its source | PC | basic | I use it | [card](canali/canali-task-sulla-fonte.md) · [package](../pacchetti/canali-task-sulla-fonte/LEGGIMI.md) |
 | Every job is a task: estimate, real time, who's on it now | PC | basic | PC version | [card](canali/canali-board-task.md) · [package](../pacchetti/canali-board-task/LEGGIMI.md) |
 | How I deliver pages and reports | PC | basic | PC version | [card](canali/canali-report-pagine.md) · [package](../pacchetti/canali-report-pagine/LEGGIMI.md) |
 | Shared Drive with the same folders for every client | PC | basic | PC version | [card](canali/canali-drive-cartelle-cliente.md) · [package](../pacchetti/canali-drive-cartelle-cliente/LEGGIMI.md) |
@@ -128,7 +132,7 @@ Where requests come from and where results go. 15 cards.
 
 ## Skills
 
-Method and craft. 20 cards.
+Method and craft. 21 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
@@ -139,6 +143,7 @@ Method and craft. 20 cards.
 | Short, tidy answers (caveman + i-have-adhd in Italian) | PC | basic | I use it | [card](skill/skill-stile-risposte.md) · [package](../pacchetti/skill-stile-risposte/LEGGIMI.md) |
 | Triage: what I do first when everything is urgent | PC | basic | I use it | [card](skill/skill-triage.md) · card only |
 | Web research with the sources alongside | PC | basic | PC version | [card](skill/skill-web-research.md) · [package](../pacchetti/skill-web-research/LEGGIMI.md) |
+| “How is my system?” with evidence, dates and missing checks | PC | basic | I use it | [card](skill/skill-come-sta-il-sistema.md) · [package](../pacchetti/skill-come-sta-il-sistema/LEGGIMI.md) |
 | Animations that feel right | PC | intermediate | I use it | [card](skill/skill-animazioni.md) · card only |
 | Evaluating a tool before installing it | PC | intermediate | I use it | [card](skill/skill-cerca-strumento.md) · [package](../pacchetti/skill-cerca-strumento/LEGGIMI.md) |
 | From a book to a skill | PC | intermediate | I use it | [card](skill/skill-book-to-skill.md) · card only |
@@ -155,11 +160,12 @@ Method and craft. 20 cards.
 
 ## Security and recovery
 
-Backups, permissions, secrets. 17 cards.
+Backups, permissions, secrets. 19 cards.
 
 | Title | Runs on | Level | Status | Link |
 |---|---|---|---|---|
 | A change log on systems where several people work | server | basic | I use it | [card](sicurezza/sicurezza-registro-modifiche.md) · [package](../pacchetti/sicurezza-registro-modifiche/LEGGIMI.md) |
+| A commit stops before carrying a key with it | PC | basic | I use it | [card](sicurezza/sicurezza-commit-senza-chiavi.md) · [package](../pacchetti/sicurezza-commit-senza-chiavi/LEGGIMI.md) |
 | A dated copy before touching an important file | PC | basic | I use it | [card](sicurezza/sicurezza-copie-datate.md) · [package](../pacchetti/sicurezza-copie-datate/LEGGIMI.md) |
 | Before editing, I start from what is live | PC | basic | I use it | [card](sicurezza/sicurezza-produzione-come-base.md) · card only |
 | If a key ends up in an online copy: what I'd do | PC | basic | proposal | [card](sicurezza/sicurezza-chiave-finita-online.md) · card only |
@@ -168,9 +174,10 @@ Backups, permissions, secrets. 17 cards.
 | Permissions: what passes by itself, what never does, and an \"ask\" level to try | PC | basic | PC version | [card](sicurezza/sicurezza-permessi-deny-ask.md) · [package](../pacchetti/sicurezza-permessi-deny-ask/LEGGIMI.md) |
 | Restore test: actually reopening the backup | PC | basic | I use it | [card](sicurezza/sicurezza-prova-ripristino.md) · [package](../pacchetti/sicurezza-prova-ripristino/LEGGIMI.md) |
 | Updates never automatic: a check once a month, then I decide | PC on | basic | PC version | [card](sicurezza/sicurezza-aggiornamenti-mensili.md) · [package](../pacchetti/sicurezza-aggiornamenti-mensili/LEGGIMI.md) |
+| A list warns me if a repository has become public | PC on | intermediate | PC version | [card](sicurezza/sicurezza-repo-solo-private.md) · [package](../pacchetti/sicurezza-repo-solo-private/LEGGIMI.md) |
 | A security check before installing skills and MCPs from outside | PC | intermediate | I use it | [card](sicurezza/sicurezza-scan-prima-di-installare.md) · card only |
 | Health checks that alert only when the state changes | PC on | intermediate | PC version | [card](sicurezza/sicurezza-controlli-salute.md) · [package](../pacchetti/sicurezza-controlli-salute/LEGGIMI.md) |
-| Keys in a single file, loaded only when needed | PC | intermediate | PC version | [card](sicurezza/sicurezza-segreti-file-unico.md) · card only |
+| Keys in a single file, loaded only when needed | PC | intermediate | PC version | [card](sicurezza/sicurezza-segreti-file-unico.md) · [package](../pacchetti/sicurezza-segreti-file-unico/LEGGIMI.md) |
 | Local versions of pages and documents, without GitHub | PC on | intermediate | PC version | [card](sicurezza/sicurezza-versioni-locali.md) · [package](../pacchetti/sicurezza-versioni-locali/LEGGIMI.md) |
 | Nightly backup with the 3-2-1 rule: three copies, two places, one off-site | PC on | intermediate | PC version | [card](sicurezza/sicurezza-backup-notturno.md) · [package](../pacchetti/sicurezza-backup-notturno/LEGGIMI.md) |
 | When Claude gets blocked, it stops and asks | PC | intermediate | I use it | [card](sicurezza/sicurezza-classificatore-permessi.md) · [package](../pacchetti/sicurezza-classificatore-permessi/LEGGIMI.md) |

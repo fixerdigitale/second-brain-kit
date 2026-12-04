@@ -1,0 +1,2 @@
+# Un repository per riga, nella forma proprietario/nome.
+# mia-organizzazione/sito-pubblico

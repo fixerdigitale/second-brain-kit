@@ -9,6 +9,7 @@ I file da leggere stanno in stato_file.txt, accanto a questo script: un percorso
 Solo libreria standard. Mac, Windows, Linux. Ogni errore = una riga che dice cosa manca.
 """
 import datetime
+import argparse
 import json
 import os
 import sys
@@ -19,15 +20,19 @@ RIGHE_PER_FILE = 40
 GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
 
 
-def file_da_leggere():
+def file_da_leggere(elenco):
     try:
-        with open(ELENCO, encoding="utf-8") as f:
+        with open(elenco, encoding="utf-8") as f:
             return [os.path.expanduser(r.strip()) for r in f if r.strip() and not r.startswith("#")]
     except OSError:
         return []
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Hook SessionStart con data e file di stato correnti.")
+    ap.add_argument("--elenco", default=ELENCO, help="file con un percorso di stato per riga")
+    ap.add_argument("--righe", type=int, default=RIGHE_PER_FILE, help="massimo di righe per file")
+    args = ap.parse_args(argv)
     try:
         json.load(sys.stdin)  # l'input non serve, ma va letto
     except ValueError:
@@ -36,10 +41,10 @@ def main():
     parti = [f"OGGI: {GIORNI[ora.weekday()]} {ora:%d/%m/%Y}, ore {ora:%H:%M}.",
              "Lo stato qui sotto è letto adesso dai file e vale più della memoria: se una memoria lo "
              "contraddice, correggi la memoria."]
-    for percorso in file_da_leggere():
+    for percorso in file_da_leggere(args.elenco):
         try:
             with open(percorso, encoding="utf-8") as f:
-                testo = "".join(f.readlines()[:RIGHE_PER_FILE]).strip()
+                testo = "".join(f.readlines()[:max(1, args.righe)]).strip()
             agg = datetime.datetime.fromtimestamp(os.path.getmtime(percorso))
             parti.append(f"\n--- {percorso} (aggiornato {agg:%d/%m %H:%M}) ---\n{testo}")
         except OSError as e:

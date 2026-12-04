@@ -1,0 +1,9 @@
+{
+  "salute": "~/.controlli-salute/stato.json",
+  "backup": "<cartella-backup>/ultimo-backup.txt",
+  "prova_ripristino": "<cartella-vault>/prove-ripristino.md",
+  "contraddizioni": "~/.controllo-contraddizioni/aperte.json",
+  "aggiornamenti": "~/.controllo-aggiornamenti/ultimo.md",
+  "versioni_locali": "~/.versioni-locali/ultimo.json",
+  "repo_private": "~/.repo-solo-private/ultimo.txt"
+}

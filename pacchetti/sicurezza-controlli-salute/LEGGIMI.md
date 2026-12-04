@@ -5,12 +5,14 @@
 
 L'idea: guardare il risultato, non se una cosa è partita. Un backup «partito» non vuol dire un backup fatto; una pagina che risponde 200 può avere uno script rotto e restare bianca per chi la apre.
 
-## Tre tipi di controllo
+## Cinque tipi di controllo
 
 | tipo | cosa guarda | esempio |
 |---|---|---|
 | `url` | la pagina risponde 200; con `file_collegati` anche script, css e immagini dello stesso dominio | il tuo sito, una landing |
+| `sito_browser` | scarica la pagina, gli script, i CSS e i font caricati dai CSS; ognuno deve rispondere 200 | un sito che può apparire bianco anche se la pagina risponde |
 | `file_recente` | il file esiste, è più giovane di `ore_max` e contiene un testo | `ultimo-backup.txt` del pacchetto `sicurezza-backup-notturno`, che deve dire `ESITO: OK` |
+| `lavoro_fermo` | il file di esito o di log è cambiato entro `ore_max` | un lavoro programmato che può bloccarsi senza errori visibili |
 | `comando` | un comando esce con codice 0 | `git status` sul vault, un tuo script di verifica |
 
 Il comando si scrive come lista (`["git", "-C", "...", "status"]`): non passa dalla shell.
@@ -57,6 +59,6 @@ Mac: `launchctl unload ~/Library/LaunchAgents/local.controlli-salute.plist` e ca
 
 ## English
 
-`controlli.py` runs the checks you list in `controlli.json` (URLs that must answer, files that must be recent, commands that must succeed) and sends a system notification only when a check's state changes: once when it breaks, once when it recovers.
+`controlli.py` runs browser-like site checks (page, scripts, CSS and fonts must all return 200), detects scheduled jobs whose result or log stopped changing, and retains its URL, recent-file and command checks. It notifies only when a state changes: once when it breaks, once when it recovers.
 
 Install: write your checks in `controlli.json`, test them with `python3 controlli.py --prova`, then schedule `controlli.py` every hour. It only runs while the PC is on: for sites that must stay up at night use an external monitor.

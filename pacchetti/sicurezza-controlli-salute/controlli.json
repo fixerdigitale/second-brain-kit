@@ -3,9 +3,8 @@
   "controlli": [
     {
       "nome": "Il mio sito",
-      "tipo": "url",
-      "url": "https://<tuo-dominio>/",
-      "file_collegati": true
+      "tipo": "sito_browser",
+      "url": "https://<tuo-dominio>/"
     },
     {
       "nome": "Backup del vault di stanotte",
@@ -13,6 +12,12 @@
       "percorso": "<cartella-cloud>/Backup vault/ultimo-backup.txt",
       "ore_max": 30,
       "contiene": "ESITO: OK"
+    },
+    {
+      "nome": "Il lavoro notturno ha scritto il suo esito",
+      "tipo": "lavoro_fermo",
+      "percorso": "<cartella-vault>/esiti/ultimo-lavoro.log",
+      "ore_max": 30
     },
     {
       "nome": "Il vault è sotto git e leggibile",
