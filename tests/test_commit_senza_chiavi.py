@@ -46,3 +46,20 @@ def test_hook_blocca_chiave_e_lascia_passare_file_pulito(tmp_path):
     assert "COMMIT BLOCCATO" in bloccato.stderr
     assert FINTO_GITHUB not in bloccato.stderr
     assert git(repo, env, "config", "--global", "--unset", "core.hooksPath").returncode == 0
+
+
+def test_hook_preferisce_gitleaks_quando_presente(tmp_path):
+    binario = tmp_path / "bin"
+    binario.mkdir()
+    for nome in ("python3", "env"):
+        sorgente = shutil.which(nome)
+        assert sorgente
+        os.symlink(sorgente, binario / nome)
+    registro = tmp_path / "gitleaks.txt"
+    gitleaks = binario / "gitleaks"
+    gitleaks.write_text("#!/bin/sh\nprintf '%s' \"$*\" > \"$GITLEAKS_REGISTRO\"\n", encoding="utf-8")
+    os.chmod(gitleaks, 0o755)
+    env = env_pulito(PATH=binario, GITLEAKS_REGISTRO=registro)
+    r = subprocess.run([str(PACCHETTO / "pre-commit")], env=env, capture_output=True, text=True)
+    assert r.returncode == 0
+    assert "git --pre-commit --staged --redact" in registro.read_text(encoding="utf-8")
