@@ -127,6 +127,7 @@ SEGNI = {
     "automazioni-pulizia-sessioni-ferme": "uno script o un'attivita' pianificata che ferma sessioni inattive ma lascia quelle con comandi, permessi o risposte in attesa",
     "automazioni-semaforo-consumi": "statusLine o script che registra i limiti del piano e ferma o rinvia i lavori lunghi quando il consumo supera una soglia",
     "hook-domanda-breve": "un hook UserPromptSubmit che riconosce le domande brevi e chiede una risposta corta senza avviare lavoro",
+    "hook-piu-temi-un-elenco": "un hook UserPromptSubmit che riconosce messaggi lunghi con piu' temi e chiede un elenco iniziale di cio' che ha capito",
     "hook-guardia-email": "un hook PreToolUse che cerca indirizzi email in comandi o richieste web e blocca le destinazioni non autorizzate",
     "hook-plugin-claude-council": "plugin, skill o comando council / secondo parere che manda la stessa domanda a piu' modelli",
     "hook-smistatore-procedure": "un hook UserPromptSubmit che abbina le parole del messaggio a procedure o skill da aprire",
