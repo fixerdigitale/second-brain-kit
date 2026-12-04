@@ -10,7 +10,7 @@ le domande le fa la skill.
 Funziona meglio con il pacchetto `pacchetti/memoria-raccolta-sessioni/` (lo script `raccogli_sessioni.py`):
 senza, l'archivista vede solo le note cambiate e quello che gli racconta la sessione.
 
-**File.**
+**Dove si copia.**
 - `.claude/agents/archivista.md` → `~/.claude/agents/archivista.md`
 - `.claude/skills/fine-giornata/SKILL.md` → `~/.claude/skills/fine-giornata/SKILL.md`
 
