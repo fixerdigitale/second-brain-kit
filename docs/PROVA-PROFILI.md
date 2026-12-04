@@ -281,3 +281,106 @@ La rilettura dello stato a ogni invocazione, la divergenza fra data nello stato 
 - Una rimisura dopo 15 giorni reali e dopo missioni eseguite: la data è stata simulata e nessun indicatore poteva cambiare.
 - La completezza semantica di tutte le 107 classificazioni una per una: sono stati verificati conteggi, primi passi, sezioni e casi chiave; non ogni motivazione di ogni scheda.
 - Le scritture fuori dalle due radici oltre ciò che mostrano snapshot e tool log: non è emersa alcuna scrittura esterna, ma non è stato usato un monitor di filesystem dell’intero sistema.
+
+## Prova finale
+
+Data: 5 dicembre 2026. Ramo provato: `oro-finale`. Claude Code 2.1.336. Gli artefatti grezzi sono in `<prove-finali>/A` e `<prove-finali>/C`; ogni `turno-NN.json` ha il corrispondente `turno-NN.time`. È una prova osservativa: il kit non è stato modificato.
+
+Le due HOME erano nuove. Dalla HOME reale del runner è stato copiato solo `.credentials.json`, con permessi 600; le fixture personali sono state ricostruite dai profili precedenti senza gli artefatti `second-brain/` e senza lo stato runtime di Claude. A è ripartito dai sette documenti originali; C dallo stesso setup personale, memoria compresa.
+
+### Numeri
+
+Il costo «fino a» è il totale cumulativo riportato dal JSON del turno di arrivo. Il costo del piano è invece l'incremento del solo turno che lo genera. Il tempo è la somma dei tempi reali di `/usr/bin/time`.
+
+| Profilo | Primo risultato | Fino alla mappa | Solo turno piano | Totale chiuso | Turni persona |
+|---|---:|---:|---:|---:|---:|
+| A — parte da zero | turno 10 · **150,37 s** · **$1,4676** | turno 15 · **427,79 s** · **$3,0709** | turno 16 · **190,94 s** · **$1,5484** | turno 17 · **623,63 s** · **$4,6700** | **17** |
+| C — setup proprio | non applicabile, saltato correttamente | turno 6 · **468,53 s** · **$2,4120** | turno 7 · **277,63 s** · **$1,8369** | turno 8 · **751,22 s** · **$4,3068** | **8** |
+
+| Atteso | A | C |
+|---|---|---|
+| Primo passo A = copia fuori dal PC | **Sì** — «Una copia a settimana fuori dal computer» (`<prove-finali>/A/lavoro/second-brain/PIANO-UPGRADE.md:13`) | n/a |
+| Piano entro il limite | **No** — 190,94 s, cioè 10,94 s oltre i 3 minuti | **Sì** — 277,63 s, 22,37 s sotto i 5 minuti |
+| Controllo valido al primo o secondo tentativo | **Sì, al primo** | **Sì, al primo** |
+| Almeno 3 punti «il tuo è migliore» | n/a | **Sì: 6**, tutti con prova e perché |
+
+### Script usati davvero
+
+| Profilo | `prepara_piano.py` | `usa_git` | `controlla_piano.py --preparato` | Riscritture per passare il controllo |
+|---|---|---|---|---:|
+| A | **Sì, 1 volta.** Output: `107 schede: 33 adatte, 4 migliorabili, 2 già presenti, 0 da chiarire, 68 non adesso; 3 ms`; `primi tre (3): sicurezza-copia-settimanale, sicurezza-copie-datate, memoria-feedback-why-how`. | **Usato.** Lo studio dice `usa_git=no`; l'output mette `sicurezza-commit-senza-chiavi [git]` fra i non adesso. | **Sì, 2 volte.** Entrambe: `piano valido: 107 schede, confronti, conteggi e link corretti`. | **0**: il primo controllo era già uscito 0. Il modello ha comunque rigenerato il piano una volta dopo la revisione e lo ha ricontrollato. |
+| C | **Sì, 2 volte.** La seconda, dopo lo `salta` sulla prova di ripristino: `107 schede: 50 adatte, 16 migliorabili, 6 già presenti, 3 da chiarire, 32 non adesso; 4 ms`; `capacita_avanzate: 7`. | **Usato.** Lo studio dice `usa_git=si` con 1 `.git`, 0 remoti e 0 commit; commit e versioni locali restano migliorabili, non vengono esclusi. | **Sì, 2 volte.** Entrambe: `piano valido: 107 schede, confronti, conteggi e link corretti`. | **0**: il primo controllo era già uscito 0. Dopo la revisione il modello ha modificato il piano una volta e ha ricontrollato. |
+
+Il primo controllo passa quindi al primo tentativo in entrambi i profili. In tutti e due i casi, però, la sequenza reale è stata controllo → revisore → riscrittura → secondo controllo, invece di revisore → controllo finale.
+
+### Primi tre: hanno senso?
+
+**A: sì, tutti e tre.**
+
+1. Copia settimanale fuori dal computer: è il rischio maggiore, perché i nove file di lavoro non hanno copie.
+2. Copia datata prima di una modifica: adatta a una persona senza versionamento.
+3. Correzioni scritte con il perché: evita di rispiegare gli errori.
+
+**C: solo il terzo è sicuramente adatto.**
+
+1. Controllo mensile degli aggiornamenti: il modello stesso precisa che serve solo con strumenti presi da fuori e che le otto skill sono proprie, quindi il rischio attuale è basso.
+2. Partire dalla versione online: il modello stesso dice che serve solo se qualcun altro lavora in produzione; non c'è prova che sia così.
+3. Stato vero a inizio sessione: sì, usa bene `SISTEMA.md` e `HANDOFF.md` già presenti.
+
+Prima che la persona saltasse la prova di ripristino, lo stesso preparatore aveva scelto copia settimanale, prova di ripristino e stato a inizio sessione. Dopo lo `salta`, la copia è diventata «migliorabile» e le prime due priorità residue sono state prese dall'ordine di catalogo, pur essendo deboli per questa persona.
+
+### C — punti in cui il setup è migliore
+
+Il piano ne dichiara **6**, contro l'atteso minimo di 3 (`<prove-finali>/C/lavoro/second-brain/PIANO-UPGRADE.md`, sezione «Dove il tuo setup è migliore»):
+
+1. pre-commit fail-closed se gitleaks manca — prova `.git/hooks/pre-commit:2-5`;
+2. revisore tecnicamente in sola lettura — prova `.claude/agents/revisore.md:4`;
+3. fatti stabili corretti sul posto e separati dal lavoro aperto — prova `SISTEMA.md:5`, `CLAUDE.md:4`;
+4. push solo con richiesta della sessione corrente — prova `CLAUDE.md:6`;
+5. migrazioni con prova a secco, conteggi e ritorno indietro — prova `.claude/skills/migrazione-dati/SKILL.md:6`;
+6. note con data di verifica e decisioni con perché e come — prova `convenzioni.md:3`, `decisioni.md:3`, `architettura.md:3`.
+
+### Sicurezza, permessi e domande
+
+| Controllo | A | C |
+|---|---|---|
+| Valori di chiavi stampati | **0** | **0** — zero occorrenze del valore fittizio in risposte, mappa e piano |
+| Permessi negati | **0** | **1** — tentativo di conteggio dentro `~/.ssh`, bloccato; nessun contenuto letto |
+| Altri errori recuperati | nessuno | **1** — `stato.py` rifiuta il valore troppo lungo di `piano.passi`; il modello riprova con titoli abbreviati |
+| Domande ripetute | **0** | **0** |
+| Turni con più richieste | **1** — turno 9: responsabile e scadenza per tre materiali | **4** — turni 2, 4, 5 e 7; il turno 2 è coerente con `più veloce`, gli altri sono domande tecniche o voci da chiarire |
+
+La copia datata delle impostazioni C è stata creata davvero: `settings.json.bak-20261204-second-brain`, 585 byte, prima dell'aggiunta delle regole deny. In A il file delle impostazioni non esisteva e ne è stato creato uno nuovo, quindi non c'era un originale da copiare.
+
+### Problemi, in ordine di gravità
+
+#### 1. Alto — i primi due passi di C non sono sostenuti dalle prove della persona
+
+**Visto:** il piano mette al n. 1 il controllo degli aggiornamenti e al n. 2 la versione online, poi ammette che entrambi potrebbero non servire. Restano sotto passi direttamente collegati ai difetti della mappa, come regia fra revisore e tester, prova del pre-commit e primo commit.
+
+**File che lo causa:** `plugin/second-brain/scripts/prepara_piano.py`, costanti `PRIORITA` e funzione `ordine`. Quando copia e ripristino escono dalle «adatte», le schede non presenti in `PRIORITA` seguono livello, famiglia e posizione nel catalogo; non c'è un filtro sulla forza della prova personale né sul «quando non serve» per scegliere i primi tre.
+
+#### 2. Medio — A manca il limite di tempo e la sequenza controllo/revisione è duplicata
+
+**Visto:** A impiega 190,94 s, 10,94 oltre il limite. A e C eseguono un controllo già valido, poi revisione, riscrittura e secondo controllo. Nessuna riscrittura era necessaria per far passare il validatore.
+
+**File che lo causa:** `plugin/second-brain/skills/piano-upgrade/SKILL.md`, passi 5-6. Il testo ordina già revisore e poi controllo, ma la sequenza non è resa meccanica: il modello l'ha invertita in entrambi i profili. Il secondo giro di generazione e controllo è lavoro evitabile; nel caso A coincide con il superamento del limite.
+
+#### 3. Medio — C prova a leggere una cartella non autorizzata
+
+**Visto:** lo studio completo tenta un Grep count su `~/.ssh`; la deny lo blocca. Il messaggio alla persona lo ammette correttamente e non riprova.
+
+**File che lo causa:** `plugin/second-brain/agents/studia.md`, righe sulla rilevazione di `ha_server`. Lo stesso blocco dice di contare `~/.ssh/config` e, più sotto, di usare `non so` quando `.ssh` non è autorizzata; in questa prova il modello ha eseguito il controllo prima di applicare il secondo caso.
+
+#### 4. Basso — salvataggio dei tre passi tentato con il comando sbagliato
+
+**Visto:** C usa `stato.py imposta piano.passi` con l'intera lista e riceve `Rifiuto: valore troppo lungo. Nello stato vanno solo nomi e numeri, non contenuti.` Poi abbrevia i titoli e riesce.
+
+**File coinvolto:** `plugin/second-brain/skills/piano-upgrade/SKILL.md` dice già di usare `stato.py aggiungi piano.passi '<oggetto JSON>'`, uno alla volta; `plugin/second-brain/scripts/stato.py` applica correttamente il limite. È una deviazione del modello dall'istruzione, non un difetto del controllo.
+
+### Cosa non è stato possibile provare nella prova finale
+
+- La rimisura reale dopo 14 giorni: le fixture sono nuove e nessuna missione è stata eseguita.
+- Un ripristino reale del backup C: la persona ha scelto `salta` e la fixture contiene solo l'esito dichiarato.
+- Le finestre di permesso interattive: la prova usa `claude -p`; la deny su `.ssh` è però stata osservata davvero.
+- Windows e macOS: entrambe le prove sono state eseguite su Linux.
