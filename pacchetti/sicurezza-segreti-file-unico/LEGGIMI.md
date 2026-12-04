@@ -2,7 +2,7 @@
 
 ## Cosa fa
 
-`con_chiavi.py` legge un file `.env` come testo, prende solo le variabili elencate in `nomi-ammessi.txt` e lancia un comando con quelle variabili. Non stampa mai i valori. Non usa `source` e rifiuta ogni riga che non sia `NOME=valore`. Rifiuta anche nomi di ambiente delicati come `PATH` e `HOME`.
+`con_chiavi.py` legge un file `.env` come testo, prende solo le variabili elencate in `nomi-ammessi.txt` e lancia un comando con quelle variabili. Non stampa mai i valori. Non usa `source` e rifiuta ogni riga che non sia `NOME=valore` o `export NOME=valore`. Accetta il BOM scritto dal Blocco note. Toglie un commento in coda solo da un valore non tra virgolette e solo quando prima di `#` c'è uno spazio. Rifiuta anche nomi di ambiente delicati come `PATH`, `HOME`, `NODE_OPTIONS` e `BASH_ENV`.
 
 ## Richiede
 
@@ -26,4 +26,4 @@ Il comando figlio può leggere le variabili che riceve. Questo strumento riduce 
 
 ## English
 
-`con_chiavi.py` parses a `.env` file as data, never as code. It passes only names listed in the allowlist to a child command and never prints values. Malformed lines and dangerous environment names are rejected. The Python script is cross-platform; thin shell and PowerShell launchers are included. Remove its callers and folder to uninstall; the separate `.env` is not deleted automatically.
+`con_chiavi.py` parses a `.env` file as data, never as code. It accepts a Notepad BOM and an optional `export` prefix. A trailing comment is removed only from an unquoted value when whitespace precedes `#`. It passes only allowlisted names and rejects dangerous loader options. On Windows it waits for the child and returns its exit code. Thin shell and PowerShell launchers are included.

@@ -13,7 +13,7 @@ def prepara_gh(tmp_path):
     gh.write_text("""#!/bin/sh
 case "$*" in
   "api user") echo '{"login":"persona"}' ;;
-  "api user/orgs --paginate") echo '[{"login":"gruppo"}]' ;;
+  "api user/orgs --paginate --slurp") echo '[[{"login":"gruppo"}]]' ;;
   "repo list persona"*) echo '[{"nameWithOwner":"persona/aperto"}]' ;;
   "repo list gruppo"*) echo '[{"nameWithOwner":"gruppo/ammesso"}]' ;;
   "repo edit"*) echo "$*" >> "$GH_REGISTRO" ;;
@@ -37,3 +37,27 @@ def test_avvisa_senza_modificare_e_applica_solo_dopo_si(tmp_path):
     r = esegui(SCRIPT, "--ammessi", ammessi, "--applica", env=env, stdin="SI\n")
     assert r.returncode == 0
     assert "persona/aperto --visibility private" in registro.read_text(encoding="utf-8")
+
+
+def test_organizzazioni_su_due_pagine_ed_eof_senza_terminale(tmp_path):
+    binario = tmp_path / "bin"; binario.mkdir()
+    gh = binario / "gh"
+    gh.write_text("""#!/bin/sh
+case "$*" in
+  "api user") echo '{"login":"persona"}' ;;
+  "api user/orgs --paginate --slurp") echo '[[{"login":"gruppo1"}],[{"login":"gruppo2"}]]' ;;
+  "repo list"*) echo '[]' ;;
+  *) exit 2 ;;
+esac
+""", encoding="utf-8")
+    os.chmod(gh, 0o755)
+    ammessi = tmp_path / "ammessi.txt"; ammessi.write_text("", encoding="utf-8")
+    esito = tmp_path / "ultimo.txt"
+    env = env_pulito(PATH=binario)
+    r = esegui(SCRIPT, "--ammessi", ammessi, "--esito", esito, env=env)
+    assert r.returncode == 0 and "verde" in esito.read_text(encoding="utf-8")
+
+    # Un repository inatteso con stdin chiuso non deve mostrare un traceback.
+    gh.write_text(gh.read_text(encoding="utf-8").replace("echo '[]'", "echo '[{\"nameWithOwner\":\"persona/aperto\"}]'"), encoding="utf-8")
+    r = esegui(SCRIPT, "--ammessi", ammessi, "--applica", env=env, stdin="")
+    assert r.returncode == 1 and "terminale" in r.stderr.lower()

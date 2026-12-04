@@ -20,6 +20,8 @@ Controlla queste sei aree:
 5. **Versioni locali:** ultimo commit o esito di `sicurezza-versioni-locali`; non creare un commit.
 6. **Repository privati:** ultimo esito salvato oppure esegui `sicurezza-repo-solo-private` senza `--applica`.
 
+I percorsi di serie degli ultimi tre esiti sono `~/.controllo-aggiornamenti/ultimo.md`, `~/.versioni-locali/ultimo.json` e `~/.repo-solo-private/ultimo.txt`. I rispettivi script accettano `--esito` se voglio spostarli.
+
 ## Semaforo
 
 - **verde:** l'ultimo esito è esplicitamente riuscito ed è abbastanza recente per la frequenza dichiarata;

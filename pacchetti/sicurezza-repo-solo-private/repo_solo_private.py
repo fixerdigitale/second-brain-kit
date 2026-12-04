@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Elenca i repository GitHub pubblici non ammessi; li rende privati solo con --applica e conferma."""
 import argparse
+import datetime
 import json
 import pathlib
 import subprocess
@@ -19,8 +20,16 @@ def gh(*args):
 
 def proprietari():
     utente = json.loads(gh("api", "user"))["login"]
-    organizzazioni = json.loads(gh("api", "user/orgs", "--paginate"))
+    pagine = json.loads(gh("api", "user/orgs", "--paginate", "--slurp"))
+    organizzazioni = [x for pagina in pagine for x in pagina] if pagine and isinstance(pagine[0], list) else pagine
     return [utente] + [x["login"] for x in organizzazioni]
+
+
+def scrivi_esito(percorso, stato, dettaglio):
+    p = pathlib.Path(percorso).expanduser()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(f"Data: {datetime.datetime.now().astimezone().isoformat(timespec='seconds')} | {stato} | {dettaglio}\n",
+                 encoding="utf-8")
 
 
 def ammessi_da(percorso):
@@ -41,6 +50,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Avvisa sui repository GitHub pubblici non presenti nell'elenco ammesso.")
     ap.add_argument("--ammessi", required=True, help="file con owner/repo pubblici ammessi, uno per riga")
     ap.add_argument("--applica", action="store_true", help="chiede conferma e rende privati i repository trovati")
+    ap.add_argument("--esito", default="~/.repo-solo-private/ultimo.txt",
+                    help="file di esito; default: ~/.repo-solo-private/ultimo.txt")
     args = ap.parse_args(argv)
     try:
         ammessi = ammessi_da(args.ammessi)
@@ -48,18 +59,28 @@ def main(argv=None):
                           if repo.lower() not in ammessi})
     except (RuntimeError, ValueError, KeyError) as e:
         print("Errore: " + str(e), file=sys.stderr)
+        scrivi_esito(args.esito, "rosso", "controllo non riuscito")
         return 2
     if not trovati:
         print("OK: nessun repository pubblico fuori dall'elenco ammesso.")
+        scrivi_esito(args.esito, "verde", "nessun repository pubblico inatteso")
         return 0
     print("ATTENZIONE: repository pubblici non ammessi:")
     for repo in trovati:
         print("- " + repo)
     if not args.applica:
         print("Nessuna modifica. Usa --applica per chiedere la conferma.")
+        scrivi_esito(args.esito, "rosso", f"{len(trovati)} repository pubblici inattesi")
         return 1
-    if input("Scrivi SI per renderli privati: ").strip() != "SI":
+    try:
+        conferma = input("Scrivi SI per renderli privati: ").strip()
+    except EOFError:
+        print("Conferma non letta: serve un terminale interattivo.", file=sys.stderr)
+        scrivi_esito(args.esito, "rosso", f"{len(trovati)} repository pubblici inattesi")
+        return 1
+    if conferma != "SI":
         print("Nessuna modifica.")
+        scrivi_esito(args.esito, "rosso", f"{len(trovati)} repository pubblici inattesi")
         return 1
     falliti = []
     for repo in trovati:
@@ -69,7 +90,10 @@ def main(argv=None):
         except RuntimeError as e:
             falliti.append(repo)
             print(f"Non modificato: {repo}: {e}", file=sys.stderr)
-    return 2 if falliti else 0
+    codice = 2 if falliti else 0
+    scrivi_esito(args.esito, "rosso" if falliti else "verde",
+                 f"{len(falliti)} modifiche fallite" if falliti else "repository inattesi resi privati")
+    return codice
 
 
 if __name__ == "__main__":

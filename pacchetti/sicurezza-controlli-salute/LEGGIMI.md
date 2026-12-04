@@ -1,7 +1,7 @@
 # Controlli di salute che avvisano solo quando cambia lo stato
 
 - `controlli.py`: fa i controlli scritti in `controlli.json` e manda una notifica del sistema **solo** quando qualcosa si rompe o torna a posto. Se resta rotto, non ti riavvisa a ogni giro.
-- `controlli.json`: l'elenco dei controlli, con tre esempi da cambiare.
+- `controlli.json`: l'elenco dei controlli, con quattro esempi da cambiare.
 
 L'idea: guardare il risultato, non se una cosa è partita. Un backup «partito» non vuol dire un backup fatto; una pagina che risponde 200 può avere uno script rotto e restare bianca per chi la apre.
 
@@ -10,12 +10,14 @@ L'idea: guardare il risultato, non se una cosa è partita. Un backup «partito»
 | tipo | cosa guarda | esempio |
 |---|---|---|
 | `url` | la pagina risponde 200; con `file_collegati` anche script, css e immagini dello stesso dominio | il tuo sito, una landing |
-| `sito_browser` | scarica la pagina, gli script, i CSS e i font caricati dai CSS; ognuno deve rispondere 200 | un sito che può apparire bianco anche se la pagina risponde |
+| `sito_browser` | scarica la pagina, gli script, i CSS, i loro `@import` e i font; di serie controlla solo lo stesso dominio | un sito che può apparire bianco anche se la pagina risponde |
 | `file_recente` | il file esiste, è più giovane di `ore_max` e contiene un testo | `ultimo-backup.txt` del pacchetto `sicurezza-backup-notturno`, che deve dire `ESITO: OK` |
 | `lavoro_fermo` | il file di esito o di log è cambiato entro `ore_max` | un lavoro programmato che può bloccarsi senza errori visibili |
 | `comando` | un comando esce con codice 0 | `git status` sul vault, un tuo script di verifica |
 
 Il comando si scrive come lista (`["git", "-C", "...", "status"]`): non passa dalla shell.
+
+In `sito_browser`, `solo_stesso_dominio` è `true` se non lo scrivo. Così un 403 o 429 di un CDN esterno non fa risultare rotto il mio sito. Lo imposto a `false` solo quando voglio controllare anche le terze parti.
 
 ## Dove si copia
 
@@ -48,7 +50,7 @@ poi `launchctl load ~/Library/LaunchAgents/local.controlli-salute.plist`.
 
 **Windows** (PowerShell):
 ```powershell
-schtasks /Create /SC HOURLY /TN "Controlli di salute" /TR "py C:\<cartella-vault>\strumenti\controlli-salute\controlli.py"
+schtasks /Create /SC HOURLY /TN "Controlli di salute" /TR "\"py\" \"C:\<cartella-vault>\strumenti\controlli-salute\controlli.py\""
 ```
 
 Gira solo a PC acceso: se il PC è spento non controlla niente, e lo dico apposta. Per controllare un sito anche quando dormi serve un servizio esterno di monitoraggio o un server.
@@ -59,6 +61,6 @@ Mac: `launchctl unload ~/Library/LaunchAgents/local.controlli-salute.plist` e ca
 
 ## English
 
-`controlli.py` runs browser-like site checks (page, scripts, CSS and fonts must all return 200), detects scheduled jobs whose result or log stopped changing, and retains its URL, recent-file and command checks. It notifies only when a state changes: once when it breaks, once when it recovers.
+`controlli.py` runs browser-like site checks (page, same-domain scripts, CSS imports and fonts must return 200), detects scheduled jobs whose result or log stopped changing, and keeps checking after one check raises an error. Set `solo_stesso_dominio` to `false` to include third parties. It notifies only when a state changes: once when it breaks, once when it recovers.
 
 Install: write your checks in `controlli.json`, test them with `python3 controlli.py --prova`, then schedule `controlli.py` every hour. It only runs while the PC is on: for sites that must stay up at night use an external monitor.

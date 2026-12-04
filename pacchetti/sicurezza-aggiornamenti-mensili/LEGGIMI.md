@@ -17,6 +17,8 @@ L'unica cosa che tocca è `git fetch`: scarica la storia nuova accanto alla tua,
 
 `python3 controlla_aggiornamenti.py` (Windows: `py controlla_aggiornamenti.py`). Deve dire `Nota scritta: …` e nella nota trovi una sezione per ogni cartella. Controlla con `git -C <cartella-skill> status` che i file non siano cambiati.
 
+La nota completa resta in `CARTELLA_NOTE/aggiornamenti-AAAA-MM.md`. L'esito breve va in `~/.controllo-aggiornamenti/ultimo.md`, con data e semaforo in una riga. Posso cambiarlo con `--esito <file>`.
+
 ## Farlo girare da solo, il primo del mese
 
 **Mac** (launchd), `~/Library/LaunchAgents/local.controlla-aggiornamenti.plist`:
@@ -52,4 +54,4 @@ Mac: `launchctl unload …plist` e cancella il file. Windows: `schtasks /Delete 
 
 `controlla_aggiornamenti.py` checks once a month what changed upstream in skills installed with git and in global npm packages, and writes a note: how many new commits, which sensitive files (hooks, scripts, settings) were touched. It updates nothing: you decide, redoing the security check when sensitive parts changed.
 
-Install: change the notes folder in `controlla_aggiornamenti.py`, run it once by hand, then schedule it for the first of each month.
+Install: change the notes folder in `controlla_aggiornamenti.py`, run it once by hand, then schedule it for the first of each month. The full note stays in the configured folder; a one-line dated result goes to `~/.controllo-aggiornamenti/ultimo.md`, or to `--esito`.

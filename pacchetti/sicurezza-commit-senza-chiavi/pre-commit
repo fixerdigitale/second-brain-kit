@@ -36,11 +36,11 @@ def controlla_con_riserva():
             if r.returncode:
                 print(f"Controllo chiavi non riuscito sul file in stage: {nome}", file=sys.stderr)
                 return 2
-            destinazione = radice / str(numero)
+            destinazione = radice / str(numero) / pathlib.Path(nome).name
+            destinazione.parent.mkdir()
             destinazione.write_bytes(r.stdout)
             copiati.append(str(destinazione))
-        return subprocess.run([sys.executable, str(QUI / "cerca_segreti.py"), *copiati],
-                              stdout=subprocess.DEVNULL).returncode
+        return subprocess.run([sys.executable, str(QUI / "cerca_segreti.py"), *copiati]).returncode
 
 
 def main():
@@ -49,8 +49,11 @@ def main():
         return 0
     gitleaks = shutil.which("gitleaks")
     if gitleaks:
-        codice = subprocess.run([gitleaks, "git", "--pre-commit", "--staged", "--redact",
-                                 "--no-banner", "--log-level", "error"]).returncode
+        r = subprocess.run([gitleaks, "git", "--pre-commit", "--staged", "--redact",
+                            "--no-banner", "--log-level", "error"], capture_output=True, text=True)
+        errore = (r.stderr + r.stdout).lower()
+        codice = controlla_con_riserva() if r.returncode and any(
+            x in errore for x in ("unknown command", "no help topic", "unknown flag")) else r.returncode
     else:
         codice = controlla_con_riserva()
     if codice == 0:

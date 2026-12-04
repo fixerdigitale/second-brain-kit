@@ -46,3 +46,37 @@ def test_scrive_txt_e_srt_con_whisper_finto(tmp_path):
 
 def test_file_mancante_esce_2(tmp_path):
     assert esegui(SCRIPT, tmp_path / "manca.wav").returncode == 2
+
+
+def test_nome_con_punti_non_viene_tagliato_e_nome_con_trattino_e_assoluto(tmp_path):
+    sorgente = tmp_path / "-call 2026.12.04.mp4"
+    sorgente.write_bytes(b"media finto")
+    binari = tmp_path / "bin"; moduli = tmp_path / "moduli"
+    binari.mkdir(); (moduli / "faster_whisper").mkdir(parents=True)
+    ffmpeg = binari / "ffmpeg"
+    ffmpeg.write_text("#!/bin/sh\nprintf '%s\\n' \"$*\" > \"$FFMPEG_LOG\"\nfor ultimo do :; done\nprintf wav > \"$ultimo\"\n", encoding="utf-8")
+    ffmpeg.chmod(ffmpeg.stat().st_mode | stat.S_IXUSR)
+    (moduli / "faster_whisper/__init__.py").write_text(
+        "class WhisperModel:\n"
+        "  def __init__(self,*a,**k): pass\n"
+        "  def transcribe(self,*a,**k): return iter([]), {}\n", encoding="utf-8")
+    log = tmp_path / "ffmpeg.log"
+    env = env_pulito(PATH=str(binari) + os.pathsep + os.environ.get("PATH", ""),
+                     PYTHONPATH=moduli, FFMPEG_LOG=log)
+    r = esegui(SCRIPT, sorgente.name, "--modello", "small", env=env, cwd=tmp_path)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert (tmp_path / "-call 2026.12.04.txt").is_file()
+    assert (tmp_path / "-call 2026.12.04.srt").is_file()
+    comando = log.read_text(encoding="utf-8")
+    assert str(sorgente.resolve()) in comando
+
+
+def test_memoria_macos_usa_sysctl_se_sysconf_non_disponibile(monkeypatch):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("trascrivi_macos", SCRIPT)
+    modulo = importlib.util.module_from_spec(spec); spec.loader.exec_module(modulo)
+    monkeypatch.setattr(modulo.os, "name", "posix")
+    monkeypatch.setattr(modulo.sys, "platform", "darwin")
+    monkeypatch.setattr(modulo.os, "sysconf", lambda _: (_ for _ in ()).throw(ValueError()))
+    monkeypatch.setattr(modulo.subprocess, "check_output", lambda *a, **k: b"17179869184\n")
+    assert modulo.memoria_gb() == 16

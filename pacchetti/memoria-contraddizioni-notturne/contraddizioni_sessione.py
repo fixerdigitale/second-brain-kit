@@ -7,6 +7,11 @@ import sys
 
 
 def main():
+    try:
+        sys.stdin.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
     ap = argparse.ArgumentParser(description="Hook SessionStart per contraddizioni aperte.")
     ap.add_argument("--aperte", required=True)
     args = ap.parse_args()

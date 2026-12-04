@@ -14,7 +14,7 @@ Solo libreria standard di Python 3. Mac, Windows e Linux.
 
 Tipi di controllo in controlli.json:
   {"nome": "...", "tipo": "sito_browser", "url": "https://..."}
-      scarica la pagina, gli script, i fogli CSS e i font caricati dai CSS; devono rispondere 200.
+      scarica la pagina, gli script, i fogli CSS, gli @import e i font; di serie solo sullo stesso dominio.
   {"nome": "...", "tipo": "lavoro_fermo", "percorso": "...", "ore_max": 6}
       il file di esito o log di un lavoro programmato deve essere cambiato entro ore_max.
   {"nome": "...", "tipo": "url", "url": "https://...", "file_collegati": true}
@@ -96,11 +96,14 @@ def controllo_sito_browser(c):
         return False, f"pagina: {codice or 'nessuna risposta'}"
     parser = RisorsePagina()
     parser.feed(corpo.decode("utf-8", "ignore"))
+    dominio = urllib.parse.urlparse(c["url"]).netloc
+    solo_stesso_dominio = c.get("solo_stesso_dominio", True)
     coda = [(urllib.parse.urljoin(c["url"], u), tipo) for u, tipo in parser.risorse]
     viste, rotti, n = set(), [], 0
     while coda:
         url, tipo = coda.pop(0)
-        if url in viste or not url.startswith(("http://", "https://")):
+        if (url in viste or not url.startswith(("http://", "https://")) or
+                (solo_stesso_dominio and urllib.parse.urlparse(url).netloc != dominio)):
             continue
         viste.add(url)
         stato, contenuto = leggi_url(url, int(c.get("timeout", 20)))
@@ -110,8 +113,10 @@ def controllo_sito_browser(c):
             continue
         if tipo in ("css", "style"):
             css = contenuto.decode("utf-8", "ignore")
+            for ref in re.findall(r"@import\s+(?:url\(\s*)?['\"]?([^)\"'\s;]+)", css, re.I):
+                coda.append((urllib.parse.urljoin(url, ref), "css"))
             for ref in re.findall(r"url\(\s*['\"]?([^)'\"]+)", css, re.I):
-                if not ref.startswith("data:"):
+                if not ref.startswith(("data:", "#")):
                     coda.append((urllib.parse.urljoin(url, ref), "font"))
     if rotti:
         return False, "file non a 200: " + "; ".join(rotti[:3])
@@ -183,6 +188,11 @@ def avvisa(testo):
 
 
 def main() -> int:
+    try:
+        sys.stdin.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=str(QUI / "controlli.json"))
     ap.add_argument("--prova", action="store_true")
@@ -191,20 +201,32 @@ def main() -> int:
     config = json.loads(pathlib.Path(a.config).read_text(encoding="utf-8"))
     file_stato = pathlib.Path(os.path.expanduser(config.get("file_stato", str(QUI / "stato.json"))))
     registro = file_stato.with_name("registro.jsonl")
-    prima = json.loads(file_stato.read_text(encoding="utf-8")) if file_stato.exists() else {}
+    try:
+        prima = json.loads(file_stato.read_text(encoding="utf-8")) if file_stato.exists() else {}
+        if not isinstance(prima, dict):
+            raise ValueError("non è un oggetto JSON")
+    except (OSError, ValueError) as errore:
+        print(f"AVVISO: stato precedente illeggibile, riparto da vuoto ({type(errore).__name__}).")
+        prima = {}
 
     ora = {}
     cambi = []
     for c in config["controlli"]:
-        funz = TIPI.get(c.get("tipo"))
-        ok, dettaglio = funz(c) if funz else (False, f"tipo sconosciuto: {c.get('tipo')}")
-        ora[c["nome"]] = {"ok": ok, "dettaglio": dettaglio}
-        print(f"{'OK   ' if ok else 'ROTTO'} {c['nome']}: {dettaglio}")
-        era_ok = prima.get(c["nome"], {}).get("ok", True)  # alla prima volta, «ok» è lo stato di partenza
+        nome = c.get("nome", "controllo senza nome")
+        try:
+            funz = TIPI.get(c.get("tipo"))
+            ok, dettaglio = funz(c) if funz else (False, f"tipo sconosciuto: {c.get('tipo')}")
+        except Exception as errore:
+            messaggio = str(errore).replace("\n", " ").strip()[:120]
+            dettaglio = f"errore: {type(errore).__name__}: {messaggio or 'senza dettagli'}"
+            ok = False
+        ora[nome] = {"ok": ok, "dettaglio": dettaglio}
+        print(f"{'OK   ' if ok else 'ROTTO'} {nome}: {dettaglio}")
+        era_ok = prima.get(nome, {}).get("ok", True)  # alla prima volta, «ok» è lo stato di partenza
         if era_ok and not ok:
-            cambi.append(f"ROTTO {c['nome']}: {dettaglio}")
+            cambi.append(f"ROTTO {nome}: {dettaglio}")
         elif not era_ok and ok:
-            cambi.append(f"di nuovo ok: {c['nome']}")
+            cambi.append(f"di nuovo ok: {nome}")
 
     if a.prova:
         print("\n(prova: nessun avviso, stato non salvato)")

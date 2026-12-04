@@ -5,6 +5,7 @@ import hashlib
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -24,9 +25,13 @@ def testo_regole(claude_md, indice):
 
 
 def risposta_claude(prompt, comando):
-    args = [comando, "-p", "--tools", "", "--strict-mcp-config", "--no-session-persistence"]
+    eseguibile = shutil.which(comando)
+    if not eseguibile:
+        raise RuntimeError(f"comando non trovato: {comando}")
+    args = [eseguibile, "-p", "--tools", "", "--strict-mcp-config", "--no-session-persistence"]
     with tempfile.TemporaryDirectory(prefix="contraddizioni-") as cwd:
-        r = subprocess.run(args, input=prompt, capture_output=True, text=True, cwd=cwd, timeout=600)
+        r = subprocess.run(args, input=prompt, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", cwd=cwd, timeout=600)
     if r.returncode:
         raise RuntimeError((r.stderr or r.stdout).strip()[:300])
     testo = re.sub(r"^```(?:json)?\s*|\s*```$", "", r.stdout.strip())
@@ -96,7 +101,8 @@ def main(argv=None):
         vecchie = json.loads((stato_dir / "aperte.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         vecchie = []
-    aperte = [x for x in vecchie if x.get("file") not in processati]
+    esistenti = {p.name for p in files}
+    aperte = [x for x in vecchie if x.get("file") not in processati and x.get("file") in esistenti]
     aperte += trovate
     (stato_dir / "aperte.json").write_text(json.dumps(aperte, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     righe = ["# Contraddizioni fra memoria e regole", "", time.strftime("Controllo: %Y-%m-%d %H:%M"),

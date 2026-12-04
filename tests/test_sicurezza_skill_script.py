@@ -28,6 +28,19 @@ def test_controlla_aggiornamenti_normale_e_repo_sbagliata(tmp_path, monkeypatch)
     assert cambiata is False and "fetch fallito" in "\n".join(righe)
 
 
+def test_controlla_aggiornamenti_scrive_esito_leggibile_dalla_skill(tmp_path, monkeypatch):
+    script = PACCHETTI / "sicurezza-aggiornamenti-mensili" / "controlla_aggiornamenti.py"
+    modulo = _modulo("aggiornamenti_esito", script)
+    monkeypatch.setattr(modulo, "CARTELLA_NOTE", tmp_path / "note")
+    monkeypatch.setattr(modulo, "CARTELLE_SKILL", tmp_path / "skill")
+    monkeypatch.setattr(modulo, "CARTELLE_EXTRA", [])
+    monkeypatch.setattr(modulo, "controlla_npm", lambda: [])
+    esito = tmp_path / "ultimo.md"
+    assert modulo.main(["--esito", str(esito)]) == 0
+    testo = esito.read_text(encoding="utf-8")
+    assert "verde" in testo and "Data:" in testo
+
+
 def test_controlli_salute_normale_e_tipo_sconosciuto(tmp_path):
     script = PACCHETTI / "sicurezza-controlli-salute" / "controlli.py"
     recente = tmp_path / "esito.txt"; recente.write_text("ESITO: OK\n", encoding="utf-8")
@@ -67,6 +80,41 @@ def test_versioni_locali_normale_e_nome_sconosciuto(tmp_path, monkeypatch, capsy
     monkeypatch.setattr(sys, "argv", ["versioni_locali.py", "storia", "sconosciuta", "index.html"])
     assert modulo.main() == 2
     assert "Nome sconosciuto" in capsys.readouterr().out
+
+
+def test_versioni_locali_scrive_esito_e_recupera_byte_identici(tmp_path, monkeypatch):
+    script = PACCHETTI / "sicurezza-versioni-locali" / "versioni_locali.py"
+    modulo = _modulo("versioni_locali_esito", script)
+    pagine = tmp_path / "pagine"; pagine.mkdir()
+    originale = b"prima\r\nseconda\r\n"
+    (pagine / "righe.txt").write_bytes(originale)
+    monkeypatch.setattr(modulo, "CARTELLE", {"pagine": pagine})
+    monkeypatch.setattr(modulo, "CARTELLA_STORIA", tmp_path / "storia")
+    esito = tmp_path / "ultimo.json"
+    monkeypatch.setattr(sys, "argv", ["versioni_locali.py", "--esito", str(esito), "prima"])
+    assert modulo.main() == 0
+    commit = modulo.git("pagine", "log", "-1", "--format=%H").stdout.strip()
+    destinazione = tmp_path / "recuperato.txt"
+    monkeypatch.setattr(sys, "argv", ["versioni_locali.py", "--esito", str(esito), "recupera",
+                                      "pagine", commit, "righe.txt", str(destinazione)])
+    assert modulo.main() == 0
+    assert destinazione.read_bytes() == originale
+    dati = json.loads(esito.read_text(encoding="utf-8"))
+    assert dati["stato"] == "verde" and dati["data"]
+
+
+def test_versioni_locali_separa_un_commit_che_inizia_con_trattino(monkeypatch, tmp_path):
+    script = PACCHETTI / "sicurezza-versioni-locali" / "versioni_locali.py"
+    modulo = _modulo("versioni_locali_opzioni", script)
+    monkeypatch.setattr(modulo, "CARTELLE", {"pagine": tmp_path})
+    monkeypatch.setattr(modulo, "CARTELLA_STORIA", tmp_path / "storia")
+    visto = {}
+    def run(args, **kwargs):
+        visto["args"] = args
+        return type("R", (), {"returncode": 1, "stdout": b"", "stderr": b"non trovato"})()
+    monkeypatch.setattr(modulo.subprocess, "run", run)
+    modulo.git_bytes("pagine", "show", "--end-of-options", "-falso:file.txt")
+    assert visto["args"][-2:] == ["--end-of-options", "-falso:file.txt"]
 
 
 def test_immagine_con_codex_finto_e_senza_codex(tmp_path):

@@ -29,6 +29,11 @@ def file_da_leggere(elenco):
 
 
 def main(argv=None):
+    try:
+        sys.stdin.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
     ap = argparse.ArgumentParser(description="Hook SessionStart con data e file di stato correnti.")
     ap.add_argument("--elenco", default=ELENCO, help="file con un percorso di stato per riga")
     ap.add_argument("--righe", type=int, default=RIGHE_PER_FILE, help="massimo di righe per file")

@@ -27,6 +27,11 @@ def memoria_gb():
         dimensione = os.sysconf("SC_PAGE_SIZE")
         return pagine * dimensione / 1024 ** 3
     except (AttributeError, OSError, ValueError):
+        if sys.platform == "darwin":
+            try:
+                return int(subprocess.check_output(["sysctl", "-n", "hw.memsize"], timeout=5)) / 1024 ** 3
+            except (OSError, ValueError, subprocess.SubprocessError):
+                pass
         return 0
 
 
@@ -60,7 +65,7 @@ def main(argv=None):
     parser.add_argument("--modello", choices=("auto", "large-v3-turbo", "small"), default="auto")
     parser.add_argument("--uscita", help="cartella di uscita; default: accanto al file")
     args = parser.parse_args(argv)
-    sorgente = Path(args.file).expanduser()
+    sorgente = Path(args.file).expanduser().resolve()
     if not sorgente.is_file():
         print(f"File non trovato: {sorgente}", file=sys.stderr)
         return 2
@@ -88,13 +93,14 @@ def main(argv=None):
         for indice, segmento in enumerate(parti, 1):
             srt.extend([str(indice), f"{tempo_srt(segmento.start)} --> {tempo_srt(segmento.end)}",
                         str(segmento.text).strip(), ""])
-        base = uscita / sorgente.stem
-        base.with_suffix(".txt").write_text(testo, encoding="utf-8")
-        base.with_suffix(".srt").write_text("\n".join(srt), encoding="utf-8")
+        txt = uscita / (sorgente.stem + ".txt")
+        srt_file = uscita / (sorgente.stem + ".srt")
+        txt.write_text(testo, encoding="utf-8")
+        srt_file.write_text("\n".join(srt), encoding="utf-8")
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as errore:
         print(f"Trascrizione non riuscita: {errore}", file=sys.stderr)
         return 1
-    print(f"Trascrizione scritta: {base.with_suffix('.txt')} e {base.with_suffix('.srt')} (modello {modello})")
+    print(f"Trascrizione scritta: {txt} e {srt_file} (modello {modello})")
     return 0
 
 

@@ -16,6 +16,8 @@ Copia la cartella dove tieni i tuoi strumenti. Scrivi in `pubblici-ammessi.txt` 
 
 `python3 repo_solo_private.py --ammessi pubblici-ammessi.txt` (Windows: `py ...`). Controlla l'elenco sul sito GitHub. Per applicare: aggiungi `--applica` e scrivi `SI` solo dopo aver letto tutti i nomi. Codici: 0 tutto a posto o modifiche riuscite; 1 trovati ma non modificati; 2 errore.
 
+L'esito breve va in `~/.repo-solo-private/ultimo.txt`: una riga con data, verde o rosso e il risultato. Lo cambio con `--esito <file>`. Se `--applica` gira senza un terminale, lo script non modifica niente e lo dice con codice 1.
+
 ## Come si toglie
 
 Se l'hai programmato, togli l'attività pianificata. Poi cancella la cartella. Lo script non crea configurazioni altrove.
@@ -26,4 +28,4 @@ Rendere privato un repository pubblico cambia l'accesso di chi lo usa. Per quest
 
 ## English
 
-This script uses the authenticated `gh` CLI to list public repositories owned by your account and organizations, excluding entries in `pubblici-ammessi.txt`. It is read-only by default. `--applica` still asks you to type `SI` before changing visibility. Run it manually or schedule it while the PC is on. Delete the scheduled task and folder to remove it.
+This script uses the authenticated `gh` CLI to list public repositories owned by your account and organizations, including paginated organization lists. It is read-only by default. `--applica` asks you to type `SI`; without an interactive terminal it changes nothing. A dated result is written to `~/.repo-solo-private/ultimo.txt`, or to the `--esito` path.

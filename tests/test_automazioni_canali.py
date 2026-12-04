@@ -158,6 +158,16 @@ def test_cartella_cliente_normale_e_niente_uscita_dalla_radice(tmp_path, monkeyp
     assert not (tmp_path / "drive/fuori").exists()
 
 
+@pytest.mark.parametrize("nome", [r"Azienda\\Fuori", "con", "NUL.txt", "com1", "LPT9.pdf"])
+def test_cartella_cliente_rifiuta_separatori_e_nomi_riservati_windows(tmp_path, monkeypatch, nome):
+    script = PACCHETTI / "canali-drive-cartelle-cliente" / "cartella_cliente.py"
+    modulo = _modulo("cartella_cliente_nomi_" + re.sub(r"\W", "_", nome), script)
+    monkeypatch.setattr(modulo, "RADICE", tmp_path / "drive/Clienti")
+    modulo.RADICE.parent.mkdir(parents=True)
+    assert modulo.main(["script", "crea", nome]) == 2
+    assert not (modulo.RADICE / nome).exists()
+
+
 def test_lavora_interno_normale_e_permessi_sbagliati(tmp_path):
     script = PACCHETTI / "canali-lavori-in-background" / "lavora.py"
     risultati = tmp_path / "risultati"; lavoro = tmp_path / "lavoro"; lavoro.mkdir()
