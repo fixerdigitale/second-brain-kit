@@ -27,8 +27,8 @@ persona.
    le differenze e chiedi cosa tenere. Rifare una missione non fa danni.
 2. **Un sì per ogni file** che cambia o nasce fuori da `second-brain/`. Mostra percorso e contenuto
    (in T0 a parole, in T2-T3 il diff).
-3. **Copia datata** prima di cambiare un file esistente: `<nome>.bak-AAAAMMGG-second-brain`
-   (`-HHMM` se esiste già). L'ordine è sempre: copia, scrittura, rilettura. Mai spostare via il file
+3. **Copia datata** prima di cambiare un file esistente: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/stato.py" copia-datata "<file>"`
+   (crea `<nome>.bak-AAAAMMGG-second-brain`, con `-2`, `-3`… se esiste già). L'ordine è sempre: copia, scrittura, rilettura. Mai spostare via il file
    per poi riscriverlo: se la scrittura fallisce, il file sparisce. Non cancellare: quello che va
    tolto finisce in `_da-cancellare/`, solo dopo che il nuovo è scritto e riletto.
 4. **Hook, permessi, modalità automatica:** spiega l'effetto in una riga («da adesso, ogni volta che

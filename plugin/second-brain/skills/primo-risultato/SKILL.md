@@ -107,7 +107,7 @@ Cerca in quest'ordine, fermati al primo trovato (al massimo 2 se il primo era pi
 4. **Hook che non scatta.** In `settings.json` un hook il cui comando punta a un file che non esiste,
    o a un interprete che non c'è. Chiusura: correggere il percorso, oppure togliere l'hook, con copia.
 
-Per ogni difetto: `file:riga`, cosa succede se resta, il diff proposto, il sì, la copia datata, la
+Per ogni difetto: `file:riga`, cosa succede se resta, il diff proposto, il sì, la copia datata (`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/stato.py" copia-datata "<file>"`), la
 modifica, la verifica (rilancia il controllo che l'aveva trovato). Misura: difetti chiusi, con
 `file:riga`.
 
@@ -118,7 +118,7 @@ modifica, la verifica (rilancia il controllo che l'aveva trovato). Misura: difet
 3. Proponi al massimo 10 voci, scelte fra doppioni, orfane e conflitti, in una tabella: nota →
    cosa proporrei (unire, collegare all'indice, risolvere il conflitto). Rispetta i suoi cassetti e
    il formato delle sue note. Niente migrazioni, niente rinomine di massa.
-4. Un sì **per voce**. Prima di cambiare una nota, copia datata; le note da togliere vanno in
+4. Un sì **per voce**. Prima di cambiare una nota, copia datata (`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/stato.py" copia-datata "<file>"`); le note da togliere vanno in
    `_da-cancellare/`, mai cancellate.
 5. Rilancia `salute_vault.py` → numeri di dopo. Misura: note, quota dell'indice coperta, conflitti,
    prima e dopo.

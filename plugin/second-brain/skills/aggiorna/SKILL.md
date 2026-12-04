@@ -45,7 +45,7 @@ Usa l'output già ottenuto al passo 1. Non scrivere ancora nulla.
 
 Se su un `CONFLITTO` o `BLOCCO-CONFLITTO` la persona dice «tengo il mio», chiedi il suo sì per registrare quella decisione con `registra --voce` o `registra --blocco`: così la stessa proposta non torna al prossimo aggiornamento.
 
-Una fusione si fa con i tuoi strumenti soltanto dopo la risposta. Prima crea nello stesso posto una copia `.bak-AAAAMMGG-second-brain`, oppure il primo suffisso libero `-2`, `-3` e così via. Non cambiare mai le righe di `CLAUDE.md` fuori dal blocco. Se l'ultima riga di `CLAUDE.md` non ha un a capo, l'aggiornamento del blocco ne aggiunge uno. Se `CLAUDE.md` usa fine riga Windows (CRLF), il blocco nuovo entra con fine riga LF; la parte della persona resta com'è.
+Una fusione si fa con i tuoi strumenti soltanto dopo la risposta. Prima crea la copia con `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/stato.py" copia-datata "<file>"`: nello stesso posto, `.bak-AAAAMMGG-second-brain`, oppure il primo suffisso libero `-2`, `-3` e così via. Non cambiare mai le righe di `CLAUDE.md` fuori dal blocco. Se l'ultima riga di `CLAUDE.md` non ha un a capo, l'aggiornamento del blocco ne aggiunge uno. Se `CLAUDE.md` usa fine riga Windows (CRLF), il blocco nuovo entra con fine riga LF; la parte della persona resta com'è.
 
 Dopo ogni fusione registra con lo script l'impronta del seme accettato, senza cambiare di nuovo il file:
 

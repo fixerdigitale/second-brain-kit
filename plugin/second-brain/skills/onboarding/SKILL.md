@@ -26,7 +26,7 @@ Sei la regia. Decidi tu la fase in base allo stato: la persona non ha comandi da
 
 | Comando | IT | EN | Effetto |
 |---|---|---|---|
-| salta | `salta` | `skip` | salta la domanda, la fase o la missione in corso; si segna in `stato.json` → `saltati` |
+| salta | `salta` | `skip` | salta la domanda, la fase o la missione in corso. Una scheda o missione del piano: `stato.py aggiungi saltati '{"slug": "<slug>", "data": "AAAA-MM-GG"}'` (forma strutturata; una fase: testo breve come «fase 2-3 (modo confronto)»). Una missione saltata si segna anche con `stato.py missione <id> saltata <slug>`: `prepara_piano.py` la tiene fuori dai passi adesso |
 | ritmo | `più piano` / `più veloce` | `slower` / `faster` | cambia ritmo e tono (`tono.md`), si salva in `stato.json` → `ritmo` |
 | stop | `fermati` (o Esc) | `stop` | ti fermi subito; scrivi cosa è fatto e cosa no, in due righe. Vale solo se il messaggio è quella parola da sola: «stop doing X» o «fermati prima di inviare» sono richieste normali |
 
@@ -84,7 +84,8 @@ scrive, segui la sua lingua.
    `file:riga:NOME`. I file `.env` non si aprono.
 3. Non scrivi, sposti, rinomini o cancelli senza un sì per ogni voce, tranne i file dentro
    `second-brain/` che il patto ha già autorizzato. Prima di cambiare un file esistente usa solo
-   `stato.py copia-datata "<file>"`: crea `<nome>.bak-AAAAMMGG-second-brain` senza sovrascrivere.
+   `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/stato.py" copia-datata "<file>"`: crea `<nome>.bak-AAAAMMGG-second-brain` (se esiste, `-2`, `-3`…) senza sovrascrivere;
+   un percorso relativo parte da `--cartella`.
    Non usare `cp`, `Copy-Item` o varianti. Non cancelli: sposti in
    `_da-cancellare/` con una riga nel suo `LEGGIMI.md`.
 4. Non fai push, non crei repository, non condividi niente. Prima di un push controlli che il
@@ -288,7 +289,7 @@ Al sì installa **il pezzo minimo**, uno solo, scelto da cosa è stato il primo 
 | Un difetto chiuso | una regola di una riga nel `CLAUDE.md` giusto, perché non si ripresenti |
 | Pulizia del vault | una riga nell'indice o nella nota delle convenzioni del vault, nel suo formato |
 
-Mostra il file e il contenuto, aspetta il sì; se esiste usa `stato.py copia-datata "<file>"`, poi
+Mostra il file e il contenuto, aspetta il sì; se esiste usa `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/stato.py" copia-datata "<file>"`, poi
 scrivi e rileggi.
 Salva `pezzo_ripetibile` (solo il percorso). `stato.py fase 4`.
 
@@ -405,7 +406,9 @@ Pausa possibile qui.
 ## Fase 6 — Passi scelti (di solito fino a 15 min a missione; se una scheda dice di più, dividila in due missioni e dillo)
 
 Una missione alla volta, con la skill `installa`. Prima «faccio X?», dopo «ho fatto questo, guarda:
-<file>». Dopo ogni missione: `stato.py missione <id> fatta` (o `saltata`). La persona può scegliere
+<file>». Dopo ogni missione: `stato.py missione <id> fatta` (o `saltata`). Se l'id della missione non è lo slug della
+scheda, aggiungilo come terzo argomento: `stato.py missione <id> saltata <slug>` (campo `slug` della
+missione, letto da `prepara_piano.py`). La persona può scegliere
 qualsiasi numero dell'elenco del PIANO, non solo i primi tre. Quando i primi tre sono finiti (o
 saltati), dillo in una riga, di' quanti miglioramenti restano nel PIANO e chiedi se andare avanti con
 il prossimo o fermarsi qui; ricorda la data della rimisura.
@@ -418,9 +421,12 @@ il prossimo o fermarsi qui; ricorda la data della rimisura.
    su disco è l'unica fonte. Confronta queste date con le date fisiche di `MAPPA.md` e
    `PIANO-UPGRADE.md` (`date_cartelle.py --file`): se divergono, mostrale entrambe e non sceglierne
    una in silenzio.
-2. Rifai gli esami: `studia` completo, gli script della fase 4, le stesse misure. Rilancia prima
-   `cerca-segreti`: l'elenco dei file esclusi si aggiorna e va a `studia` e a `revisore` come alla
-   fase 4.
+2. Per prima cosa `stato.py azzera-saltati`: i «saltati» del giro precedente non valgono più (le
+   missioni «saltata» diventano «saltata-prima») e le schede saltate tornano candidate. Rifai gli esami:
+   `studia` completo, gli script della fase 4, le stesse misure. Rilancia prima `cerca-segreti`:
+   l'elenco dei file esclusi si aggiorna e va a `studia` e a `revisore` come alla fase 4. A `studia`
+   ripassi gli stessi percorsi della fase 4: l'elenco dei file esclusi, `catalogo-indice.json` e
+   `<cartella>/second-brain/studio-segni.json` (si riscrive: ogni scheda, `ha_server` compreso).
 3. Salva la mappa vecchia con `stato.py copia-datata "second-brain/MAPPA.md"`, poi crea anche
    `second-brain/MAPPA-<data-della-mappa-vecchia>.md`; scrivi la nuova
    `MAPPA.md` e il confronto:

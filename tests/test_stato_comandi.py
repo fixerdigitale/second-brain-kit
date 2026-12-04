@@ -101,3 +101,16 @@ def test_imposta_valore_troppo_lungo_esce_con_1_come_prima(lavoro, casa):
     r = stato(lavoro, casa, "imposta", "nota", "x" * 400)
     assert r.returncode == 1
     assert "troppo lungo" in r.stderr
+
+
+def test_missione_con_slug_e_azzera_saltati(lavoro, casa):
+    assert stato(lavoro, casa, "missione", "regole-deny", "saltata", "sicurezza-permessi-deny-ask").returncode == 0
+    assert stato(lavoro, casa, "missione", "altra", "fatta").returncode == 0
+    assert stato(lavoro, casa, "aggiungi", "saltati", '{"slug": "x", "data": "2026-12-04"}').returncode == 0
+    dati = leggi(lavoro)
+    assert dati["missioni"][0]["slug"] == "sicurezza-permessi-deny-ask"
+    assert dati["saltati"] == [{"slug": "x", "data": "2026-12-04"}]
+    assert stato(lavoro, casa, "azzera-saltati").returncode == 0
+    dati = leggi(lavoro)
+    assert dati["saltati"] == []
+    assert [m["stato"] for m in dati["missioni"]] == ["saltata-prima", "fatta"]

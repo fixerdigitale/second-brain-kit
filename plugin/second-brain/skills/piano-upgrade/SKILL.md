@@ -56,31 +56,53 @@ il numero degli altri (sezione 5); l'elenco intero sta nel PIANO, da leggere qua
 
 ## 1. Prepara classificazione, ordine e conteggi
 
-Non riclassificare il catalogo nel modello. Usa i file già scritti dallo studio:
+Non riclassificare il catalogo nel modello. Usa i file già scritti dallo studio.
+
+**Prima controlla che lo studio ci sia.** Se `<cartella>/second-brain/studio-segni.json` manca
+(per esempio `/second-brain:piano-upgrade` lanciato da solo), lancia prima `studia` in modo
+**completo**, come alla fase 4 di `onboarding`: gli passi l'elenco dei file esclusi (regola ferma 14),
+il percorso di `${CLAUDE_PLUGIN_ROOT}/catalogo-indice.json` e il percorso esatto
+`<cartella>/second-brain/studio-segni.json`. Poi:
 
 ```text
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/prepara_piano.py" --stato "<cartella>/second-brain/.onboarding/stato.json" --studio "<cartella>/second-brain/studio-segni.json"
 ```
 
-Lo script legge `catalogo-indice.json`, lo stato su disco e gli esiti `si | in parte | no | non so`.
-Applica senza giudizio queste regole, documentate anche nel codice:
-- server solo con `dove_puo_girare: server`; `PC acceso` solo se lo stato lo permette;
+Lo script legge `catalogo-indice.json`, lo stato su disco e gli esiti (`si`/`sì`/`yes`, `in parte`/
+`partly`, `no`, `non so`/`unknown`; maiuscole e accenti non contano; un `si` o `in parte` senza prova
+vale `non so`). Applica senza giudizio queste regole, documentate anche nel codice:
+- server solo con `dove_puo_girare: server`, oppure, se lo stato non lo dice, con `ha_server: si` nello
+  studio (file `~/.ssh/config` con `Host`, menzioni di VPS o server, script di deploy): nessuna domanda
+  in più alla persona; `PC acceso` solo se lo stato lo permette;
+- una scheda da server con `stato_tipo: pc` è la versione per PC: ha il requisito del PC, non del server;
 - livello della scheda non oltre tono e livello dell'area;
 - schede `proposta` in «Non adesso» per T0-T1 o area a 0-1;
+- schede saltate (in `saltati`, forma `{"slug": "...", "data": "..."}`, o missioni con stato `saltata`) in
+  «Non adesso» per questo giro;
 - gruppi sempre nell'ordine non perdere, non rispiegare, non rifare, delegare;
-- primi tre con al massimo due dello stesso gruppo;
+- primi tre: `min(3, adatte)` voci, al massimo due dello stesso gruppo; se gli altri gruppi sono
+  esauriti, il posto si riempie anche dallo stesso gruppo;
 - conteggi presi dalle sezioni, mai fatti a mente.
 
-Leggi una volta `second-brain/.onboarding/piano-preparato.json`. È la fonte per sezioni, ordine,
-primi tre e totali. Non rileggere tutte le schede o tutto il piano per rifare questi calcoli. Per le
+Esce 0 e stampa un **riassunto compatto**: conteggi, primi tre, e per ogni sezione l'elenco degli slug
+con una parola (gruppo, esito o motivo). **Leggi quello, non l'intero `piano-preparato.json`** (circa
+110 KB): apri il JSON solo per i campi di una scheda precisa (`prova`, `motivo`, `titolo`, `scheda`).
+Gli avvisi (slug sconosciuti, voci del catalogo non valide) sono su stderr: leggili, non bloccano.
+**Se esce 1** (mancano schede in `studio-segni.json`, esito non valido) → correggi `studio-segni.json`
+(o rilancia `studia`) e rilancia lo script. Non correggere a mano `piano-preparato.json`.
+
+`second-brain/.onboarding/piano-preparato.json` resta la fonte per sezioni, ordine, primi tre e
+totali. Non rileggere tutte le schede o tutto il piano per rifare questi calcoli. Per le
 voci «Non adesso» usa il `motivo` dello script, una riga per scheda. Per «Ce l'hai già» usa una riga
 per scheda. Le voci «Da chiarire» restano l'unica classificazione da risolvere con una domanda: al
 massimo 5, una per messaggio in T0-T1; le altre restano con la domanda già scritta.
 
 ## 2. Scrivi i confronti che richiedono giudizio
 
-Per chi ha già un setup suo (T2-T3 o modo `confronta`), ogni scheda «ce l'hai» e «ce l'hai,
-migliorabile» deve avere **uno** di questi tre esiti espliciti:
+**A ogni tono** (T0-T3, con o senza il modo `confronta`), ogni scheda «ce l'hai» e «ce l'hai,
+migliorabile» deve avere **uno** di questi tre esiti espliciti. Cambia solo il linguaggio: in T0-T1 le
+parole sono semplici, la riga resta con esito, `Prova:` e `Perché:`. Il punto elenco può andare a capo:
+le righe di continuazione contano come la stessa voce.
 
 | Esito | Quando | Riga obbligatoria |
 |---|---|---|
@@ -103,8 +125,8 @@ perché in una riga. La stessa sezione va nella MAPPA.
 ## 3. Per i primi tre, tutti questi campi; per gli altri, la riga corta
 
 **Riga corta** (dal quarto in poi): titolo con il link alla scheda, la riga del perché in una frase,
-minuti, e «pacchetto» o «solo idea». Per ogni «ce l'hai, migliorabile» usa invece la matrice completa
-del punto 2: esito esplicito, `Prova:` e `Perché:`. `controlla_piano.py` la rifiuta se manca uno dei tre.
+minuti, e «pacchetto» o «solo idea». Per ogni «ce l'hai, migliorabile» (e «ce l'hai già») usa la matrice completa
+del punto 2: esito esplicito, `Prova:` e `Perché:`, a ogni tono. `controlla_piano.py` la rifiuta se manca uno dei tre.
 
 **Primi tre, campi completi:**
 
@@ -113,7 +135,7 @@ del punto 2: esito esplicito, `Prova:` e `Perché:`. `controlla_piano.py` la rif
   … **It means** … **You could** … **because** …»). È la stessa forma della MAPPA.
 - **Link alla scheda:** il link GitHub, mai un percorso sul disco (la copia del plugin sta in una
   cartella nascosta della cache che la persona non apre):
-  `[<titolo della scheda>](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalogo/<area>/<slug>.md)`.
+  `[<titolo della scheda>](https://github.com/fixerdigitale/second-brain-kit/blob/main/catalogo/<famiglia>/<slug>.md)`.
   In inglese `catalog/` e `titolo_en`. Il pezzo dopo `blob/main/` è il campo `scheda` (o
   `scheda_en`) dell'indice, così com'è.
   In T0 nel testo va il titolo della scheda; lo slug solo fra parentesi.
@@ -142,9 +164,15 @@ del punto 2: esito esplicito, `Prova:` e `Perché:`. `controlla_piano.py` la rif
    «Ce l'hai, migliorabile», «Ce l'hai già», «Da chiarire» (ogni scheda con la sua domanda già
    scritta: «dai file non si capisce: rispondi e la metto al posto giusto»), «Non adesso» (ogni
    scheda con il motivo in poche parole: «serve un computer sempre acceso», «livello avanzato: dopo
-   le basi», «hai detto che non ti serve»). In fondo il conteggio: «N schede in tutto: A adatte, B
-   migliorabili, C che hai già, D da chiarire, E non adesso». Le somme devono tornare al numero di
-   schede dell'indice.
+   le basi», «hai detto che non ti serve»). In fondo il conteggio, copiato **identico** dal modello (cambia solo il numero). Italiano:
+
+   `**In tutto <N> schede:** <A> adatte, <B> migliorabili, <C> che hai già, <D> da chiarire, <E> non adesso.`
+
+   Inglese:
+
+   `**<N> cards in all:** <A> fit, <B> could be better, <C> you already have, <D> to clarify, <E> not now.`
+
+   Le somme devono tornare al numero di schede dell'indice.
 5. Fai rileggere al sotto-agente `revisore` solo: domande «Da chiarire», righe del perché e matrice
    dei confronti. Non gli chiedere di riclassificare, riordinare o ricontare. Gli passi anche le cartelle autorizzate,
    **l'elenco dei file esclusi** (quelli segnalati da `cerca-segreti` e quelli che la persona ha
@@ -152,7 +180,11 @@ del punto 2: esito esplicito, `Prova:` e `Perché:`. `controlla_piano.py` la rif
    la sua ultima riga «File della persona aperti» (regola ferma 15 di `onboarding`). Correggi. Poi scrivi
    `second-brain/PIANO-UPGRADE.md`.
 6. Esegui `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/controlla_piano.py"
-   "<cartella>/second-brain/PIANO-UPGRADE.md"`. Se esce 1, correggi l'elenco degli errori e rilancialo;
+   "<cartella>/second-brain/PIANO-UPGRADE.md" --preparato "<cartella>/second-brain/.onboarding/piano-preparato.json"`.
+   Con `--preparato` controlla anche che ogni scheda stia nella sezione decisa dallo script e che i
+   primi tre coincidano; le sole schede che puoi spostare sono le «Da chiarire», dopo la risposta della
+   persona. Se un confronto dice «il tuo è migliore», la sezione «Dove il tuo setup è migliore» deve
+   esistere. Se esce 1, correggi l'elenco degli errori e rilancialo;
    non mostrare il piano finché non esce 0. Solo allora genera l'HTML con `pagina.py`.
 7. Stato: `piano.data`, `piano.file`, `piano.rimisura_dal` in una chiamata `stato.py imposta-molti`;
    `piano.passi` con `imposta` a parte (lista di
@@ -201,7 +233,8 @@ permesso di cambiare il file delle impostazioni: puoi dire sì, oppure no se pre
 - Link alle schede con percorsi sul disco, o frasi in prima persona dell'autore copiate dalla scheda.
 - Tagliare l'elenco: una scheda adatta che non compare nel PIANO, o somme che non tornano al numero
   di schede dell'indice.
-- Più di 2 dallo stesso gruppo fra i primi tre, o passi fuori dall'indice.
+- Più di 2 dallo stesso gruppo fra i primi tre (salvo che gli altri gruppi siano esauriti), meno di
+  `min(3, adatte)` voci, o passi fuori dall'indice.
 - Scaricare in chat l'elenco intero a chi è in T0-T1: in chat il primo passo e i numeri, il resto nel
   PIANO.
 - Saltare l'ordine (per esempio un agente prima del backup quando il backup manca).

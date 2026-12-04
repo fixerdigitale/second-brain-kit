@@ -118,6 +118,8 @@ volta sola:
   "schede": {
     "slug": {"esito": "si", "prova": "file:12, oppure conteggio"}
   },
+  "ha_server": {"esito": "no", "prova": "~/.ssh/config: 0 righe Host"},
+  "usa_git": {"esito": "no", "prova": "0 cartelle .git nella cartella di lavoro"},
   "capacita_avanzate": [
     {"capacita": "hook che blocca la cancellazione ricorsiva prima che parta",
      "prova": "settings.json: hook PreToolUse, script blocca-rm.sh",
@@ -131,6 +133,19 @@ Gli esiti ammessi sono `si`, `in parte`, `no`, `non so`:
 - `in parte`: la funzione c'è ma manca un caso importante, oppure è ferma da più di 90 giorni;
 - `no`: hai cercato i segni e non ci sono;
 - `non so`: i segni sono vuoti, la cartella non era autorizzata o la prova non basta.
+
+`ha_server` dice se la persona ha un server, senza fare domande: `si` con la prova se `~/.ssh/config`
+ha almeno una riga `Host` (solo Grep con `output_mode: count` sul pattern `^\s*Host\s`: il file non si
+apre con Read, contiene indirizzi e utenti), oppure se il `CLAUDE.md` o gli script nominano un VPS o
+un server, o ci sono script di deploy (`deploy.sh`, workflow di deploy); `no` se hai cercato e non c'è;
+`non so` se `~/.ssh` non era fra le cartelle autorizzate. Mai host, utenti o indirizzi nella prova: solo
+il conteggio e il nome del file. `prepara_piano.py` lo usa per le schede da server quando lo stato non
+dichiara già dove può girare la persona.
+
+`usa_git` dice se la persona usa git: `si` con il conteggio delle cartelle `.git` trovate (Glob, solo
+nomi) nella cartella di lavoro e nelle cartelle autorizzate, `no` se ne hai cercate e sono 0, `non so`
+se non hai potuto guardare. Con `no`, le schede che servono solo a chi usa git (commit senza chiavi,
+repository solo privati) vanno in «non adesso».
 
 Per ogni `si` e `in parte` la prova è obbligatoria: file, impostazione o conteggio. Rileggi anche le
 capacità avanzate trovate che non coincidono alla lettera con un segno. Metti ognuna in

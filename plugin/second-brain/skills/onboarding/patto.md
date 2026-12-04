@@ -204,7 +204,7 @@ gli stessi passi, ma non stampare il file in chat. L'elenco (è lo stesso dentro
 - Su un sistema metti solo le righe che lo riguardano (Mac: `~/Library/...`; Windows:
   `~/AppData/...`; Linux: `~/.config/...`, `~/.mozilla/...`). Le righe comuni vanno su tutti.
 - Dopo la scrittura, rileggi il file e controlla che sia JSON valido.
-- Come si toglie: si cancellano solo le righe aggiunte, oppure si rimette la copia datata.
+- Come si toglie: si cancellano solo le righe aggiunte, oppure si rimette la copia datata (la fa `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/stato.py" copia-datata "<file>"`).
 - Se Claude Code nega la scrittura (o il comando dello script), regole fisse qui sopra: ti fermi e
   lo dici. Le strade da proporre: rispondere sì alla finestra del permesso quando ricompare, oppure il
   comando `/permissions` dentro Claude Code. Non chiedere alla persona di aprire il file a mano con un

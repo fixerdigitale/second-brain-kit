@@ -100,6 +100,8 @@ file sono in sola lettura.
 | `stato.py` | legge e aggiorna `second-brain/.onboarding/stato.json` |
 | `pagina.py` | MAPPA e PIANO in una pagina HTML che si apre senza login |
 | `rimisura.py` | l'hook di avvio della rimisura |
+| `prepara_piano.py` | classifica le schede del catalogo per il piano (sezioni, ordine, primi tre, conteggi) dagli esiti di `studia`, senza affidarlo al modello |
+| `controlla_piano.py` | controlla `PIANO-UPGRADE.md`: ogni scheda una volta, link, confronti con prova e perché, conteggi; con `--preparato` anche che il piano segua `prepara_piano.py` |
 | `genera_indice_catalogo.py` | rigenera `catalogo-indice.json` dalle schede della repo (per chi mantiene il kit) |
 | `second-brain.sh` | crea i cassetti della memoria e il blocco del `CLAUDE.md` (missione `cassetti-memoria`) |
 
@@ -172,7 +174,8 @@ included, goes through Claude like any conversation: your Anthropic account's pr
 adds no other sends. One automatic step only: a start-up hook that offers the re-measure once, from
 day 14. Of the skills, only `onboarding` and `aiuto` switch on by themselves; the others have
 `disable-model-invocation: true` and are opened by the onboarding or by you with
-`/second-brain:<name>`. Scripts are Python 3, standard library only; without
+`/second-brain:<name>`. Scripts are Python 3, standard library only (`prepara_piano.py` sorts the
+catalogue cards into the plan, `controlla_piano.py` checks the finished plan); without
 Python the walk-through still works, with a few numbers marked "to be confirmed".
 
 **When you don't need it.** If you use Claude Code now and then for single tasks, a five-line

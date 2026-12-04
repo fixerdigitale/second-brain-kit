@@ -27,11 +27,16 @@ passa sempre --cartella con la cartella di lavoro confermata dalla persona):
   stato.py ora <chiave.sotto>          scrive l'ora di adesso (ISO, ora locale)
   stato.py minuti <chiave-inizio> <chiave-fine>   minuti fra due ore salvate
   stato.py copia-datata <file>          crea <file>.bak-AAAAMMGG-second-brain senza
-                                       sovrascrivere; se esiste aggiunge ora e numero
+                                       sovrascrivere; se esiste aggiunge -2, -3...
+                                       (un percorso relativo parte da --cartella)
   stato.py fase <n>                    passa alla fase n e la segna come iniziata
-  stato.py missione <id> <fatta|saltata|in-corso>
+  stato.py missione <id> <fatta|saltata|in-corso> [<slug>]
       <id> puo' essere lo slug della scheda o il nome della missione: la riga
       «Adesso» li riconosce tutti e due (campo «missione» dentro piano.passi).
+      Se <id> non e' uno slug del catalogo, passa lo slug come terzo argomento: si
+      salva nel campo «slug» della missione e prepara_piano.py lo usa per le saltate.
+  stato.py azzera-saltati              all'avvio della rimisura: svuota «saltati» e le
+                                       missioni «saltata» diventano «saltata-prima»
 
   stato.py --help | -h                 stampa questo aiuto (anche dopo un comando) e non
                                        legge ne' scrive niente.
@@ -201,36 +206,57 @@ def salva(p, dati):
     os.replace(tmp, p)
 
 
-def copia_datata(sorgente):
-    """Copia un file accanto all'originale, conservando i metadati e senza sovrascrivere."""
-    sorgente = os.path.abspath(os.path.expanduser(sorgente))
+def copia_datata(sorgente, cartella=None):
+    """Copia un file accanto all'originale, conservando i metadati e senza sovrascrivere.
+
+    Un percorso relativo si risolve su `cartella` (la --cartella dell'onboarding), non sulla
+    cartella corrente. Prima si apre il sorgente, poi si crea la destinazione: se il sorgente
+    non si legge non resta nessuna copia."""
+    sorgente = os.path.expanduser(sorgente)
+    if not os.path.isabs(sorgente) and cartella:
+        sorgente = os.path.join(os.path.expanduser(cartella), sorgente)
+    sorgente = os.path.abspath(sorgente)
     if not os.path.isfile(sorgente):
         raise ErroreUso("file non trovato: " + sorgente)
     giorno = dt.date.today().strftime("%Y%m%d")
     base = sorgente + ".bak-" + giorno + "-second-brain"
-    ora = dt.datetime.now().strftime("%H%M")
-    candidati = [base, base + "-" + ora]
-    candidati += [base + "-" + ora + "-" + str(n) for n in range(2, 1000)]
-    for destinazione in candidati:
-        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
-        if hasattr(os, "O_BINARY"):
-            flags |= os.O_BINARY
-        try:
-            fd = os.open(destinazione, flags, 0o600)
-        except FileExistsError:
-            continue
-        try:
-            with open(sorgente, "rb") as origine, os.fdopen(fd, "wb") as copia:
-                shutil.copyfileobj(origine, copia)
-            shutil.copystat(sorgente, destinazione)
-        except Exception:
+    candidati = [base] + [base + "-" + str(n) for n in range(2, 1000)]
+    try:
+        origine = open(sorgente, "rb")
+    except OSError as e:
+        raise ErroreUso("file non leggibile: %s (%s)" % (sorgente, e.strerror or e))
+    with origine:
+        for destinazione in candidati:
+            flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+            if hasattr(os, "O_BINARY"):
+                flags |= os.O_BINARY
             try:
-                os.unlink(destinazione)
-            except OSError:
-                pass
-            raise
-        return destinazione
+                fd = os.open(destinazione, flags, 0o600)
+            except FileExistsError:
+                continue
+            try:
+                copia = os.fdopen(fd, "wb")
+            except Exception:
+                os.close(fd)
+                _togli(destinazione)
+                raise
+            try:
+                with copia:
+                    shutil.copyfileobj(origine, copia)
+                shutil.copystat(sorgente, destinazione)
+            except Exception:
+                # il descrittore e' gia' chiuso dal "with": solo adesso si cancella la copia
+                _togli(destinazione)
+                raise
+            return destinazione
     raise ErroreUso("troppe copie datate esistenti per: " + sorgente)
+
+
+def _togli(percorso):
+    try:
+        os.unlink(percorso)
+    except OSError:
+        pass
 
 
 def valore(testo):
@@ -357,7 +383,7 @@ def _main(argv):
     cmd, resto = argv[0], argv[1:]
 
     if cmd == "copia-datata" and len(resto) == 1:
-        print("copia creata: " + copia_datata(resto[0]))
+        print("copia creata: " + copia_datata(resto[0], cartella))
         return 0
 
     if cmd == "crea":
@@ -483,8 +509,14 @@ def _main(argv):
         dati["fase"] = n
         salva(p, dati)
         print(riga_ripresa(dati))
-    elif cmd == "missione" and len(resto) == 2:
-        mid, st = resto
+    elif cmd == "azzera-saltati" and not resto:
+        dati["saltati"] = []
+        for m in dati.get("missioni", []):
+            if m.get("stato") == "saltata":
+                m["stato"] = "saltata-prima"
+        salva(p, dati)
+    elif cmd == "missione" and len(resto) in (2, 3):
+        mid, st = resto[0], resto[1]
         if st not in ("fatta", "saltata", "in-corso"):
             print("stato missione: fatta | saltata | in-corso", file=sys.stderr)
             return 2
@@ -492,9 +524,14 @@ def _main(argv):
         for m in missioni:
             if m.get("id") == mid:
                 m["stato"], m["data"] = st, dt.date.today().isoformat()
+                if len(resto) == 3:
+                    m["slug"] = resto[2]
                 break
         else:
-            missioni.append({"id": mid, "stato": st, "data": dt.date.today().isoformat()})
+            nuova = {"id": mid, "stato": st, "data": dt.date.today().isoformat()}
+            if len(resto) == 3:
+                nuova["slug"] = resto[2]
+            missioni.append(nuova)
         salva(p, dati)
     else:
         print(__doc__)

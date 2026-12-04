@@ -193,7 +193,7 @@ segreti, email, telefoni o token. È l'unica scrittura della skill.
 Non applicarlo da sola: lo fa la skill `installa` (missioni), oppure tu seguendo le stesse regole. Apri il `LEGGIMI.md` del pacchetto scelto (`pacchetti/<slug>/LEGGIMI.md`
 del catalogo, se la persona lo ha scaricato; altrimenti chiedi dove l'ha messo) e seguilo con lei:
 un passo per messaggio, mostra il file che cambierebbe, aspetta l'ok, poi fai la prova scritta nel
-LEGGIMI. Se il pacchetto tocca `settings.json` o `CLAUDE.md`, proponi prima una copia datata.
+LEGGIMI. Se il pacchetto tocca `settings.json` o `CLAUDE.md`, proponi prima una copia datata (`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/stato.py" copia-datata "<file>"`).
 
 ## Errori da evitare
 
