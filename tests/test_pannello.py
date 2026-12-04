@@ -18,7 +18,7 @@ def test_genera_le_cinque_risposte_e_scappa_html(tmp_path):
     (radice / "SALUTE.md").write_text("Tutto verde\n", encoding="utf-8")
     (radice / "SEMAFORO.md").write_text("Consumi: verde\n", encoding="utf-8")
     uscita = tmp_path / "pannello.html"
-    risultato = esegui(SCRIPT, "--cartella", radice, "--uscita", uscita)
+    risultato = esegui(SCRIPT, "--cartella", radice, "--uscita", uscita, "--salute", "", "--limiti", "")
     assert risultato.returncode == 0, risultato.stdout + risultato.stderr
     pagina = uscita.read_text(encoding="utf-8")
     for domanda in ("Cosa aspetta me?", "Cosa sta succedendo?", "Cosa è stato prodotto?", "Quanto costa?", "Chi può vedere cosa?"):
@@ -30,3 +30,45 @@ def test_genera_le_cinque_risposte_e_scappa_html(tmp_path):
 
 def test_cartella_mancante_esce_2(tmp_path):
     assert esegui(SCRIPT, "--cartella", tmp_path / "manca").returncode == 2
+
+
+def test_legge_i_file_veri_dei_pacchetti(tmp_path):
+    """brief/AAAA-MM-GG.md, ~/.controlli-salute/stato.json, ~/.claude/limiti-ultimi.json, DA-RIVEDERE.md."""
+    import json
+    radice = tmp_path / "vault"
+    (radice / "brief").mkdir(parents=True)
+    (radice / "brief" / "2026-12-03.md").write_text("Brief di ieri\n", encoding="utf-8")
+    (radice / "brief" / "2026-12-04.md").write_text("Brief di oggi: chiamare il fornitore\n", encoding="utf-8")
+    import os
+    os.utime(radice / "brief" / "2026-12-03.md", (1, 1))
+    (radice / "notte" / "2026-12-04").mkdir(parents=True)
+    (radice / "notte" / "2026-12-04" / "DA-RIVEDERE.md").write_text("- [ ] bozza notturna\n", encoding="utf-8")
+    (radice / ".git").mkdir()
+    (radice / ".git" / "TASK.md").write_text("non deve comparire\n", encoding="utf-8")
+    salute = tmp_path / "stato.json"
+    salute.write_text(json.dumps({"backup": {"ok": False, "dettaglio": "ultimo 9 giorni fa"},
+                                  "sito": {"ok": True, "dettaglio": "200"}}), encoding="utf-8")
+    limiti = tmp_path / "limiti.json"
+    limiti.write_text(json.dumps({"ts": 1700000000, "fonte": "statusline",
+                                  "five_hour": {"used_percentage": 12.4, "resets_at": None},
+                                  "seven_day": {"used_percentage": 61.0, "resets_at": None}}), encoding="utf-8")
+    uscita = tmp_path / "p.html"
+    r = esegui(SCRIPT, "--cartella", radice, "--uscita", uscita, "--salute", salute, "--limiti", limiti)
+    assert r.returncode == 0, r.stdout + r.stderr
+    pagina = uscita.read_text(encoding="utf-8")
+    assert "chiamare il fornitore" in pagina and "Brief di ieri" not in pagina
+    assert "bozza notturna" in pagina
+    assert "ROTTO backup: ultimo 9 giorni fa" in pagina and "1 da guardare" in pagina
+    assert "Settimana: 61% usato" in pagina and "Finestra di 5 ore: 12% usato" in pagina
+    assert "non deve comparire" not in pagina
+
+
+def test_file_di_stato_rotti_o_assenti_non_fermano(tmp_path):
+    radice = tmp_path / "vault"
+    radice.mkdir()
+    rotto = tmp_path / "rotto.json"
+    rotto.write_text("{non json", encoding="utf-8")
+    uscita = tmp_path / "p.html"
+    r = esegui(SCRIPT, "--cartella", radice, "--uscita", uscita, "--salute", rotto, "--limiti", tmp_path / "manca.json")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "Nessun file dei consumi trovato." in uscita.read_text(encoding="utf-8")
