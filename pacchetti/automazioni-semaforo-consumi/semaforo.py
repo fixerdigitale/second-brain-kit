@@ -62,7 +62,15 @@ def main():
     args = sys.argv[1:]
     tetto = None
     if "--tetto" in args:
-        tetto = float(args[args.index("--tetto") + 1])
+        posizione = args.index("--tetto")
+        if posizione + 1 >= len(args):
+            print("Dopo --tetto serve una percentuale.")
+            return 2
+        try:
+            tetto = float(args[posizione + 1])
+        except ValueError:
+            print("La percentuale dopo --tetto deve essere un numero.")
+            return 2
     d = leggi()
     if not d:
         print(f"Nessuna lettura in {FILE}: apri una sessione con la riga di stato attiva.")

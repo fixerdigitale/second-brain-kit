@@ -93,7 +93,7 @@ def main() -> int:
     p.add_argument("--titolo", default="lavoro")
     p.add_argument("--cartella", default=str(CARTELLA_PREDEFINITA), help="dove scrivere i risultati")
     p.add_argument("--cwd", default=os.getcwd(), help="cartella su cui lavora Claude (di solito il progetto o il vault)")
-    p.add_argument("--permessi", default="acceptEdits",
+    p.add_argument("--permessi", default="acceptEdits", choices=["default", "acceptEdits", "plan"],
                    help="modo permessi di Claude Code: default, acceptEdits, plan (vedi LEGGIMI)")
     p.add_argument("--max-minuti", type=int, default=60)
     p.add_argument("--stato", action="store_true", help="elenca i lavori in corso")

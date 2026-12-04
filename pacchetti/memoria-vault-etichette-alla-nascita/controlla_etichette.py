@@ -30,6 +30,9 @@ def main() -> int:
         print(__doc__)
         return 2
     radice = Path(sys.argv[1]).expanduser()
+    if not radice.is_dir():
+        print(f"Cartella del vault non trovata: {radice}")
+        return 2
     mancanti = 0
     totale = 0
     for nota in sorted(radice.rglob("*.md")):

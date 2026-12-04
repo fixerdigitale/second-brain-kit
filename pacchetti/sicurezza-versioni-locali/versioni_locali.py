@@ -84,6 +84,12 @@ def commit(nome, messaggio):
 
 def main() -> int:
     a = sys.argv[1:]
+    if a and a[0] in {"storia", "recupera"}:
+        richiesti = 3 if a[0] == "storia" else 5
+        if len(a) != richiesti or len(a) < 2 or a[1] not in CARTELLE:
+            print(__doc__)
+            print("Nome sconosciuto. Scegli fra: " + ", ".join(CARTELLE))
+            return 2
     if a and a[0] == "storia" and len(a) == 3:
         print(git(a[1], "log", "--format=%h  %ad  %s", "--date=format:%d/%m/%Y %H:%M", "--", a[2]).stdout
               or "Nessuna versione per questo file.")

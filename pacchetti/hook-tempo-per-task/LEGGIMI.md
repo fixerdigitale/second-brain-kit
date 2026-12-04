@@ -43,7 +43,7 @@ Claude non ci sono. Due sessioni in parallelo sulla stessa task non raddoppiano 
 
 ## Come si toglie
 
-Togli i tre blocchi da `settings.json`. Il registro è `~/.claude/registro-tempo.jsonl` (solo
+Togli i tre blocchi da `settings.json` e cancella `registro_tempo.py`. Il registro è `~/.claude/registro-tempo.jsonl` (solo
 orari, cartelle e nomi delle task, nessun testo) e le task attive sono in
 `~/.claude/task-attive.json`: cancellali se non ti servono.
 
@@ -51,4 +51,4 @@ orari, cartelle e nomi delle task, nessun testo) e le task attive sono in
 
 Three hooks (UserPromptSubmit, PostToolUse, Stop) that log time per task: write "#task name" in a message (or assign a task to a folder) and they record time, folder and task to a file. Pauses over 15 minutes don't count; two sessions on the same task don't double up. A command prints a summary by day and task.
 
-Install: copy `registro_tempo.py` into `~/.claude/hooks/` and the three blocks from `settings-esempio.json` into `~/.claude/settings.json`. Summary of the last 30 days: `python3 ~/.claude/hooks/registro_tempo.py riepilogo 30`. It only counts time with Claude active.
+Install: copy `registro_tempo.py` into `~/.claude/hooks/` and the three blocks from `settings-esempio.json` into `~/.claude/settings.json`. Summary of the last 30 days: `python3 ~/.claude/hooks/registro_tempo.py riepilogo 30`. It only counts time with Claude active. To uninstall, remove the three settings blocks and the script; the two data files can be deleted if no longer needed.
