@@ -11,3 +11,4 @@
 | `hook-domanda-breve` e `hook-stato-a-inizio-sessione` | Domanda inglese, richiesta di stato esclusa; elenco file e limite righe passati da argomento. | OK: instradamento e limite corretti; 2 test verdi. |
 | `sicurezza-segreti-file-unico` | Cartella temporanea con due chiavi finte e una sola ammessa; poi riga non valida. | OK: passa solo il nome ammesso, nessun valore stampato, riga rifiutata; 2 test verdi. |
 | `canali-task-sulla-fonte` | Installazione della skill in HOME temporanea, controllo delle due procedure, delle tre scelte e del sì; poi rimozione. | OK: procedura completa e cartella rimossa; 1 test verde. |
+| `skill-come-sta-il-sistema` | Installazione in HOME temporanea, controllo delle sei aree, di prova/data e di «non c'è»; poi rimozione. | OK: metodo completo, assente distinto dal rosso, cartella rimossa; 1 test verde. |

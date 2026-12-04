@@ -183,6 +183,7 @@ SEGNI = {
     "skill-suite-gstack-stitch": "cartelle di skill gstack e Stitch, o una suite simile con revisione piano, design, QA, codice e rilascio installata insieme",
     "skill-triage": "una skill o procedura di triage che assegna priorita' P0-P3 in base al costo di aspettare e dice cosa interrompe il lavoro in corso",
     "skill-web-research": "una skill di ricerca web che usa piu' fonti, cita ogni affermazione e separa le pagine non aperte o le incertezze",
+    "skill-come-sta-il-sistema": "una skill in sola lettura che riunisce gli esiti dei controlli installati con verde, giallo, rosso o non c'e, prova e data",
     "memoria-claude-md-a-sezioni": "CLAUDE.md con almeno 3 titoli ## (chi sono, come rispondere, dove stanno le cose, regole)",
     "memoria-indice-e-regole-doro": "MEMORY.md o indice.md che elenca le note, con un blocco di regole d'oro con un tetto",
     "memoria-feedback-why-how": "file di correzione con un perche' e un come si applica (Why / How to apply, Perche' / Come)",
