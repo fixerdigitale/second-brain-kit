@@ -322,11 +322,19 @@ Le voci sono divise per area, come le schede del catalogo. Le date sono quelle d
 
 ## Skill e strumenti presi da fuori
 
+### 12 skill di design in ogni brief
+- **Cosa prometteva.** Un controllo completo: ogni skill guardava un aspetto e la consegna diceva cosa aveva cambiato.
+- **Perché l'ho provato.** Le pagine fatte dall'AI ripetevano difetti di gerarchia, spazi e contrasto.
+- **Perché l'ho lasciato.** Le regole si contraddicono e l'agente fa la media. Il risultato diventa corretto ma poco creativo. I difetti gravi li ha visti una foto, non una skill.
+- **Cosa uso invece.** Prima scelgo un'idea. Poi uso poche skill legate alla fase. Alla fine provo la pagina a schermo e misuro il contrasto.
+- **Quando a te potrebbe servire.** Come checklist una tantum per studiare una pagina già fatta, se hai tempo per risolvere a mano le contraddizioni.
+- **Quando.** Dicembre 2026.
+
 ### Una skill di design «riassunta» che prende il meglio di quattro
 - **Cosa prometteva.** Meno testo da leggere per l'agente, regole di design concentrate in un file solo.
 - **Perché l'ho provato.** Volevo che gli agenti usassero davvero le skill, e l'idea era fonderne quattro in una mia.
 - **Perché l'ho lasciato.** Prova A/B su una landing vera: la versione riassunta è uscita piatta; la skill originale usata intera (script, guide, revisore separato) ha dato molto più carattere. Riassumere toglie proprio i dettagli che fanno la differenza.
-- **Cosa uso invece.** Le skill di design intere, nominate tutte nei brief, più un riferimento visivo.
+- **Cosa uso invece.** Un'idea prima dell'esecuzione, poi poche skill intere scelte per la fase e un controllo a schermo.
 - **Quando a te potrebbe servire.** Se il tuo agente ha poco contesto o fai pagine molto semplici, una versione corta può bastare: io la proverei contro l'originale prima di decidere.
 - **Quando.** Ottobre 2026.
 

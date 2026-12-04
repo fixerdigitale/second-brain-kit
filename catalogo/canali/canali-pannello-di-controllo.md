@@ -5,7 +5,7 @@ area: canali
 dove_gira: server
 livello: avanzato
 costo: "Per il mio: settimane di lavoro, sul server che pago comunque. Per una versione su file: un'ora."
-pacchetto: "nessuno: solo idea"
+pacchetto: "pacchetti/canali-pannello-di-controllo/"
 stato: versione per PC del mio
 ---
 
@@ -21,4 +21,4 @@ stato: versione per PC del mio
 
 **Quando non ti serve.** Se lavori da solo o con pochi progetti: una board che già usi, più il vault, bastano. Costruire e tenere sicuro un pannello è un lavoro vero, non un gadget.
 
-**Come prenderlo.** Non partire dal pannello. Scrivi le cinque domande e fai un file `STATO.md` che Claude aggiorna a fine giornata: da fare, in attesa di me, prodotto oggi, costi. Quando quel file ti sta stretto, passa a una board. Le parti già descritte: [board delle task](canali-board-task.md), [approvazioni](canali-pannello-approvazioni.md), [catalogo di tutto](canali-catalogo-elementi.md), [report come pagine](canali-report-pagine.md).
+**Come prenderlo.** Non serve copiare il mio software. `pannello.py` legge i file locali che hai già e genera una sola pagina HTML da aprire con un doppio clic. Le parti restano separate: [board delle task](canali-board-task.md), [approvazioni](canali-pannello-approvazioni.md), [catalogo di tutto](canali-catalogo-elementi.md), [report come pagine](canali-report-pagine.md). Istruzioni: [LEGGIMI del pacchetto](../../pacchetti/canali-pannello-di-controllo/LEGGIMI.md).

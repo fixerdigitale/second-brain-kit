@@ -24,3 +24,5 @@ stato: versione per PC del mio
 **Come prenderlo.** Copia `raccogli_chat.py` in `~/.claude/strumenti/` e `fatti-del-giorno/` in `~/.claude/skills/fatti-del-giorno/`, scrivi l'elenco `chat-di-lavoro.txt`, esporta le chat dal telefono e lancia lo script come nel LEGGIMI. Poi in Claude Code: «fatti del giorno».
 
 Istruzioni passo per passo: [LEGGIMI del pacchetto](../../pacchetti/memoria-fatti-da-chat-e-vocali/LEGGIMI.md).
+
+Per trascrivere i vocali senza servizi a consumo uso il pacchetto [trascrizioni locali](../ricerca/ricerca-trascrizioni-locali.md).

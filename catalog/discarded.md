@@ -322,11 +322,19 @@ The entries are grouped by area, like the catalog cards. The dates are when I ma
 
 ## Skills and tools from outside
 
+### 12 design skills in every brief
+- **What it promised.** Complete coverage: each skill looked at one aspect and the delivery said what it changed.
+- **Why I tried it.** AI-built pages kept repeating hierarchy, spacing and contrast flaws.
+- **Why I let it go.** The rules contradict one another and the agent averages them. The result becomes correct but uncreative. A screenshot caught the serious defects, not a skill.
+- **What I use instead.** I choose an idea first. Then I use a few skills tied to the phase. Finally I test the page on screen and measure contrast.
+- **When it might suit you.** As a one-off checklist for studying an existing page, if you have time to resolve contradictions by hand.
+- **When.** December 2026.
+
 ### A "condensed" design skill taking the best of four
 - **What it promised.** Less text for the agent to read, design rules concentrated in a single file.
 - **Why I tried it.** I wanted the agents to really use the skills, and the idea was to merge four into one of my own.
 - **Why I let it go.** A/B test on a real landing page: the condensed version came out flat; the original skill used in full (scripts, guides, separate reviewer) gave it a lot more character. Condensing strips out exactly the details that make the difference.
-- **What I use instead.** The design skills in full, all named in the briefs, plus a visual reference.
+- **What I use instead.** An idea before execution, then a few full skills chosen for the phase and an on-screen check.
 - **When it might suit you.** If your agent has little context or you make very simple pages, a short version may be enough: I'd test it against the original before deciding.
 - **When.** October 2026.
 

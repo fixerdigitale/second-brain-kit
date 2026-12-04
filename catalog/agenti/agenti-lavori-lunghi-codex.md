@@ -13,7 +13,7 @@ status: "PC version of mine"
 
 **The problem.** I pay for two subscriptions, Claude and ChatGPT, but I was only using Claude. Pages and long scripts ate the quota I needed for deciding and reviewing.
 
-**How I solved it.** I hand long jobs (pages, components, graphics, long code, integrations) to Codex with the ChatGPT subscription. Claude writes the brief to a file, launches Codex from the command line, then checks the delivery as it does with any agent. On my side two agents on the server do this with the GPT model, and a hook checks that every launch really uses the right model (card [command guard](../automazioni/hook-guardia-comandi.md)). For the PC I wrote the simple version with `codex exec`.
+**How I solved it.** Beyond about 15 minutes, or when a job touches several files, I try ChatGPT through Codex first. Claude chooses the route, writes the difficult parts and prepares a verifiable brief. Codex executes. Claude reads the files, tests the result and accepts delivery only after a checklist. Every correction round starts in a fresh Codex session with only the defects to fix. Before saying “done” I also check the plan: ChatGPT login status before launch and the session file's `plan_type` field after. That field is not a stable public interface; if it is missing, I write “plan not verified” instead of assuming no API spend occurred.
 
 **Why this way.** Using both subscriptions lets me get more work done without spending more. I find Claude more useful for deciding and checking; the long, repetitive work can be done by the other one. Control stays with Claude, so quality doesn't depend only on the model doing the work.
 
@@ -21,4 +21,4 @@ status: "PC version of mine"
 
 **When you DON'T need it.** If you don't have ChatGPT: buying it just for this only makes sense if you often hit Claude's limit. It isn't worth it for short jobs, where brief and check cost more than the work. And don't use it on client data you promised to keep with a single provider.
 
-**How to get it.** Install Codex CLI (`npm install -g @openai/codex`), run `codex login` with your ChatGPT account and copy the skill into `~/.claude/skills/lavoro-lungo-codex/`. Step-by-step instructions: [package guide](../../pacchetti/agenti-lavori-lunghi-codex/LEGGIMI.md).
+**How to get it.** Install Codex CLI (`npm install -g @openai/codex`), run `codex login` with your ChatGPT account and copy the skill into `~/.claude/skills/lavoro-lungo-codex/`. The checklist and plan check are in the [package guide](../../pacchetti/agenti-lavori-lunghi-codex/LEGGIMI.md).

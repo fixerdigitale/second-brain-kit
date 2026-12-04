@@ -5,7 +5,7 @@ area: canali
 dove_gira: PC
 livello: medio
 costo: "0 € in più. Circa 30 minuti per la scaletta, poi la grafica."
-pacchetto: "nessuno: solo idea"
+pacchetto: "pacchetti/canali-deck-scaletta-prima/"
 stato: lo uso
 ---
 
@@ -21,4 +21,4 @@ stato: lo uso
 
 **Quando non ti serve.** Per una slide singola o un deck da cinque minuti, vai diretto. E per una formazione a due, a volte una traccia di domande funziona meglio delle slide.
 
-**Come prenderlo.** Scrivi i sei passi in una skill o in CLAUDE.md e aggiungi la regola «niente grafica prima del mio sì sulla scaletta». Chiedi la bozza in PDF, non in chat. Nel brief per la grafica, incolla le fonti e il percorso della guida di stile.
+**Come prenderlo.** Copia `deck-scaletta/` nelle skill di Claude e i due modelli nella tua cartella di lavoro. La skill ferma il lavoro prima della grafica finché non approvi il ghost deck. Istruzioni passo passo: [LEGGIMI del pacchetto](../../pacchetti/canali-deck-scaletta-prima/LEGGIMI.md).

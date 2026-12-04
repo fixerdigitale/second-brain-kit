@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deck</title>
+  <style>
+    :root { color-scheme: dark; --sfondo:#111827; --testo:#f9fafb; --secondario:#cbd5e1; --accento:#60a5fa; }
+    * { box-sizing: border-box; }
+    html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#020617; font-family:Arial, Helvetica, sans-serif; }
+    .deck { position:relative; width:100vw; height:100vh; }
+    .slide { display:none; position:absolute; inset:0; margin:auto; width:min(100vw, calc(100vh * 16 / 9)); height:min(100vh, calc(100vw * 9 / 16)); padding:7%; background:var(--sfondo); color:var(--testo); aspect-ratio:16/9; }
+    .slide.attiva { display:flex; flex-direction:column; justify-content:center; }
+    h1 { max-width:15ch; margin:0 0 .45em; font-size:clamp(42px, 5.5vw, 106px); line-height:.98; letter-spacing:-.04em; }
+    p { max-width:32ch; margin:0; color:var(--secondario); font-size:clamp(22px, 2.2vw, 42px); line-height:1.35; }
+    .numero { position:absolute; right:4%; bottom:4%; color:var(--accento); font-size:clamp(16px, 1.2vw, 24px); }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-live="polite">
+    <section class="slide attiva"><h1>Una tesi chiara apre il deck</h1><p>Una sola idea. Il testo arriva dalle fonti approvate.</p><span class="numero">1</span></section>
+    <section class="slide"><h1>Ogni slide dimostra il suo titolo</h1><p>Sostituisci questa slide e duplicala quando serve.</p><span class="numero">2</span></section>
+  </main>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')]; let indice = 0;
+    function mostra(n) { indice = Math.max(0, Math.min(slides.length - 1, n)); slides.forEach((s, i) => s.classList.toggle('attiva', i === indice)); }
+    addEventListener('keydown', e => { if (['ArrowRight','PageDown',' '].includes(e.key)) mostra(indice + 1); if (['ArrowLeft','PageUp'].includes(e.key)) mostra(indice - 1); });
+    addEventListener('click', () => mostra(indice + 1));
+  </script>
+</body>
+</html>

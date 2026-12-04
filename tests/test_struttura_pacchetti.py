@@ -1,4 +1,4 @@
-"""Contratto pubblico dei pacchetti: 64 LEGGIMI, JSON e frontmatter installabili."""
+"""Contratto pubblico dei pacchetti: LEGGIMI, JSON e frontmatter installabili."""
 import json
 import re
 
@@ -9,8 +9,11 @@ from conftest import PACCHETTI
 PACCHETTI_NOMI = sorted(p.name for p in PACCHETTI.iterdir() if p.is_dir())
 
 
-def test_ci_sono_esattamente_64_pacchetti():
-    assert len(PACCHETTI_NOMI) == 64
+def test_ogni_cartella_di_pacchetti_ha_la_sua_scheda_e_viceversa():
+    indice = json.loads((PACCHETTI.parent / "plugin" / "second-brain" / "catalogo-indice.json").read_text(encoding="utf-8"))
+    schede = indice["schede"] if isinstance(indice, dict) else indice
+    dalle_schede = sorted({re.sub(r"^pacchetti/|/.*$", "", s["pacchetto"]) for s in schede if s.get("pacchetto")})
+    assert dalle_schede == PACCHETTI_NOMI
 
 
 @pytest.mark.parametrize("nome", PACCHETTI_NOMI)

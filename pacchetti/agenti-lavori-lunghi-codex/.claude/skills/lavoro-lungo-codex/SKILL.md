@@ -1,20 +1,45 @@
 ---
 name: lavoro-lungo-codex
-description: Passa un lavoro lungo (più di ~15 minuti o molti file: pagine, script grossi, integrazioni) a Codex con l'abbonamento ChatGPT, invece di consumare la quota di Claude. Claude scrive il brief e controlla la consegna. Usala quando lo smistamento indica un lavoro lungo e Codex è installato.
+description: Passa a Codex i lavori oltre circa 15 minuti o su più file. Claude decide, scrive le parti difficili e controlla; ogni correzione usa una sessione nuova.
 ---
 
 # Lavoro lungo su Codex
 
-Claude decide e controlla; Codex esegue il lavoro lungo con l'abbonamento ChatGPT.
+## Quando usarla
 
-1. Controlla che Codex ci sia: `codex --version`. Se manca, fai il lavoro qui o col sotto-agente `costruttore`, e dillo.
-2. Scrivi il brief in un file `BRIEF-<lavoro>-<data>.md` nella cartella del progetto: obiettivo, file da toccare e da non toccare, vincoli, criteri di «fatto quando», «a fine lavoro scrivi CONSEGNA.md con i file toccati e cosa hai verificato».
-3. Lancia, dalla cartella del progetto:
-   ```
-   codex exec --sandbox workspace-write -C <tuo-progetto> -o <tuo-progetto>/.esito-codex.txt "Leggi BRIEF-<lavoro>-<data>.md e fai il lavoro. Lavora solo dentro questa cartella."
-   ```
-   Per lavori lunghi lancialo in background e aspetta la fine del processo.
-4. Controlla: leggi `CONSEGNA.md` e i file toccati (`git diff` se è un repo), spunta ogni criterio, guarda il risultato a schermo se è una pagina. Un'uscita senza errori non prova che il lavoro sia giusto.
-5. Difetti: un nuovo `codex exec` con la sola lista dei difetti. Massimo 2 giri, poi riferisci alla persona.
+Se il lavoro richiede oltre circa 15 minuti o tocca più file, prova prima Codex con l'abbonamento ChatGPT. Per un lavoro breve, il brief e il controllo possono costare più dell'esecuzione.
 
-Non passare a Codex dati di clienti o file con credenziali senza dirlo alla persona: escono dall'abbonamento Claude.
+Claude resta responsabile di decisioni, parti difficili e revisione. Codex esegue ciò che il brief ha già reso chiaro.
+
+## Prima del lancio
+
+1. Esegui `codex --version` e `codex login status`.
+2. Lo stato deve indicare un accesso con ChatGPT. Se non è chiaro, fermati o dichiara che il piano non è verificato.
+3. Scrivi `BRIEF-<lavoro>-<data>-g1.md`: obiettivo, file consentiti e vietati, vincoli, criteri verificabili, test e formato della consegna.
+4. Tieni fuori credenziali e dati che non possono passare a un altro fornitore.
+
+## Lancio
+
+Nella cartella del progetto:
+
+```
+codex exec --sandbox workspace-write -C <progetto> -o <progetto>/.esito-codex-g1.txt "Leggi BRIEF-<lavoro>-<data>-g1.md. Lavora solo qui. Alla fine scrivi CONSEGNA-g1.md."
+```
+
+Non usare `resume`. Ogni giro di correzioni è un nuovo `codex exec`, con un nuovo brief `g2`, `g3` e una nuova consegna. Il brief del giro successivo contiene solo difetti osservati e parti da non cambiare.
+
+## Controllo obbligatorio
+
+- [ ] Leggi consegna e file toccati.
+- [ ] Leggi il diff, non solo il riassunto.
+- [ ] Spunta ogni criterio con una prova concreta.
+- [ ] Esegui test e comandi dichiarati.
+- [ ] Guarda a schermo pagine, immagini o uscite visive.
+- [ ] Controlla che non siano entrati file o dati inattesi.
+- [ ] Cerca nel `rollout-*.jsonl` più recente della cartella `sessions` il solo campo `plan_type`.
+- [ ] Se `plan_type` manca o non è riconosciuto, scrivi «piano non verificato».
+- [ ] Scrivi cosa resta incompleto o non verificabile.
+
+Il campo `plan_type` è un controllo osservato, non un'interfaccia pubblica garantita. Non aprire o stampare l'intera sessione per fare questo controllo.
+
+Accetta il lavoro solo dopo la checklist. Un'uscita senza errori non dimostra che il risultato sia giusto.

@@ -10,7 +10,7 @@ Tutto quello che uso, come opzione. Ogni scheda racconta il problema che avevo, 
 
 **Come leggere le colonne.** *Dove gira*: PC, PC acceso (serve il computer acceso a quell'ora) o server (lo uso così io, sul PC va adattato). *Livello*: base, medio, avanzato. *Stato*: «la uso» vuol dire che la uso così; «versione per PC» vuol dire che io la uso in un'altra forma (di solito sul server) e la scheda racconta come la adatterei a un PC; «proposta» vuol dire che non la uso così, è un'idea che metto a disposizione. *Pacchetto*: i file pronti da copiare, quando ci sono; «solo scheda» vuol dire che racconto come lo faccio, senza file.
 
-In tutto **103 schede** in 8 aree: 56 «la uso», 43 «versione per PC», 4 «proposta».
+In tutto **107 schede** in 8 aree: 60 «la uso», 43 «versione per PC», 4 «proposta».
 
 Quello che ho provato e lasciato sta in [scartati.md](scartati.md).
 
@@ -27,7 +27,7 @@ Quello che ho provato e lasciato sta in [scartati.md](scartati.md).
 
 ## Memoria
 
-Dove tengo fatti, correzioni e lavoro aperto. 13 schede.
+Dove tengo fatti, correzioni e lavoro aperto. 14 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
@@ -37,6 +37,7 @@ Dove tengo fatti, correzioni e lavoro aperto. 13 schede.
 | Memoria a file, indice compatto e Regole d'oro | PC | base | la uso | [scheda](memoria/memoria-indice-e-regole-doro.md) · [pacchetto](../pacchetti/memoria-indice-e-regole-doro/LEGGIMI.md) |
 | Un CLAUDE.md a sezioni fisse | PC | base | la uso | [scheda](memoria/memoria-claude-md-a-sezioni.md) · [pacchetto](../pacchetti/memoria-claude-md-a-sezioni/LEGGIMI.md) |
 | Fatti da chat e vocali verso il vault | PC | medio | versione per PC | [scheda](memoria/memoria-fatti-da-chat-e-vocali.md) · [pacchetto](../pacchetti/memoria-fatti-da-chat-e-vocali/LEGGIMI.md) |
+| Il brain della squadra resta all'azienda, non a una persona | PC + un posto condiviso | medio | la uso | [scheda](memoria/memoria-brain-di-squadra.md) · [pacchetto](../pacchetti/memoria-brain-di-squadra/LEGGIMI.md) |
 | La memoria a livelli: cosa è sempre letto, cosa si cerca, cosa si archivia | PC | medio | la uso | [scheda](memoria/memoria-a-livelli.md) · solo scheda |
 | La memoria vecchia non vince in silenzio sulle regole nuove | PC acceso | medio | versione per PC | [scheda](memoria/memoria-contraddizioni-notturne.md) · [pacchetto](../pacchetti/memoria-contraddizioni-notturne/LEGGIMI.md) |
 | Raccolta delle richieste fatte nelle altre sessioni | PC acceso | medio | versione per PC | [scheda](memoria/memoria-raccolta-sessioni.md) · [pacchetto](../pacchetti/memoria-raccolta-sessioni/LEGGIMI.md) |
@@ -47,12 +48,13 @@ Dove tengo fatti, correzioni e lavoro aperto. 13 schede.
 
 ## Ricerca
 
-Come ritrovo le cose. 7 schede.
+Come ritrovo le cose. 8 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
 | Archivio delle soluzioni | PC | base | la uso | [scheda](ricerca/ricerca-archivio-soluzioni.md) · [pacchetto](../pacchetti/ricerca-archivio-soluzioni/LEGGIMI.md) |
 | Inventario di cosa c'è davvero | PC | base | versione per PC | [scheda](ricerca/ricerca-inventario-notturno.md) · [pacchetto](../pacchetti/ricerca-inventario-notturno/LEGGIMI.md) |
+| Trascrizioni locali: audio e video restano sul PC | PC | base | la uso | [scheda](ricerca/ricerca-trascrizioni-locali.md) · [pacchetto](../pacchetti/ricerca-trascrizioni-locali/LEGGIMI.md) |
 | Alternativa: Basic Memory, memoria che Claude scrive e rilegge | PC | medio | proposta | [scheda](ricerca/ricerca-basic-memory.md) · solo scheda |
 | Call trascritte: ricercabili e senza impegni persi | PC | medio | versione per PC | [scheda](ricerca/ricerca-call-trascritte.md) · [pacchetto](../pacchetti/ricerca-call-trascritte/LEGGIMI.md) |
 | Ricerca per significato sul PC con QMD | PC | medio | proposta | [scheda](ricerca/ricerca-qmd-sul-pc.md) · [pacchetto](../pacchetti/ricerca-qmd-sul-pc/LEGGIMI.md) |
@@ -119,12 +121,12 @@ Da dove arrivano le richieste e dove vanno i risultati. 16 schede.
 | Ogni lavoro è una task: stima, tempo vero, chi ci lavora adesso | PC | base | versione per PC | [scheda](canali/canali-board-task.md) · [pacchetto](../pacchetti/canali-board-task/LEGGIMI.md) |
 | Prima di riportare una task, torno alla sua fonte | PC | base | la uso | [scheda](canali/canali-task-sulla-fonte.md) · [pacchetto](../pacchetti/canali-task-sulla-fonte/LEGGIMI.md) |
 | Un catalogo di tutto quello che produco | PC | base | versione per PC | [scheda](canali/canali-catalogo-elementi.md) · [pacchetto](../pacchetti/canali-catalogo-elementi/LEGGIMI.md) |
-| Deck e slide: prima la scaletta approvata, poi la grafica | PC | medio | la uso | [scheda](canali/canali-deck-scaletta-prima.md) · solo scheda |
+| Deck e slide: prima la scaletta approvata, poi la grafica | PC | medio | la uso | [scheda](canali/canali-deck-scaletta-prima.md) · [pacchetto](../pacchetti/canali-deck-scaletta-prima/LEGGIMI.md) |
 | Demo e prototipi: un posto privato, la copia pubblica solo se decido io | server | medio | versione per PC | [scheda](canali/canali-demo-private.md) · solo scheda |
 | Il lavoro della notte, da rivedere al mattino | PC acceso | medio | versione per PC | [scheda](canali/canali-lavoro-notte.md) · [pacchetto](../pacchetti/canali-lavoro-notte/LEGGIMI.md) |
 | Lavori lunghi in background, con avviso alla fine | PC acceso | medio | versione per PC | [scheda](canali/canali-lavori-in-background.md) · [pacchetto](../pacchetti/canali-lavori-in-background/LEGGIMI.md) |
 | Le richieste di ok in un posto solo | PC | medio | versione per PC | [scheda](canali/canali-pannello-approvazioni.md) · [pacchetto](../pacchetti/canali-pannello-approvazioni/LEGGIMI.md) |
-| Il mio pannello di controllo: cinque domande, un posto solo | server | avanzato | versione per PC | [scheda](canali/canali-pannello-di-controllo.md) · solo scheda |
+| Il mio pannello di controllo: cinque domande, un posto solo | server | avanzato | versione per PC | [scheda](canali/canali-pannello-di-controllo.md) · [pacchetto](../pacchetti/canali-pannello-di-controllo/LEGGIMI.md) |
 | Il mio sistema dentro claude.ai, dal telefono | server | avanzato | la uso | [scheda](canali/canali-connettore-telefono.md) · solo scheda |
 | La mia giornata con l'AI | server | avanzato | la uso | [scheda](canali/canali-giornata-con-ai.md) · solo scheda |
 | Slack e WhatsApp a eventi, non a orario | server | avanzato | la uso | [scheda](canali/canali-slack-tempo-reale.md) · solo scheda |
@@ -132,7 +134,7 @@ Da dove arrivano le richieste e dove vanno i risultati. 16 schede.
 
 ## Skill
 
-Metodo e mestiere. 21 schede.
+Metodo e mestiere. 23 schede.
 
 | Titolo | Dove gira | Livello | Stato | Link |
 |---|---|---|---|---|
@@ -144,14 +146,16 @@ Metodo e mestiere. 21 schede.
 | Risposte corte e ordinate (caveman + i-have-adhd in italiano) | PC | base | la uso | [scheda](skill/skill-stile-risposte.md) · [pacchetto](../pacchetti/skill-stile-risposte/LEGGIMI.md) |
 | Triage: cosa faccio prima quando è tutto urgente | PC | base | la uso | [scheda](skill/skill-triage.md) · solo scheda |
 | Un Claude che non mi dà ragione per forza | PC | base | la uso | [scheda](skill/skill-contro-parere.md) · [pacchetto](../pacchetti/skill-contro-parere/LEGGIMI.md) |
+| Una pipeline corta per il copy: prove prima, stile dopo | PC | base | la uso | [scheda](skill/skill-pipeline-copy.md) · [pacchetto](../pacchetti/skill-pipeline-copy/LEGGIMI.md) |
 | Animazioni che si sentono giuste | PC | medio | la uso | [scheda](skill/skill-animazioni.md) · solo scheda |
 | Da un libro a una skill | PC | medio | la uso | [scheda](skill/skill-book-to-skill.md) · solo scheda |
 | Immagini, video e voce: cosa uso e quanto costa | PC | medio | versione per PC | [scheda](skill/skill-media.md) · [pacchetto](../pacchetti/skill-media/LEGGIMI.md) |
-| Le 12 skill di design e il brief che le nomina tutte | PC | medio | la uso | [scheda](skill/skill-design-dodici.md) · [pacchetto](../pacchetti/skill-design-dodici/LEGGIMI.md) |
+| Metodo design: prima l'idea, poi poche skill per fase | PC | medio | la uso | [scheda](skill/skill-metodo-design.md) · [pacchetto](../pacchetti/skill-metodo-design/LEGGIMI.md) |
 | Pipeline di lavoro: le correzioni non si perdono più | PC | medio | la uso | [scheda](skill/skill-pipeline-di-lavoro.md) · [pacchetto](../pacchetti/skill-pipeline-di-lavoro/LEGGIMI.md) |
 | Prova della pagina come la usa un utente vero | PC | medio | la uso | [scheda](skill/skill-qa-percorso-utente.md) · [pacchetto](../pacchetti/skill-qa-percorso-utente/LEGGIMI.md) |
 | Roadmap: chi, quando, a che punto siamo | PC | medio | la uso | [scheda](skill/skill-roadmap-lavoro.md) · [pacchetto](../pacchetti/skill-roadmap-lavoro/LEGGIMI.md) |
 | Valutare uno strumento prima di installarlo | PC | medio | la uso | [scheda](skill/skill-cerca-strumento.md) · [pacchetto](../pacchetti/skill-cerca-strumento/LEGGIMI.md) |
+| Video dal copione: regia, tempi e controlli prima del render | PC | medio | la uso | [scheda](skill/skill-video-dal-copione.md) · [pacchetto](../pacchetti/skill-video-dal-copione/LEGGIMI.md) |
 | Arena: tante versioni di Claude in gara sullo stesso compito | PC | avanzato | la uso | [scheda](skill/skill-arena.md) · solo scheda |
 | Controlli di sicurezza su codice e siti | PC | avanzato | la uso | [scheda](skill/skill-sicurezza-codice.md) · solo scheda |
 | Pagine legali scritte su quello che il sito fa davvero | PC | avanzato | la uso | [scheda](skill/skill-pagine-legali.md) · [pacchetto](../pacchetti/skill-pagine-legali/LEGGIMI.md) |
