@@ -11,6 +11,8 @@ al tuo account ChatGPT. Niente API a consumo: usa la quota del piano che paghi g
 **Cosa serve.** Python 3 e il Codex CLI (https://github.com/openai/codex) con `codex login` fatto con
 l'account ChatGPT. Verifica sul tuo piano che la generazione di immagini dal Codex sia inclusa.
 
+**Dove si copia.** `immagine.py` dove vuoi, per esempio in `~/.claude/strumenti/`.
+
 **Come si usa.**
 
     python3 immagine.py "copertina per un articolo sul lavoro da remoto, toni caldi, niente testo" -o copertina.png
