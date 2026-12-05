@@ -71,13 +71,15 @@ Le skill `liaison`, `very-long-text-summarization`, `meeting-notes-to-action`, `
 5. Crea `USER.md` da `USER.esempio.md`, sostituendo i segnaposto. Non pubblicarlo.
 6. Valida il JSON e riavvia OpenClaw secondo la documentazione della tua versione.
 
+Alcuni `AGENTS.md` hanno parti in inglese (heartbeat, chat di gruppo, memoria): sono il testo predefinito che OpenClaw crea con ogni agente, lasciato com'è.
+
 I `tools.deny` sono una base prudente, non una garanzia di isolamento. Prima di aprire un agente a collaboratori, prova davvero i permessi con un account senza privilegi.
 
 ### Claude Code
 
 1. Copia i file di `claude-code/agents/` in `.claude/agents/` del progetto oppure in `~/.claude/agents/`.
 2. Copia le skill originali in `~/.claude/skills/` e i pacchetti del kit indicati sotto.
-3. Chiedi all'agente principale di affidare il lavoro al ruolo giusto e di usare un revisore diverso dall'autore.
+3. Nella sessione principale chiedi di affidare il lavoro al ruolo giusto e di usare un revisore diverso dall'autore. In Claude Code un sotto-agente non può lanciarne altri: la delega la fa sempre la sessione principale, quindi `assistente-principale` e `pm` qui preparano brief e piani, non smistano da soli.
 
 Claude Code esegue questi ruoli come sotto-agenti sul PC: quando la sessione finisce non resta un servizio acceso.
 
@@ -89,7 +91,7 @@ Esistono anche skill dell'autore legate a clienti e sistemi privati: non sono in
 
 ## Come si prova
 
-Dal root della repo:
+Dalla cartella principale della repo (se non hai pytest: `python3 -m pip install pytest`):
 
 ```bash
 python3 -m pytest -q pacchetti/agenti-squadra-per-ruolo/tests
