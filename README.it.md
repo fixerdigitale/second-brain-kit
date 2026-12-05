@@ -5,7 +5,7 @@
 **Claude Code si dimentica tutto fra una sessione e l'altra. Ecco cosa ho tenuto, le 46 cose che ho scartato e un onboarding guidato che prima guarda il tuo sistema e poi ti aiuta a migliorarlo.**
 
 [![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-informational)](LICENSE)
-[![Versione](https://img.shields.io/badge/versione-3.0.0-informational)](CHANGELOG.md)
+[![Versione](https://img.shields.io/badge/versione-3.1.0-informational)](CHANGELOG.md)
 [![Plugin per Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-informational)](docs/INSTALLA.md)
 [![Lingua](https://img.shields.io/badge/lingua-italiano%20%7C%20English-informational)](README.md)
 
@@ -95,6 +95,20 @@ Confronta il mio setup di Claude Code con il catalogo del Second Brain Kit (http
 Ho questo problema con Claude Code: <scrivilo in una riga>. C'è una scheda del Second Brain Kit che lo risolve? Dimmi anche quando non mi serve.
 ```
 
+**Voglio la mia prima pipeline** (un lavoro che rifaccio spesso, scritto una volta per tutte)
+```text
+/second-brain:crea-pipeline
+```
+Senza plugin:
+```text
+Leggi la guida alle pipeline del Second Brain Kit (https://github.com/fixerdigitale/second-brain-kit/blob/main/pacchetti/skill-pipeline-di-lavoro/GUIDA.md) e aiutami a trasformare in pipeline un lavoro che rifaccio spesso: <quale>. Fammi le domande tre per volta, con la tua proposta, e mostrami la skill intera prima di scriverla.
+```
+
+**Voglio un server e una squadra di agenti**
+```text
+Leggi la guida server e OpenClaw del Second Brain Kit (https://github.com/fixerdigitale/second-brain-kit/blob/main/docs/SERVER-E-OPENCLAW.md) e il pacchetto agenti-squadra-per-ruolo. Fammi tre domande su cosa voglio far girare, poi dimmi se mi basta il PC o mi serve un server, quale, e da quale agente partire.
+```
+
 **Voglio un pacchetto preciso**
 ```text
 Installa il pacchetto <nome> del Second Brain Kit. Prima dimmi cosa fa, quali file tocca e come si toglie; poi un passo alla volta, con la prova scritta nel suo LEGGIMI.
@@ -156,6 +170,7 @@ Se hai già un sistema tuo, queste sono le cose che avrei voluto leggere prima. 
 
 Come usano questi pezzi insieme, dal brief del mattino al lavoro della notte: [La mia giornata con l'AI](catalogo/canali/canali-giornata-con-ai.md).
 Molte cose io le faccio girare su un server. Tutto può girare anche su un PC: la differenza è che il PC non è sempre acceso, il server sì. Ogni scheda dice dove gira.
+Come scelgo il server, cos'è OpenClaw e le domande frequenti (pipeline, skill, alternative): [Server e OpenClaw](docs/SERVER-E-OPENCLAW.md). La squadra di agenti che uso, con le loro skill e senza i miei dati: [agenti-squadra-per-ruolo](pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md). I lavori che si ripetono come pipeline: [la guida](pacchetti/skill-pipeline-di-lavoro/GUIDA.md).
 
 ![Il giro del second brain: cattura, ordina, ritrova, usa, impara, intorno a una memoria fatta di note](docs/giro.svg)
 

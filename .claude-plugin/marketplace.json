@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Daniel Martines's second brain with Claude Code: an onboarding that studies your setup before suggesting anything, plus a catalog of options and of things I dropped. — Il second brain di Daniel Martines con Claude Code: un onboarding che studia il tuo sistema prima di proporti qualcosa, più un catalogo di opzioni e di cose scartate.",
-    "version": "3.0.0"
+    "version": "3.1.0"
   },
   "plugins": [
     {
       "name": "second-brain",
       "source": "./plugin/second-brain",
       "description": "An onboarding that first studies your setup (the first look is read-only), then gives you a first result, a map and a plan with every improvement from the catalog that fits you, in order. — Onboarding che prima studia il tuo sistema (il primo sguardo è in sola lettura), poi ti dà un primo risultato, una mappa e un piano con tutti i miglioramenti del catalogo adatti a te, in ordine.",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "license": "MIT",
       "keywords": [
         "second-brain",

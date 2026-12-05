@@ -5,7 +5,7 @@
 **Claude Code forgets everything between sessions. Here's what I kept, the 46 things I dropped, and a guided onboarding that looks at your setup first and helps you improve it.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.0.0-informational)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.1.0-informational)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-informational)](docs/INSTALL.md)
 [![Language](https://img.shields.io/badge/language-English%20%7C%20italiano-informational)](README.it.md)
 
@@ -95,6 +95,20 @@ Compare my Claude Code setup with the Second Brain Kit catalog (https://github.c
 I have this problem with Claude Code: <one line>. Is there a Second Brain Kit card that solves it? Also tell me when I wouldn't need it.
 ```
 
+**I want my first pipeline** (a job I keep redoing, written down once)
+```text
+/second-brain:crea-pipeline
+```
+Without the plugin:
+```text
+Read the Second Brain Kit pipeline guide (https://github.com/fixerdigitale/second-brain-kit/blob/main/pacchetti/skill-pipeline-di-lavoro/GUIDA.md, English summary at the end) and help me turn a job I keep redoing into a pipeline: <which one>. Ask me the questions three at a time, with your suggestion, and show me the whole skill before writing it.
+```
+
+**I want a server and a team of agents**
+```text
+Read the Second Brain Kit server and OpenClaw guide (https://github.com/fixerdigitale/second-brain-kit/blob/main/docs/SERVER-AND-OPENCLAW.md) and the agenti-squadra-per-ruolo package. Ask me three questions about what I want to run, then tell me whether my PC is enough or I need a server, which one, and which agent to start with.
+```
+
 **I want one specific package**
 ```text
 Install the <name> package from the Second Brain Kit. First tell me what it does, which files it touches and how to remove it; then one step at a time, with the test written in its read-me.
@@ -156,6 +170,7 @@ If you already run your own system, these are the things I'd have liked to read 
 
 How these pieces work together, from the morning brief to the overnight work: [My day with AI](catalog/canali/canali-giornata-con-ai.md).
 I run a lot of this on a server. All of it can also run on a PC: the difference is that a PC isn't always on, and a server is. Each card says where it runs.
+How I choose a server, what OpenClaw is, and the FAQ (pipelines, skills, alternatives): [Server and OpenClaw](docs/SERVER-AND-OPENCLAW.md). The agent team I use, with their skills and without my data: [agenti-squadra-per-ruolo](pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md). Repeating jobs as pipelines: [the guide](pacchetti/skill-pipeline-di-lavoro/GUIDA.md).
 
 ![The second brain loop: capture, organize, find, use, learn, around a memory made of notes](docs/loop.svg)
 

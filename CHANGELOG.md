@@ -2,6 +2,16 @@
 
 *English below.*
 
+## 3.1.0 (2026-12-05)
+
+- **Le pipeline diventano skill.** Ogni lavoro che si ripete diventa una skill `pipeline-<nome>` che Claude carica da solo quando quel lavoro arriva, con 2-3 punti di ok invece di uno per passo e un registro di una riga per giro. `/second-brain:crea-pipeline` prende il posto di `definisci-pipeline`: sei domande, la skill mostrata intera prima di scriverla, una prova a secco. Il file unico `PIPELINE.md` e lo `STORICO.md` non ci sono più: chi li usava scrive «converti le mie pipeline».
+- **Registro delle pipeline** (`registro_pipeline.py`): conta giri, ok al primo colpo e ok di fila, dice quale passo viene corretto più spesso e, dopo cinque ok di fila, propone di togliere un punto di controllo. Mai per invii a persone vere, spese, pubblicazioni e cancellazioni.
+- **Guida alle pipeline** nel pacchetto `skill-pipeline-di-lavoro`: come è fatto il mio sistema (regista e specialisti, brief → lavoro → controllo → ok), cosa ho cambiato strada facendo e l'esercizio «la tua prima pipeline». Provata con una sessione vera di Claude Code partita da una cartella vuota.
+- **La mia squadra di agenti, con le skill**: il pacchetto `agenti-squadra-per-ruolo` ha i ruoli per OpenClaw e per Claude Code, le skill scritte da me ripulite dai miei dati e l'elenco delle skill di terzi con la fonte.
+- **Server e OpenClaw** (`docs/SERVER-E-OPENCLAW.md`): come scegliere un server, PC o server, trascrizioni in locale, OpenClaw spiegato a chi parte da zero e le domande frequenti (cos'è una pipeline, pipeline o skill, perché OpenClaw, le alternative).
+- Due prompt nuovi nel README: la prima pipeline, server e squadra di agenti.
+- **79 pacchetti** (erano 78).
+
 ## 3.0.0 (2026-12-05)
 
 - **Il piano non si ferma a 3 passi.** L'onboarding mette nel piano ogni scheda che ti serve, in ordine: prima non perdere, poi non rispiegare, poi non rifare, poi delegare. I primi 3 sono «Inizia da qui», gli altri sono numerati e li fai quando vuoi. Ogni scheda ha un'etichetta: ti serve, ce l'hai ma si può migliorare, ce l'hai già, da chiarire, non adesso.
@@ -50,6 +60,16 @@ Kit distribuito solo come zip, con onboarding a otto tappe pensato per chi inizi
 ---
 
 ## English
+
+### 3.1.0 (2026-12-05)
+
+- **Pipelines become skills.** Each job that repeats becomes a `pipeline-<name>` skill that Claude loads when that job comes up, with 2-3 ok points instead of one per step and a one-line-per-run log. `/second-brain:crea-pipeline` replaces `definisci-pipeline`: six questions, the whole skill shown before it is written, a dry run. The single `PIPELINE.md` file and `STORICO.md` are gone: if you used them, say "convert my pipelines".
+- **Pipeline log** (`registro_pipeline.py`): counts runs, first-time oks and oks in a row, says which step gets corrected most and, after five oks in a row, suggests removing one check. Never for messages to real people, spending, publishing or deleting.
+- **Pipeline guide** in the `skill-pipeline-di-lavoro` package: how my setup works (director and specialists, brief → work → check → ok), what I changed along the way and the "your first pipeline" exercise. Tested with a real Claude Code session started from an empty folder.
+- **My agent team, with its skills**: the `agenti-squadra-per-ruolo` package has the roles for OpenClaw and for Claude Code, the skills I wrote with my data removed and the list of third-party skills with their source.
+- **Server and OpenClaw** (`docs/SERVER-AND-OPENCLAW.md`): how to choose a server, PC or server, local transcription, OpenClaw for beginners and the FAQ (what a pipeline is, pipeline or skill, why OpenClaw, the alternatives).
+- Two new prompts in the README: your first pipeline, server and agent team.
+- **79 packages** (78 before).
 
 ### 3.0.0 (2026-12-05)
 

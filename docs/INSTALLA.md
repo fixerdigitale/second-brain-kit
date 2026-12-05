@@ -89,6 +89,7 @@ Prima di copiare un hook o uno script, leggilo: gira sul tuo computer con i tuoi
 1. Usa un utente normale, non root.
 2. Installa Claude Code dalla [documentazione ufficiale](https://docs.claude.com/en/docs/claude-code/setup), scrivi `claude` e fai il login.
 3. Su un server: accesso SSH con chiave e nessuna porta nuova aperta per il kit. L'onboarding non ne ha bisogno.
+4. Come scegliere il server e se ti serve davvero: [Server e OpenClaw](SERVER-E-OPENCLAW.md).
 
 ## Dove usarlo
 
