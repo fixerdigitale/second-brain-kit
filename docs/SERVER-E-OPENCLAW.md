@@ -24,7 +24,7 @@ Quasi tutti conviene che comincino dal proprio PC con Claude Code: niente da man
 
 ### Come scegliere
 
-Non ti do un listino: i prezzi cambiano e invecchiano in fretta. Ti do le domande che mi faccio io.
+I prezzi cambiano e invecchiano in fretta: più sotto c'è una tabella con la data in cui li ho letti, ma prima vengono le domande che mi faccio io.
 
 | Cosa guardare | Perché, secondo me |
 |---|---|
@@ -61,11 +61,23 @@ Elenco quello che conosco o che ho potuto verificare, senza classifiche.
 | Fornitore | Cosa offre | Nota |
 |---|---|---|
 | [Hetzner](https://www.hetzner.com/cloud/) | Cloud (CPX per le vCPU condivise, CCX per le dedicate) e [Server Auction](https://www.hetzner.com/sb/) per dedicati usati | OpenClaw ha [una guida apposta](https://docs.openclaw.ai/install/hetzner). |
-| [Netcup](https://www.netcup.com/) | VPS e server dedicati, Germania | Non verificato in dettaglio. |
-| [OVHcloud](https://www.ovhcloud.com/) | VPS e dedicati, sedi UE | Non verificato in dettaglio. |
-| [Contabo](https://contabo.com/) | VPS con molta RAM per euro | Non verificato in dettaglio. |
+| [Netcup](https://www.netcup.com/) | VPS e server dedicati, Germania | Prezzo nella tabella qui sotto; il resto non l'ho verificato in dettaglio. |
+| [OVHcloud](https://www.ovhcloud.com/) | VPS e dedicati, sedi UE | Prezzo nella tabella qui sotto; il resto non l'ho verificato in dettaglio. |
+| [Contabo](https://contabo.com/) | VPS con molta RAM per euro | Prezzo nella tabella qui sotto; il resto non l'ho verificato in dettaglio. |
 
-**Prezzi:** non li riporto. Non sono riuscito ad aprire le pagine ufficiali dei fornitori per verificarli, quindi: prezzo da controllare sul sito. Un dato che ho trovato in rete e che merita un controllo: nel 2026 diverse fonti parlano di aumenti di listino su Hetzner Cloud e di piani economici segnati «non disponibili»; le fonti non concordano su quali ([Better Stack](https://betterstack.com/community/guides/web-servers/hetzner-cloud-review/), [Bitdoze](https://www.bitdoze.com/hetzner-cloud-cost-optimized-plans/), [Vincent Schmalbach](https://www.vincentschmalbach.com/hetzner-cheap-cloud-unavailable-price-increases/)). Apri la pagina del piano che ti interessa prima di decidere.
+**Prezzi, letti sulle pagine ufficiali il 5 dicembre 2026** (al mese, IVA esclusa; cambiano spesso: riaprili prima di decidere).
+
+| Piano | CPU e RAM | Prezzo | Nota |
+|---|---|---|---|
+| [Hetzner CX43](https://www.hetzner.com/cloud/cost-optimized) | 8 vCPU condivise, 16 GB | 16,49 € | Tutta la linea CX era segnata «non disponibile» |
+| [Hetzner CPX42](https://www.hetzner.com/cloud/regular-performance) | 8 vCPU AMD condivise, 16 GB | 59,49 € | Ordinabile |
+| [Hetzner CCX33](https://www.hetzner.com/cloud/general-purpose) | 8 vCPU dedicate, 32 GB | 117,99 € | Ordinabile |
+| [Hetzner AX42](https://www.hetzner.com/dedicated-rootserver/ax42/) | server dedicato, 8 core, 64 GB ECC, 2 dischi NVMe da 512 GB | 99,00 € + 49 € di attivazione | |
+| [Netcup RS 2000](https://www.netcup.com/) | 8 core dedicati, 16 GB, 256 GB NVMe | circa 34 € | Con contratto di 12 mesi; il netto è una mia stima dal prezzo con IVA |
+| [OVHcloud VPS-4](https://www.ovhcloud.com/it/vps/) | 8 vCore, 24 GB, 200 GB NVMe | 19,96 € | Backup giornaliero incluso; non dice se i vCore sono dedicati |
+| [Contabo Cloud VPS 8](https://contabo.com/en/vps/) | 8 vCPU, 24 GB | 11,20 € | Prezzo con impegno di 24 mesi; la pagina mostrava prezzi diversi a ogni visita |
+
+Per confronto, il mio server ha 12 vCPU AMD EPYC Milan (con AVX2) e 23 GB di RAM. Fra vCPU condivise e dedicate la differenza di prezzo è grande: per gli agenti bastano spesso le condivise, per trascrivere molto in locale le dedicate si sentono.
 
 ### PC di casa o server in affitto
 
@@ -229,8 +241,8 @@ Documentazione di OpenClaw (versione 2026.9.33 installata, pagine lette dal pacc
 Altre fonti: [faster-whisper](https://github.com/SYSTRAN/faster-whisper); [Hermes Agent](https://github.com/NousResearch/hermes-agent) e [NanoClaw](https://github.com/qwibitai/nanoclaw) (descrizioni da risultati di ricerca, per lo più copie e riassunti); articoli su Hetzner citati sopra.
 
 **Non verificato:**
-- Prezzi e disponibilità attuali di tutti i fornitori (pagine non aperte).
-- Netcup, OVHcloud, Contabo: solo conosciuti, non controllati.
+- Prezzi: letti il 5 dicembre 2026, possono essere cambiati. Il netto di Netcup è stimato; i prezzi di Contabo cambiavano fra una visita e l'altra.
+- Netcup, OVHcloud, Contabo: controllati solo i prezzi, non qualità e assistenza.
 - AVX2 richiesto da CTranslate2 per la CPU veloce.
 - Velocità di Whisper su CPU (nessuna fonte affidabile: misura tu).
 - Dettagli di Hermes Agent e NanoClaw dai siti ufficiali.
