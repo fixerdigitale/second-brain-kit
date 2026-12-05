@@ -1,6 +1,6 @@
 ---
 name: prossime-10-ads
-description: Prepara le prossime 10 ads Meta per un cliente di la propria attività, 5 per raccogliere contatti e 5 per vendere, partendo dalla pagina del cliente e dalle parole dei suoi clienti. Per ogni ads consegna angolo, testi, testo nell'immagine, indicazioni di grafica, nome e piano di prova in due campagne separate. Usala quando si chiede "nuove ads", "le prossime 10 ads", "inserzioni Meta", "creatività per Meta", "ads dalla pagina del cliente".
+description: Prepara le prossime 10 ads Meta per un cliente della tua attività, 5 per raccogliere contatti e 5 per vendere, partendo dalla pagina e dalle parole dei suoi clienti. Per ogni ads consegna angolo, testi, testo nell'immagine, indicazioni di grafica, nome e piano di prova in due campagne separate.
 ---
 
 # Prossime 10 ads
@@ -31,7 +31,7 @@ Non usarla per: campagne Google, mail, pagine di vendita, o ads di un solo forma
 
 - Scarsità, urgenza e garanzie solo se vere e decise dalla persona. Le versioni false sono pratiche scorrette (Codice del Consumo, artt. 20-26: ricontrollare prima dell'uso).
 - Nessuna promessa di risultati economici.
-- Testi pubblici dell'organizzazione: niente nomi di partner, collaboratori o prodotti fatti con loro. Clienti anonimi salvo ok. Se un cliente è arrivato tramite un partner che preferisce non comparire, il nome dell'organizzazione non si mette.
+- Nei testi pubblici non nominare partner o clienti senza il loro ok esplicito.
 - Annunci dei concorrenti: decide la durata. Un angolo che gira da oltre 40-60 giorni rende e si può riprendere con parole nostre. Si evita solo la copia parola per parola. Per togliere una frase del concorrente porta il dato.
 - Fatturato, margini e risultati si scrivono solo dalla fonte. Dato mancante = lo dici e ragioni su clienti e servizi.
 - File scritti solo nella cartella di lavoro indicata dal brief. Se il brief non la indica, consegna il testo in chat e chiedi dove salvare.
@@ -75,7 +75,7 @@ Esiti di test di terzi, confronti dentro la stessa campagna (stesso pubblico, st
 | Nota o lista del telefono | Nella media |
 | Scarsità | Sopra la media in vendita |
 | Carosello | Sopra la media in vendita |
-| Tabella del prezzo | Nella media. Serve una riga finale che chiude il conto («0,55 € al giorno») |
+| Tabella del prezzo | Nella media. Serve una riga finale che chiude il conto («9 € al mese») |
 | Tweet | Sotto la media per i contatti, sopra in vendita, con numeri ancora piccoli |
 
 Tre regole che ne discendono:
@@ -120,7 +120,7 @@ In «Perché questa» di ogni scheda scrivi «nei test riportati» e non aggiung
 2. **Perché questa**: due righe (cosa dicono i test sul formato, perché questo angolo per questa pagina)
 3. **Angolo**
 4. **Parole dei clienti usate**: tra virgolette, identiche all'originale. «Nessuna» solo se non ce ne sono
-5. **Testo principale**: le prime 125 battute devono reggere da sole (Meta nasconde il resto dietro «Altro»: ricontrollare il limite prima dell'uso). Massimo 3 paragrafi brevi, 60 parole. L'ultima riga invita con le parole del pulsante della pagina («Ordina il pranzo qui sotto»). Se il pulsante è in prima persona («Voglio il mini-corso»), giralo in frase normale
+5. **Testo principale**: le prime 125 battute devono reggere da sole (Meta nasconde il resto dietro «Altro»: ricontrollare il limite prima dell'uso). Massimo 3 paragrafi brevi, 60 parole. L'ultima riga invita con le parole del pulsante della pagina («Prenota ora»). Se il pulsante è in prima persona, giralo in frase normale.
 6. **Titolo**: massimo 40 caratteri (ricontrollare il limite), con il conteggio accanto. Nel carosello uno per card
 7. **Pulsante di Meta**: il più vicino a quello della pagina tra quelli che propone Gestione inserzioni
 8. **Testo nell'immagine**: parola per parola, riga per riga
@@ -138,7 +138,7 @@ In più: **video con fascia** = testo della fascia (titolo di massimo 6 parole e
 
 - Italiano parlato, frasi brevi. Storia, nota e tweet sono in prima persona, come li scriverebbe sul telefono chi ci mette la faccia. Il testo principale usa la voce della pagina (io o noi).
 - Ogni ads usa almeno una frase dei clienti, se esistono. Le più forti vanno nel testo in immagine o nella prima riga. Nella scarsità la prima riga è la scadenza.
-- Le frasi dei clienti si citano parola per parola, tra virgolette, ovunque (testo, immagine, parlato). Si può tagliare con «…», non cambiare né aggiungere. Mai presentate come scritte da chi ci mette la faccia. Niente tempi inventati («ieri», «dopo tre mesi»). Senza nome e senza dettagli riconoscibili. Se indichi chi l'ha detta («un'allieva»), il genere torna con la frase; nel dubbio cita e basta. Se vengono da chi ha preso solo il regalo, nelle ads di vendita dillo («dopo il mini-corso gratuito»): non sono recensioni del prodotto a pagamento. Un conteggio si scrive per quello che conta («37 risposte su 214 parlano di foto mosse»), non come «37 persone mi hanno scritto la stessa cosa».
+- Le frasi dei clienti si citano parola per parola, tra virgolette, ovunque. Si può tagliare con «…», non cambiare né aggiungere. Mai presentate come scritte da chi ci mette la faccia. Niente tempi inventati. Senza nome e senza dettagli riconoscibili. Se indichi chi l'ha detta, usa «un cliente»; nel dubbio cita e basta. Se viene da chi ha preso solo un contenuto gratuito, nelle ads di vendita dillo: non è una recensione del prodotto a pagamento. Un conteggio si scrive per quello che conta, non come aneddoto personale.
 - Via: maiuscole gridate, punti esclamativi in fila, «scopri», «ecco», «imperdibile», «rivoluzionario», «incredibile», «esclusivo», «svolta», «davvero», «proprio», trattini lunghi, frase a effetto in fondo a ogni paragrafo. Fanno eccezione i nomi propri e le frasi dei clienti.
 - Numeri, nomi e fatti solo se li ha dati il cliente o stanno nella pagina. Vale per i fatti in prima persona, per le condizioni dell'offerta (disdetta, rimborso, tempi, pagamento), per quante volte succede una cosa («me lo chiedono in tanti» no, se c'è una sola recensione), per i concorrenti e per da quanto si fa una cosa.
 - Se la pagina contiene una frase che in un'ads diventa vietata (guadagni, risultati sul corpo, promesse di salute), non la usi e lo dici in una riga.

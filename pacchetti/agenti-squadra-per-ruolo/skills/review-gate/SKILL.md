@@ -70,4 +70,4 @@ Dopo due respinte sulla stessa cosa ci si ferma: si riporta alla persona cosa no
 
 ## Se il revisore trova qualcosa di grave
 
-Chiavi o token esposti, dati di un cliente a rischio, un errore già in produzione: la persona va avvisato subito, senza aspettare la fine del giro.
+Chiavi o token esposti, dati di un cliente a rischio, un errore già in produzione: la persona va avvisata subito, senza aspettare la fine del giro.

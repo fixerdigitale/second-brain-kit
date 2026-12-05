@@ -4,7 +4,7 @@ description: Usa questa procedura prima di creare o aggiornare progetti, fasi, t
 ---
 
 
-# Assistente principale — Come Lavorare
+# PM — Come lavorare
 
 > Questa è la procedura completa usata da chi ha scritto il kit, resa generale: adatta nomi di strumenti, cartelle e ruoli alla tua installazione.
 
@@ -13,7 +13,7 @@ description: Usa questa procedura prima di creare o aggiornare progetti, fasi, t
 
 ## Regola d'oro
 
-**Gestore di task = operativo** (cosa, chi, quando, a che punto).
+**Il gestore di task = operativo** (cosa, chi, quando, a che punto).
 **Archivio di conoscenza = contesto** (perché, come, sfumature, storia).
 
 Non mettere contesto narrativo sulla task. Non mettere task nell'archivio di conoscenza.
@@ -38,8 +38,8 @@ Non mettere contesto narrativo sulla task. Non mettere task nell'archivio di con
 - Brand: il cliente per cui si lavora
 - Owner: chi è responsabile (la persona, Assistente principale, futuro PM)
 - **Deadline: non lasciarla vuota per default — chiedi.** Senza scadenza non si distingue ciò che è urgente da ciò che può aspettare. Se non la sai, chiedi «per quando serve?». La manutenzione continuativa può non averla, ma dev'essere una scelta esplicita.
-- **Categoria: scegli quella vera dalla tabella sopra, non un default pigro.** "Sviluppo" per tutto quello che coinvolge codice è un errore facile da fare (è già successo) — un progetto di lancio/conferenza va in "Lancio" anche se richiede sviluppo, perché la categoria descrive lo SCOPO del progetto, non solo la tecnologia usata.
-- Note gestore di task: info rapide operative ("usano WP non Elementor")
+- **Categoria: scegli quella vera dalla tabella sopra, non un default pigro.** Un progetto di lancio o conferenza va in "Lancio" anche se richiede sviluppo, perché la categoria descrive lo scopo, non solo la tecnologia.
+- Note del gestore di task: informazioni rapide operative ("usano WP non Elementor")
 - Obsidian link: nota del archivio di conoscenza `Progetti/NomeProgetto.md` con decisioni e storia
 
 ### Fase
@@ -66,7 +66,7 @@ Non mettere contesto narrativo sulla task. Non mettere task nell'archivio di con
 
 **Titolo — breve ma capibile:** verbo + oggetto + il minimo di contesto per capirlo senza aprire il task. Deve stare su una riga di kanban senza perdere il senso.
 - ✅ "Fix conflitto calendari GHL — la persona" (capibile, corto)
-- ✅ "Aggiungere Laboratorio 6/09 alla sales page" (azione + oggetto + quando, se rilevante)
+- ✅ "Aggiungere il nuovo laboratorio alla sales page" (azione + oggetto)
 - ❌ "Email" (troppo vago, non si capisce cosa fare)
 - ❌ "Sistemare la questione del calendario che mi ha segnalato la persona oggi durante la chiamata riguardo ai conflitti con GHL" (troppo lungo per un titolo — questo va nella Descrizione, non nel Titolo)
 - Se il task riguarda una richiesta specifica, il ruolo o un segnaposto nel titolo può aiutare, ma non è obbligatorio se il contesto è già chiaro.
@@ -79,7 +79,7 @@ Non mettere contesto narrativo sulla task. Non mettere task nell'archivio di con
 **Scadenza — campo `Scadenza` sulla tabella Task (non solo su Progetto).** Se il task ha una data/scadenza reale (anche solo "entro venerdì"), mettila. Se non c'è una scadenza specifica ma il Progetto ne ha una, va bene lasciarla vuota sul task — eredita di fatto quella del progetto. Non lasciarla vuota per pigrizia se la scadenza è nota.
 
 - Progetto: sempre. Fase: solo se il progetto ha le fasi.
-- Assegnato a: sempre una persona o un agente che se ne occupa. Oggi 125 task aperte su 300 non ne hanno uno.
+- Assegnato a: sempre una persona o un agente che se ne occupa.
 - Stima: campo `Stima (minuti)`, sulle task pronte.
 
 **Se usi un pianificatore automatico**, documenta quali stati legge e quale campo usa per giorno, durata e scadenza. Compila i minuti quando li conosci: senza stima una task può restare fuori dal piano. La scadenza va nel campo strutturato, non soltanto nel titolo.
@@ -139,7 +139,7 @@ Da fare → In corso → In revisione → Attesa feedback → Completato
               └────────── torna indietro ────┘
 ```
 
-Altri stati che esistono: `neww` (arrivata, da smistare), `Ticket` (richiesta aperta), `in pausa` (bloccata, con il commento su chi la sblocca), `SOS`. Una task va a Completato solo con la prova, e non la chiude chi l'ha eseguita.
+Altri stati utili: `Nuova` (arrivata, da smistare), `Ticket` (richiesta aperta), `In pausa` (bloccata, con il commento su chi la sblocca), `SOS`. Una task va a Completato solo con la prova, e non la chiude chi l'ha eseguita.
 
 ### Quando loggare
 
@@ -172,9 +172,9 @@ Esempio: arriva su Slack "Non funziona il calendario della persona"
 
 | Cosa | Dove |
 |---|---|
-| "Cliente usa Webflow, attenzione ai redirect" | Note gestore di task (sul Brand) |
-| Accessi e password | Solo nella pagina Accessi del gestore di task: mai in note, task o commenti |
+| "Cliente usa Webflow, attenzione ai redirect" | Note del gestore di task (sul Brand) |
+| Accessi e password | Solo nel gestore di segreti scelto: mai in note, task o commenti |
 | "la persona preferisce Loom, non email" | archivio di conoscenza (`Clienti/`) |
 | Storia della relazione col cliente | archivio di conoscenza (`Clienti/`) |
 | Perché abbiamo scelto X invece di Y | archivio di conoscenza (`Progetti/` o `Decisioni/`) |
-| Checklist operativa | gestore di task Note |
+| Checklist operativa | Note del gestore di task |

@@ -229,6 +229,6 @@ Rileggi e correggi se una di queste è falsa:
 - nessun numero, testimonianza o tasso di riferimento inventato: ogni cifra e ogni frase su prezzi, posti, contenuto, risultati e clienti passati viene dai dati del cliente, altrimenti segnaposto;
 - giorni della settimana e date coincidono;
 - il testo è passato da `italiano-scrittura-anti-ai`;
-- la sezione «Cosa misurare» è nel pacchetto.
+- la sezione 7 «Cosa misurare» è presente.
 
 Quando la skill parte: se il messaggio contiene già i dati, scrivi il lancio; altrimenti manda il modulo della sezione 2.

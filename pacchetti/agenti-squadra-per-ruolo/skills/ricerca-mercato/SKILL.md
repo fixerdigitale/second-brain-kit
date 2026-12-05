@@ -17,15 +17,15 @@ Quello che non trovi lo scrivi come «non trovato», non lo stimi a sentimento.
 
 Gratis prima, a pagamento solo se il brief lo chiede.
 
-Gli script inclusi richiedono Python 3. Per `trends.py` installa `trendspy`; `zona.py` usa solo la libreria standard e legge `GOOGLE_MAPS_API_KEY` dall'ambiente.
+Gli script inclusi richiedono Python 3. Installa `trendspy` con `pip install trendspy`; `zona.py` usa solo la libreria standard e legge `GOOGLE_MAPS_API_KEY` dall'ambiente. Il percorso seguente è l'esempio per OpenClaw: adattalo nelle altre installazioni.
 
 ### 1. Domanda — Google Trends (gratis)
 
 ```bash
 S=~/.openclaw/skills/ricerca-mercato/scripts
-$S/trends.py confronto "parola 1" "parola 2" "parola 3" --geo IT      # max 5, 12 mesi
-$S/trends.py correlate "parola"                                       # ricerche collegate: top e in crescita
-$S/trends.py regioni "parola"                                         # dove si cerca di più
+python3 $S/trends.py confronto "parola 1" "parola 2" "parola 3" --geo IT      # max 5, 12 mesi
+python3 $S/trends.py correlate "parola"                                       # ricerche collegate: top e in crescita
+python3 $S/trends.py regioni "parola"                                         # dove si cerca di più
 ```
 
 - I valori sono **relativi (0-100)**, non volumi. Scrivi «X si cerca circa 4 volte Y», mai «X ha 1.000 ricerche».
@@ -33,7 +33,7 @@ $S/trends.py regioni "parola"                                         # dove si 
 - `correlate` → la colonna `rising` sono le domande nuove: oro per angoli e nicchie.
 - `--periodo "today 5-y"` per capire se è moda o mercato stabile.
 - Errore 429 = Google rallenta: aspetta 5 minuti, riprova una volta, poi dichiara il limite.
-- I **volumi assoluti** (quante ricerche al mese) servono DataForSEO, a pagamento e non ancora attivo: se il
+- I **volumi assoluti** richiedono un servizio SEO a pagamento: se il
   brief li chiede, scrivi che mancano e cosa servirebbe.
 
 ### 2. Concorrenza locale — Google Maps (centesimi)
@@ -59,8 +59,7 @@ Server MCP `metaads`: `search_ads` (parola o pagina, paese IT), poi `get_ad_deta
 
 ### 4. Offerte e prezzi — siti dei concorrenti
 
-Gerarchia in `web-research` e in `archivio di conoscenza/Risorse/Web Scraping.md`: browser, poi Crawlbase.
-**Firecrawl è spento per decisione della persona: non usarlo.**
+Gerarchia in `web-research`: browser, poi uno strumento anti-bot a scelta.
 
 Per 5-10 concorrenti: cosa vendono, prezzo (o «su richiesta»), garanzia, a chi si rivolgono, punto debole
 visibile. Il prezzo è la cosa più preziosa: cercalo anche nelle FAQ e nelle pagine «prezzi».

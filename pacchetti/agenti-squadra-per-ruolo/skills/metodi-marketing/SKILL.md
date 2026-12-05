@@ -1,6 +1,6 @@
 ---
 name: metodi-marketing
-description: Metodi riusabili di marketing e di organizzazione per i clienti di la propria attività. Indice con otto temi, ognuno in un file: interviste di profondità, lead magnet e budget a ritroso, scelta del funnel dal prezzo e matematica dei punti di rottura, audit dell'offerta (LTV, churn, scala di valore), feedback e retention, foglio dei numeri settimanale e debrief post-lancio, test di una idea in 14 giorni, SOP. Usala quando serve un metodo per un lavoro di strategia o diagnosi, non per scrivere un testo.
+description: Metodi riusabili di marketing e organizzazione per i clienti della tua attività. Indice con otto temi: interviste, lead magnet e budget, scelta del funnel, audit dell'offerta, retention, cruscotto numeri, test MVP e SOP.
 ---
 
 # Metodi di marketing
@@ -30,7 +30,7 @@ Per richieste che toccano due temi, apri i due file e parti dal più a monte: in
 - Fatturato, margini e risultati si scrivono solo dalla fonte. Se il dato manca lo si registra come dato mancante, non si stima «a spanne».
 - I lead si contano nel CRM (lead nuovi). Su Meta, tra le azioni, solo `lead`. Cash e revenue solo da trattative vinte con pagamento fatto.
 - Scarsità, urgenza e garanzie solo se vere e decise dalla persona. Nessuna promessa di risultati economici né claim su salute o corpo.
-- Documenti per un cliente: forma impersonale (la persona lavora da solo, niente «noi»), nessun rimprovero sul passato, problemi al presente, il cliente non appare mai sprovveduto.
+- Documenti per un cliente: forma impersonale (la persona lavora in autonomia, niente «noi»), nessun rimprovero sul passato, problemi al presente, il cliente non appare mai sprovveduto.
 - Dati di persone (interviste, risposte, registrazioni): consenso, anonimizzazione, nessuna password o chiave scritta nei documenti.
 - Gli esempi con cifre sono illustrativi, inventati per mostrare il calcolo. Non vanno riportati come dati di un cliente.
 

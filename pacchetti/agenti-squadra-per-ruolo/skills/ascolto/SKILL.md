@@ -1,6 +1,6 @@
 ---
 name: ascolto
-description: Ascolto dei clienti di un cliente di la propria attività, in due tempi. A) scrive la domanda da fare ai clienti (3 versioni, una per momento del percorso) e il testo pronto di mail o modulo. B) analizza le risposte anonimizzate: parole del prima e del dopo, famiglie di parole e temi contati per persona, 10 frasi testuali verificate, avvertenze sul campione, angoli per annunci e mail. Usala prima di ads, mail di lancio, pagine di vendita o landing, quando si dice "ascoltiamo i clienti", "che parole usano", "analizza le risposte", "da dove parto con l'angolo".
+description: Ascolto dei clienti di un cliente della tua attività, in due tempi. Prima prepara domanda e testo di mail o modulo; poi analizza risposte anonimizzate, parole ricorrenti, frasi verificate, limiti del campione e angoli per annunci e mail.
 ---
 
 # Ascolto
@@ -35,7 +35,7 @@ La skill propone, non sceglie. Gli angoli del punto 9 sono candidati per il Mark
 
 - **copy-italia**: da leggere prima di scrivere qualsiasi testo che nasce da questa analisi. Valgono le sue regole: italiano naturale, niente urgenza o scarsità false (Codice del Consumo), niente garanzie o numeri che il cliente non può mantenere, testimonianze solo vere e con consenso. Le frasi dei clienti si usano come vocabolario; per pubblicarle tali e quali serve il permesso di chi le ha scritte.
 - **italiano-scrittura-anti-ai**: ultimo passaggio sui testi finali (domande, mail, aperture).
-- **Direttive del cliente** in `<cartella-workspace>/pipeline-lavoro/PIPELINE-LAVORO.md` (copia di sola lettura): **vincono su questa skill**. Se dicono altro su tono, canali, cosa si può chiedere o dire, si segue la direttiva e si scrive in una riga dove si è deviato dal metodo. Se il lavoro ha una pipeline, la si segue e la si dice.
+- **Direttive del cliente** nella sua pipeline: **vincono su questa skill**. Il formato consigliato è `pipeline/INDICE.md`, con le skill `pipeline-<nome>`. Se tono, canali o limiti sono diversi, segui la direttiva e annota dove hai deviato dal metodo.
 
 ## Dove scrivere i file
 

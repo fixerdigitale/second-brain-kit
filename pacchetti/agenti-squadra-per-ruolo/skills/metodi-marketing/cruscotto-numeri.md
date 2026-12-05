@@ -34,7 +34,7 @@ Ne bastano anche cinque, purché siano quelle giuste per quel cliente. Per ognun
 | 9 | Ticket medio | fatturato / vendite | Alzarlo vale quanto avere più contatti |
 | 10 | LTV | vedi `audit-offerta.md` | Stima finché mancano i dati |
 
-Regole di conteggio per l'organizzazione: tra le azioni di Meta si conta solo `lead`, perché altri nomi dello stesso lead raddoppiano i numeri. Per il cliente contano i lead nuovi nel CRM, non quelli che Meta si attribuisce. Cash e revenue si contano solo sulle trattative vinte con pagamento fatto.
+Regole di conteggio: tra le azioni di Meta si conta solo `lead`, perché altri nomi dello stesso lead raddoppiano i numeri. Conta i lead nuovi nel CRM, non quelli che Meta si attribuisce. Incassi e ricavi si contano solo sulle trattative vinte con pagamento fatto.
 
 ## Template settimanale
 
@@ -69,7 +69,7 @@ Aggiungi sempre: campione piccolo? dati incompleti? dati stimati? Un documento s
 
 ## Documento per un cliente
 
-- Forma impersonale (la persona lavora da solo): niente «noi», niente «l'avevi detto tu».
+- Forma impersonale (la persona lavora in autonomia): niente «noi», niente «l'avevi detto tu».
 - Problemi al presente, soluzioni e prossimo passo.
 - Il cliente non appare mai sprovveduto.
 - Ogni cifra ha fonte e data. I dati stimati sono dichiarati.

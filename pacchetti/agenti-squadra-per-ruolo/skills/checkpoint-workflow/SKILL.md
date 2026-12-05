@@ -1,6 +1,6 @@
 ---
 name: checkpoint-workflow
-description: Use when starting a new build for la propria attività or a client — a landing page, mini-app, dashboard, or any deliverable with real design/content — before producing large chunks of work. Defines the staged-checkpoint process (gather inputs, get brand kit approved, build in reviewable blocks with della persona OK between each) so nothing big gets built in one shot without validation.
+description: Usa questa procedura prima di una nuova build per la tua attività o per un cliente — landing page, mini-app, dashboard o altro deliverable con design e contenuti reali. Raccoglie gli input, fa approvare il brand kit e divide il lavoro in blocchi verificabili, con conferme intermedie.
 ---
 
 # Workflow a checkpoint per nuove build
@@ -13,7 +13,7 @@ Vale per qualsiasi nuova build reale (landing page, mini-app, dashboard, compone
 - **Copy**: esiste già o va scritto? Se manca, spawna Copywriter di vendita con un brief chiaro — non partire con testo placeholder sperando di sistemarlo dopo.
 - **Immagini/asset**: ci sono già, o servono riferimenti/asset nuovi?
   - Riferimenti visivi (ispirazione, non asset finali): land-book.com, mobbin.com, godly.website.
-  - Asset da creare davvero: sempre via **MuAPI** (regola generale di Assistente principale, mai provider generici).
+  - Asset da creare davvero: usa il generatore di immagini scelto dalla tua installazione.
 - Se manca un input che solo la persona conosce (tono, pubblico, brand cliente specifico) — chiedilo prima. Non indovinare e poi dover rifare.
 
 ## 2. Brand kit — prima di qualsiasi pagina

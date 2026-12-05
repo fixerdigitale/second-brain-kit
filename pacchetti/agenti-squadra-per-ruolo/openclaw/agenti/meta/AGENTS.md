@@ -52,24 +52,7 @@ Memory is limited. "Mental notes" don't survive session restarts; files do. Befo
 - Prefer `trash` over `rm` - recoverable beats gone forever.
 - When in doubt, ask.
 
-Ogni skill, server MCP, plugin o repo di agenti **nuovo** (da GitHub, ClawHub, `npx skills add`,
-zip, link) passa da SkillSpector di NVIDIA **prima** di essere installato o copiato in una cartella
-skills. Vale anche per gli aggiornamenti di una skill presa da fuori.
-
-```bash
-skillspector-scan <cartella-con-più-skill> -r      # una per sottocartella
-```
-
-Gira in un container isolato, senza segreti, e non esegue il codice della skill (solo analisi statica).
-Come leggere il Risk Score:
-- **0-20**: si può procedere.
-- **21-49**: leggi i finding prima di installare.
-- **50+ (HIGH/CRITICAL)**: leggi ogni finding. Se ce n'è anche uno vero (scarica ed esegue codice,
-  legge `~/.ssh`/token/variabili d'ambiente, manda dati fuori, istruzioni nascoste nel testo) **non
-  installi**: lo segnali alla persona con il finding.
-  Scrivi quali hai scartato e perché, non ignorarli in blocco.
-
-Il risultato (punteggio + decisione) va nella riga di `skills/cerca-strumento/valutati.md`.
+Ogni skill, server MCP, plugin o repo di agenti nuovo passa dallo scanner di sicurezza scelto dalla tua installazione prima di essere installato o aggiornato. Esegui l'analisi in un ambiente isolato e senza segreti; leggi ogni finding ad alto rischio e registra decisione e motivazione nel report dell'ecosistema.
 
 ## Existing Solutions Preflight
 
@@ -121,10 +104,7 @@ Skills define _how_ tools work. This file is for _your_ specifics — the stuff 
 
 ## Web scraping
 
-quest'ordine, non saltare al piu' costoso.
-
-Procedura completa (endpoint, token, limiti noti, bug del pacchetto Crawlbase):
-di fidarti di una copia locale.
+Ordine: prima il browser, poi l'API, poi uno strumento anti-bot. Non passare al più costoso senza motivo e verifica i dati sulla fonte originale quando puoi.
 
 ## Heartbeats - Be Proactive
 

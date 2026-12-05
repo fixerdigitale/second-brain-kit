@@ -8,7 +8,7 @@ description: Come chiedere una ricerca di mercato al Ricercatore — formato fis
 > Questa è la procedura completa usata da chi ha scritto il kit, resa generale: adatta nomi di strumenti, cartelle e ruoli alla tua installazione.
 
 I dati di mercato non li cerchi tu: li chiedi al Ricercatore (`ricercatore`), che ha la skill
-`ricerca-mercato` e gli strumenti (Google Trends, Google Maps, Meta Ads Library, browser, Crawlbase).
+`ricerca-mercato` e gli strumenti (Google Trends, Google Maps, Meta Ads Library, browser e, se serve, un servizio anti-bot).
 Tu decidi **cosa** serve sapere e cosa farne.
 
 ## Il formato (sempre questo)
@@ -34,8 +34,7 @@ Regole:
 - **Ogni «trovami» è una domanda con risposta**, non un tema. Male: «il mercato dei PT». Bene: «quanti
   personal trainer a Varese hanno più di 50 recensioni, e quanto chiedono a seduta».
 - La **decisione** è la riga più importante: il Ricercatore taglia tutto ciò che non serve a quella.
-- Non chiedere volumi di ricerca mensili: oggi abbiamo solo Google Trends (valori relativi).
-  DataForSEO a pagamento non è attivo.
+- Non chiedere volumi mensili se hai solo Google Trends, che restituisce valori relativi. Per i volumi assoluti serve un servizio SEO a pagamento.
 
 ## Cosa chiedere, per tipo di lavoro
 

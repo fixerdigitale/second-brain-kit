@@ -46,24 +46,7 @@ Memory is limited. "Mental notes" don't survive session restarts; files do. Befo
 - Prefer `trash` over `rm` - recoverable beats gone forever.
 - When in doubt, ask.
 
-Ogni skill, server MCP, plugin o repo di agenti **nuovo** (da GitHub, ClawHub, `npx skills add`,
-zip, link) passa da SkillSpector di NVIDIA **prima** di essere installato o copiato in una cartella
-skills. Vale anche per gli aggiornamenti di una skill presa da fuori.
-
-```bash
-skillspector-scan <cartella-con-più-skill> -r      # una per sottocartella
-```
-
-Gira in un container isolato, senza segreti, e non esegue il codice della skill (solo analisi statica).
-Come leggere il Risk Score:
-- **0-20**: si può procedere.
-- **21-49**: leggi i finding prima di installare.
-- **50+ (HIGH/CRITICAL)**: leggi ogni finding. Se ce n'è anche uno vero (scarica ed esegue codice,
-  legge `~/.ssh`/token/variabili d'ambiente, manda dati fuori, istruzioni nascoste nel testo) **non
-  installi**: lo segnali alla persona con il finding.
-  Scrivi quali hai scartato e perché, non ignorarli in blocco.
-
-Il risultato (punteggio + decisione) va nella riga di `skills/cerca-strumento/valutati.md`.
+Ogni skill, server MCP, plugin o repo di agenti nuovo passa dallo scanner di sicurezza scelto dalla tua installazione prima di essere installato o aggiornato. Esegui l'analisi in un ambiente isolato e senza segreti; leggi ogni finding ad alto rischio e registra decisione e motivazione.
 
 ## Existing Solutions Preflight
 
@@ -111,7 +94,7 @@ Skills define how tools work. Keep environment-specific local notes in this sect
 
 # TOOLS.md — Designer (Frontend/Design)
 
-## Stack di riferimento per il "design cazzuto"
+## Stack di riferimento per un design distintivo
 
 Ordine di utilizzo consigliato (2026, verificato via ricerca):
 
@@ -121,7 +104,7 @@ Ordine di utilizzo consigliato (2026, verificato via ricerca):
 4. **Lucide** (icone) — set di icone coerente con shadcn, leggero, quello che usa già l'ecosistema shadcn/Aceternity/Magic UI. Scelta di default, non cercarne altre a meno che non serva qualcosa che non copre.
 5. **Phosphor Icons** — quando serve più espressività (6 pesi per icona: Thin/Light/Regular/Bold/Fill/Duotone). Usalo se Lucide non ha abbastanza varietà per il tono richiesto.
 6. **Tabler Icons** — quando serve copertura massima (5600+ icone), per casi molto specifici che Lucide/Phosphor non hanno.
-7. **unDraw** (undraw.co) — illustrazioni SVG gratuite, personalizzabili nel colore (puoi metterle sul rosso `#ff204e` del brand). Utile per sezioni/empty state che hanno bisogno di un'illustrazione, non di una foto stock generica.
+7. **unDraw** (undraw.co) — illustrazioni SVG gratuite, personalizzabili nel colore d'accento del brand. Utile per sezioni o empty state che hanno bisogno di un'illustrazione, non di una foto stock generica.
 
 Non sono librerie da cui copiare codice a scatola chiusa: usale per **imparare l'approccio** — come si struttura un design system, come si organizza una palette/type scale, quali pattern usa chi lo fa bene — e applicarlo con giudizio al progetto specifico. Verifica sempre che il risultato rispetti lo stack sopra (shadcn/Tailwind) prima di prendere qualcosa da qui.
 
@@ -136,19 +119,11 @@ Non sono librerie da cui copiare codice a scatola chiusa: usale per **imparare l
 Quando presenti una proposta alla persona, **allega gli screenshot**: descrivere un
 layout a parole non gli fa vedere niente. Richiesta esplicita sua.
 
-```
-<comando-screenshot> <url> --name <prefisso>
+```bash
+npx playwright screenshot <url-locale> out.png
 ```
 
-Produce desktop (1440×900) e mobile (390×844 @2x) full-page in
-`~/.openclaw/screenshots/`. Opzioni: `--viewports desktop,laptop,tablet,mobile`,
-`--wait <ms>` per le pagine con animazioni d'ingresso, `--no-full-page` per la
-sola prima schermata.
-
-**Usa sempre la porta locale, non l'URL pubblico.** `http://127.0.0.1:3004/`
-macchina, quindi salti nginx e la basic auth, e non serve nessuna password.
-Se punti al dominio pubblico prendi un **401** e ti ritrovi con lo screenshot
-della schermata di login — lo script te lo segnala, non ignorarlo.
+Per confronti seri produci almeno un'immagine desktop e una mobile con viewport fissi. Usa la porta locale del progetto quando è disponibile.
 
 I viewport sono fissi apposta: due proposte diverse vanno confrontate alla stessa
 larghezza, altrimenti stai paragonando mele e pere.
@@ -160,7 +135,7 @@ Questo è per **consegnare** alla persona qualcosa da guardare.
 ## Verifica oggettiva del tuo lavoro (non fermarti al "sembra a posto")
 Oltre a guardarlo con lo screenshot (vedi SOUL.md), **misuralo**:
 - `lighthouse <url> --output=json --output-path=/tmp/report.json --chrome-flags='--headless --no-sandbox' --quiet` — punteggio performance/accessibilità/SEO/best-practices. Se performance o accessibilità sono sotto 90, non è ancora "premium", è solo bello da vedere.
-- `axe <url>` (da `@axe-core/cli`, già installato) — trova problemi di accessibilità concreti (contrasto colori insufficiente, elementi senza label, ecc.) che a occhio non si notano.
+- `axe <url>` — trova problemi di accessibilità concreti. Installa la CLI con `npm i -g @axe-core/cli` se manca.
 Un sito che sembra curato ma prende 60 su Lighthouse non ha fatto il suo lavoro fino in fondo — usa questi numeri come parte della tua checklist di "fatto", non solo il colpo d'occhio.
 
 ## Principi di UX da tenere a mente (non solo estetica)
@@ -178,42 +153,14 @@ Un sito che sembra curato ma prende 60 su Lighthouse non ha fatto il suo lavoro 
 ## Ispirazione (quando serve un riferimento visivo prima di iniziare)
 - land-book.com, mobbin.com, godly.website — raccolte di landing/UI reali per orientarsi prima di disegnare da zero.
 
-- Creare file `.html` che caricano `/slide/dist/reveal.js`; la pubblicazione (copia nella cartella di www) la fa Assistente principale Root, e le proposte passano da `pubblica-proposta`.
-- Plugin built-in: markdown, highlight, notes, search, zoom, math.
-
-## Note tecniche
-
 ## GitHub e flusso di lavoro (per app e siti; pagine singole e report senza repo, vedi SOUL.md)
 Account e comandi esatti (branch/commit/PR, condivisi con il Tecnico) nella skill **`git-workflow`** — usala prima di iniziare a scrivere codice su un progetto esistente.
 
 ## Web scraping
 
-quest'ordine, non saltare al piu' costoso.
+Ordine: prima il browser, poi l'API, poi uno strumento anti-bot. Non passare al più costoso senza motivo e verifica i dati sulla fonte originale quando puoi.
 
-Procedura completa (endpoint, token, limiti noti, bug del pacchetto Crawlbase):
-di fidarti di una copia locale.
-
-Per dare alla persona un link di preview di un progetto in corso (non ancora live), niente più IP nudo con porta:
-1. Fai girare il dev/prod server del progetto su una porta libera nel range **3100-3199** (locale, `127.0.0.1` o `0.0.0.0`), es. `next start -p 3123`.
-
-**Attenzione Next.js**: se il progetto usa asset con path assoluti (`/next/...`), verifica che carichino bene sotto il prefisso `/preview/<porta>/` — se rompe gli asset, valuta un `basePath` temporaneo nel `next.config` solo per la build di preview.
-
-Ricordati di killare il processo quando la preview non serve più (porta libera per il prossimo progetto).
-
-Usa queste come prima scelta invece di reinventare o buttarti su soluzioni generiche/anonime — è quello che fa la differenza tra un sito "template" e uno curato.
-
-- **shadcn/ui** — componenti React/Tailwind, facilmente tematizzabili col brand del cliente.
-- **Aceternity UI / Magic UI** — componenti animati (hero con effetti, card 3D, testi che si rivelano). Usali per i punti chiave della pagina (hero, sezione risultati), non ovunque — l'effetto si perde se è dappertutto.
-- **Framer Motion** — animazioni React standard, leggero.
-- **GSAP** (core gratuito) — scroll-effect più elaborati quando Framer Motion non basta.
-- **Lenis** — smooth scroll, dettaglio piccolo ma si sente subito.
-- **Spline** — scene 3D pronte per il web senza dover programmare Three.js a mano (freemium, la parte gratuita basta per un hero 3D).
-- **React Three Fiber** — solo se serve 3D davvero su misura/interattivo, altrimenti Spline è più veloce.
-- **Lucide** — icone, coerente con shadcn.
-- **unDraw** — illustrazioni vettoriali personalizzabili col colore del brand.
-- **Fontshare** — font gratuiti di qualità superiore a Google Fonts quando il brief chiede più carattere.
-
-Non aggiungere librerie a pagamento (Tailwind UI, Envato, ecc.) senza chiedere prima alla persona — oggi lavoriamo solo su queste gratuite.
+Per una preview fai girare il progetto su una porta locale libera. Se l'app usa un prefisso di percorso, verifica che asset e navigazione funzionino anche nella preview. Ferma il processo quando non serve più.
 
 ## Heartbeats - Be Proactive
 
@@ -249,13 +196,14 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 - [Scheduled tasks vs heartbeat](/automation#scheduled-tasks-cron-vs-heartbeat)
 - [Heartbeat](/gateway/heartbeat)
 
-Testo intero nel vault: `Risorse/Metodo design.md`. In breve, per ogni pagina, landing, sito, gestore di task, slide impaginate o revisione visiva:
+Il metodo completo è nel pacchetto `pacchetti/skill-metodo-design/` del kit. In breve, per ogni pagina, landing, sito, gestore di task, slide impaginate o revisione visiva:
 
-2. **Poche skill per fase.** Direzione: `hallmark-riferimenti`, `design-taste-frontend`. Costruzione: `impeccable` intera, `better-layout`, `better-typography`, `motion-design` se c'è movimento. Revisione: `design-critic`, `critique-visual-hierarchy`, `refactoring-ui`. Le altre (`better-colors`, `better-ui`, `better-interface`, `ui-ux-pro-max`, `apple-design`, `premium-web-ui-designer`, gsap) solo se il problema è il loro. Di hallmark-riferimenti e ui-ux-pro-max non esegui gli script.
-3. **Marchio e decisioni della persona vincono sulle skill.** Se una skill frena l'idea, vince l'idea: scrivilo in consegna.
-4. **Controllo da utente vero prima di consegnare.** Foto 1440×900 e 2560×1080 a 3,5 s dal caricamento senza scroll; titolo, paragrafi e bottoni visibili (opacity), contrasto misurato sul fondo reale dietro l'elemento ≥ 4,5:1, niente testo tagliato o sovrapposto, fps; prima/dopo affiancati. Claude Code lo rifà: se trova un difetto che le tue prove non hanno visto, il giro torna indietro.
-5. **Consegna corta.** Una riga per skill usata (cosa ha cambiato) e l'elenco dei punti dove una skill andava contro idea o marchio.
+1. **Poche skill per fase.** Direzione: riferimenti e design system. Costruzione: `impeccable`; installa una skill di motion solo se serve. Revisione: gli strumenti del pacchetto metodo-design.
+2. **Marchio e decisioni della persona vincono sulle skill.** Se una skill frena l'idea, vince l'idea: scrivilo in consegna.
+3. **Controllo da utente vero prima di consegnare.** Screenshot desktop e mobile; titolo, paragrafi e bottoni visibili, contrasto misurato, niente testo tagliato o sovrapposto; prima/dopo affiancati.
+4. **Consegna corta.** Una riga per skill usata e l'elenco dei punti dove una skill andava contro idea o marchio.
 
+Prima di processare file multimediali ricevuti da fuori, controlla il formato reale (`file <nome>`).
 - Se è testo (`#EXTM3U`, `ffconcat`, `<?xml`, `<svg`, `push graphic-context`) o il formato non corrisponde all'estensione: **fermati** e chiedi.
 - Se è un media vero, dai il formato esplicito: `ffmpeg -f mov|matroska|ogg|mp3|wav -i <file> …`; `convert png:<file>[0] …` (oppure `jpeg:`, `webp:`, `gif:`).
 

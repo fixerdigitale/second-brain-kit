@@ -15,7 +15,7 @@
       "sistemista": {"name":"Sistemista","workspace":"~/.openclaw/workspaces/sistemista","model":{"primary":"anthropic/claude-sonnet"},"skills":["git-workflow","review-gate","cerca-strumento","soluzioni","health-check","github"],"tools":{"deny":["group:messaging"]}},
       "ricercatore": {"name":"Ricercatore","workspace":"~/.openclaw/workspaces/ricercatore","model":{"primary":"anthropic/claude-sonnet"},"skills":["review-gate","brief-ricerca","ricerca-mercato","web-research","video-understanding","convert-documents-to-markdown","very-long-text-summarization","cerca-strumento"],"tools":{"deny":["group:runtime","group:infrastructure"]}},
       "analista": {"name":"Analista","workspace":"~/.openclaw/workspaces/analista","model":{"primary":"anthropic/claude-sonnet"},"skills":["review-gate","commenti-doc","soluzioni","convert-documents-to-markdown"],"tools":{"deny":["group:messaging","group:infrastructure"]}},
-      "pm-esterno": {"name":"PM collaboratori","workspace":"~/.openclaw/workspaces/pm-esterno","model":{"primary":"anthropic/claude-sonnet"},"skills":[],"tools":{"profile":"messaging","deny":["group:sessions","group:fs","group:runtime","group:web","group:memory","group:nodes","exec","read","write","edit","apply_patch","web_fetch","memory_get","memory_search"]}}
+      "pm-esterno": {"name":"PM collaboratori","workspace":"~/.openclaw/workspaces/pm-esterno","model":{"primary":"anthropic/claude-sonnet"},"skills":[],"tools":{"profile":"messaging","allow":["memory_search"],"deny":["group:sessions","group:fs","group:runtime","group:web","group:nodes","exec","read","write","edit","apply_patch","web_fetch","memory_get"]}}
     }
   }
 }
