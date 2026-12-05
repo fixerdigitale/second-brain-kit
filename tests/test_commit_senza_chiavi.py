@@ -3,7 +3,7 @@ import shutil
 import subprocess
 import zipfile
 
-from conftest import FINTO_GITHUB, PACCHETTI, SCRIPTS, env_pulito
+from conftest import FINTO_GITHUB, PACCHETTI, SCRIPTS, env_pulito, solo_posix
 
 
 PACCHETTO = PACCHETTI / "sicurezza-commit-senza-chiavi"
@@ -17,6 +17,7 @@ def test_copia_scanner_identica():
     assert (PACCHETTO / "cerca_segreti.py").read_bytes() == (SCRIPTS / "cerca_segreti.py").read_bytes()
 
 
+@solo_posix
 def test_hook_blocca_chiave_e_lascia_passare_file_pulito(tmp_path):
     home = tmp_path / "home"
     hooks = home / ".config/second-brain-kit/git-hooks"
@@ -49,6 +50,7 @@ def test_hook_blocca_chiave_e_lascia_passare_file_pulito(tmp_path):
     assert git(repo, env, "config", "--global", "--unset", "core.hooksPath").returncode == 0
 
 
+@solo_posix
 def test_hook_preferisce_gitleaks_quando_presente(tmp_path):
     binario = tmp_path / "bin"
     binario.mkdir()
@@ -66,6 +68,7 @@ def test_hook_preferisce_gitleaks_quando_presente(tmp_path):
     assert "git --pre-commit --staged --redact" in registro.read_text(encoding="utf-8")
 
 
+@solo_posix
 def test_hook_senza_gitleaks_blocca_docx_e_nome_pem_in_stage(tmp_path):
     home = tmp_path / "home"
     hooks = home / ".config/second-brain-kit/git-hooks"
@@ -97,6 +100,7 @@ def test_hook_senza_gitleaks_blocca_docx_e_nome_pem_in_stage(tmp_path):
     assert valore_finto not in r.stdout + r.stderr
 
 
+@solo_posix
 def test_hook_ripiega_sullo_scanner_se_gitleaks_non_conosce_git(tmp_path):
     binario = tmp_path / "bin"
     binario.mkdir()
@@ -127,6 +131,7 @@ def _ambiente_hook(tmp_path, con_gitleaks=None):
     return env_pulito(home=home, PATH=binario, GIT_CONFIG_GLOBAL=home / ".gitconfig")
 
 
+@solo_posix
 def test_hook_mostra_l_output_redatto_di_gitleaks_quando_blocca(tmp_path):
     env = _ambiente_hook(tmp_path, "#!/bin/sh\necho 'Finding: REDACTED' >&2\necho 'File: config.txt' \nexit 1\n")
     assert "--redact" in (PACCHETTO / "pre-commit").read_text(encoding="utf-8")
@@ -135,6 +140,7 @@ def test_hook_mostra_l_output_redatto_di_gitleaks_quando_blocca(tmp_path):
     assert "Finding: REDACTED" in r.stderr and "File: config.txt" in r.stderr
 
 
+@solo_posix
 def test_hook_riserva_mostra_il_percorso_originale_non_quello_temporaneo(tmp_path):
     env = _ambiente_hook(tmp_path)
     hook = tmp_path / "hook"

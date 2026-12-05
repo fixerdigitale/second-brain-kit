@@ -5,7 +5,7 @@ import sys
 
 import pytest
 
-from conftest import PACCHETTI, env_pulito, esegui
+from conftest import PACCHETTI, env_pulito, esegui, solo_posix
 
 SCRIPT = PACCHETTI / "ricerca-trascrizioni-locali" / "trascrivi.py"
 
@@ -14,6 +14,7 @@ def test_help():
     assert esegui(SCRIPT, "--help").returncode == 0
 
 
+@solo_posix
 def test_scrive_txt_e_srt_con_whisper_finto(tmp_path):
     sorgente = tmp_path / "lezione.mp4"
     sorgente.write_bytes(b"media finto")
@@ -51,6 +52,7 @@ def test_file_mancante_esce_2(tmp_path):
     assert esegui(SCRIPT, tmp_path / "manca.wav").returncode == 2
 
 
+@solo_posix
 def test_nome_con_punti_non_viene_tagliato_e_nome_con_trattino_e_assoluto(tmp_path):
     sorgente = tmp_path / "-call 2026.12.04.mp4"
     sorgente.write_bytes(b"media finto")

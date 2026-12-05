@@ -2,12 +2,13 @@ import json
 import os
 import importlib.util
 
-from conftest import PACCHETTI, env_pulito, esegui
+from conftest import PACCHETTI, env_pulito, esegui, solo_posix
 
 
 PACCHETTO = PACCHETTI / "memoria-contraddizioni-notturne"
 
 
+@solo_posix
 def test_claude_finto_scrive_rapporto_e_hook_mostra_massimo_cinque(tmp_path):
     home = tmp_path / "home"
     memoria = home / ".claude/projects/progetto/memory"
@@ -78,6 +79,7 @@ def test_hook_contraddizioni_utf8_con_stdio_cp1252(tmp_path):
     assert r.returncode == 0 and "attività.md" in r.stdout and "🚀" in r.stdout
 
 
+@solo_posix
 def test_aperte_confronta_il_nome_del_file_anche_senza_md_e_tiene_le_voci_senza_file(tmp_path):
     memoria = tmp_path / "memory"; memoria.mkdir()
     (memoria / "a.md").write_text("uno\n", encoding="utf-8")

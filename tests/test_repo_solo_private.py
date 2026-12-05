@@ -1,6 +1,6 @@
 import os
 
-from conftest import PACCHETTI, env_pulito, esegui
+from conftest import PACCHETTI, env_pulito, esegui, solo_posix
 
 
 SCRIPT = PACCHETTI / "sicurezza-repo-solo-private" / "repo_solo_private.py"
@@ -24,6 +24,7 @@ esac
     return binario
 
 
+@solo_posix
 def test_avvisa_senza_modificare_e_applica_solo_dopo_si(tmp_path):
     ammessi = tmp_path / "ammessi.txt"
     ammessi.write_text("gruppo/ammesso\n", encoding="utf-8")
@@ -39,6 +40,7 @@ def test_avvisa_senza_modificare_e_applica_solo_dopo_si(tmp_path):
     assert "persona/aperto --visibility private" in registro.read_text(encoding="utf-8")
 
 
+@solo_posix
 def test_organizzazioni_su_due_pagine_ed_eof_senza_terminale(tmp_path):
     binario = tmp_path / "bin"; binario.mkdir()
     gh = binario / "gh"

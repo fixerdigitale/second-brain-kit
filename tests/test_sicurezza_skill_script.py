@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from conftest import PACCHETTI, env_pulito, esegui
+from conftest import PACCHETTI, env_pulito, esegui, solo_posix
 
 
 def _modulo(nome, script):
@@ -117,6 +117,7 @@ def test_versioni_locali_separa_un_commit_che_inizia_con_trattino(monkeypatch, t
     assert visto["args"][-2:] == ["--end-of-options", "-falso:file.txt"]
 
 
+@solo_posix
 def test_immagine_con_codex_finto_e_senza_codex(tmp_path):
     script = PACCHETTI / "skill-media" / "immagine.py"
     home = tmp_path / "home"; codex_home = tmp_path / "codex-home"; bin_dir = tmp_path / "bin"; bin_dir.mkdir()

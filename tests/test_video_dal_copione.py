@@ -5,7 +5,7 @@ import stat
 import subprocess
 import sys
 
-from conftest import PACCHETTI, env_pulito, esegui
+from conftest import PACCHETTI, env_pulito, esegui, solo_posix
 
 BASE = PACCHETTI / "skill-video-dal-copione" / "video-director" / "scripts"
 TIMELINE = BASE / "check_timeline.py"
@@ -29,6 +29,7 @@ def test_timeline_help_e_file_valido(tmp_path):
     assert risultato.returncode == 0, risultato.stdout + risultato.stderr
 
 
+@solo_posix
 def test_qa_video_con_ffmpeg_finti(tmp_path):
     video = tmp_path / "prova.mp4"
     video.write_bytes(b"video finto per il test")

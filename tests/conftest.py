@@ -66,3 +66,10 @@ def casa(tmp_path):
     for d in ("Desktop", "Documents", "Downloads", ".claude/projects", ".ssh"):
         (h / d).mkdir(parents=True)
     return h
+
+
+# Tests that build fake programs as `#!/bin/sh` scripts, use symlinks or Unix permissions.
+# On Windows the package scripts still run in the other tests; these fakes don't.
+solo_posix = pytest.mark.skipif(
+    sys.platform.startswith("win"),
+    reason="fake programs as sh scripts, symlinks or Unix permissions: not on Windows")

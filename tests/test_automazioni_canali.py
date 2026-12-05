@@ -7,10 +7,11 @@ import shutil
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 import pytest
 
-from conftest import PACCHETTI, env_pulito, esegui
+from conftest import PACCHETTI, env_pulito, esegui, solo_posix
 
 
 def _modulo(nome, script):
@@ -28,6 +29,7 @@ def _claude_finto(bin_dir, testo="risultato finto"):
     return bin_dir
 
 
+@solo_posix
 def test_ponte_telefono_ciclo_normale_e_id_duplicato(tmp_path):
     script = PACCHETTI / "automazioni-ok-dal-telefono" / "ponte_telefono.py"
     home = tmp_path / "home"; lavoro = tmp_path / "lavoro"; lavoro.mkdir()
@@ -64,12 +66,16 @@ def test_ferma_sessioni_chiude_solo_quella_vecchia_e_libera(tmp_path):
     # Un processo finto che si chiama «claude»: un collegamento all'interprete Python.
     # Non una copia di `sleep`: su Ubuntu è un programma unico per tutti i comandi
     # (sceglie dal nome con cui parte) e sul Mac i programmi di sistema non si copiano.
+    # Sul Python «framework» del Mac, bin/python è un lanciatore che rimette il proprio
+    # percorso al posto del nome: il collegamento punta all'interprete vero dentro Python.app.
+    interprete = Path(sys.base_prefix) / "Resources/Python.app/Contents/MacOS/Python"
+    interprete = interprete if interprete.is_file() else Path(sys.executable)
     home = tmp_path / "home"; env = env_pulito(home=home)
     processi = []
     try:
         for nome, stato in (("vecchia", "libera"), ("attiva", "attiva"), ("aperta", "aperta")):
             lavoro = tmp_path / nome; lavoro.mkdir()
-            claude = lavoro / "claude"; claude.symlink_to(sys.executable)
+            claude = lavoro / "claude"; claude.symlink_to(interprete)
             processo = subprocess.Popen([str(claude), "-c", "import time; time.sleep(600)"], cwd=lavoro)
             processi.append((nome, processo))
             cartella_sessione = home / ".claude/projects" / re.sub(r"[^A-Za-z0-9]", "-", str(lavoro))
@@ -168,6 +174,7 @@ def test_cartella_cliente_rifiuta_separatori_e_nomi_riservati_windows(tmp_path, 
     assert not (modulo.RADICE / nome).exists()
 
 
+@solo_posix
 def test_lavora_interno_normale_e_permessi_sbagliati(tmp_path):
     script = PACCHETTI / "canali-lavori-in-background" / "lavora.py"
     risultati = tmp_path / "risultati"; lavoro = tmp_path / "lavoro"; lavoro.mkdir()

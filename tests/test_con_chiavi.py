@@ -3,7 +3,7 @@ import sys
 import importlib.util
 import pytest
 
-from conftest import PACCHETTI, env_pulito, esegui
+from conftest import PACCHETTI, env_pulito, esegui, solo_posix
 
 
 SCRIPT = PACCHETTI / "sicurezza-segreti-file-unico" / "con_chiavi.py"
@@ -84,6 +84,7 @@ def test_su_windows_risolve_il_comando_con_which(monkeypatch):
     assert visto["comando"] == ["C:\\bin\\npx.cmd", "-v"]
 
 
+@solo_posix
 def test_comando_non_eseguibile_da_126_senza_traceback(tmp_path):
     env_file = tmp_path / "chiavi.env"; env_file.write_text("A=1\n", encoding="utf-8")
     nomi = tmp_path / "nomi.txt"; nomi.write_text("A\n", encoding="utf-8")
