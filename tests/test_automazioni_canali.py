@@ -61,16 +61,16 @@ def test_ferma_sessioni_lista_tieni_e_argomento_mancante(tmp_path):
 @pytest.mark.skipif(sys.platform.startswith("win"), reason="su Windows il pacchetto usa psutil")
 def test_ferma_sessioni_chiude_solo_quella_vecchia_e_libera(tmp_path):
     script = PACCHETTI / "automazioni-pulizia-sessioni-ferme" / "ferma_sessioni.py"
-    sleep = shutil.which("sleep")
-    if not sleep:
-        pytest.skip("sleep non disponibile")
+    # Un processo finto che si chiama «claude»: un collegamento all'interprete Python.
+    # Non una copia di `sleep`: su Ubuntu è un programma unico per tutti i comandi
+    # (sceglie dal nome con cui parte) e sul Mac i programmi di sistema non si copiano.
     home = tmp_path / "home"; env = env_pulito(home=home)
     processi = []
     try:
         for nome, stato in (("vecchia", "libera"), ("attiva", "attiva"), ("aperta", "aperta")):
             lavoro = tmp_path / nome; lavoro.mkdir()
-            claude = lavoro / "claude"; shutil.copy2(sleep, claude); claude.chmod(0o755)
-            processo = subprocess.Popen([str(claude), "600"], cwd=lavoro)
+            claude = lavoro / "claude"; claude.symlink_to(sys.executable)
+            processo = subprocess.Popen([str(claude), "-c", "import time; time.sleep(600)"], cwd=lavoro)
             processi.append((nome, processo))
             cartella_sessione = home / ".claude/projects" / re.sub(r"[^A-Za-z0-9]", "-", str(lavoro))
             cartella_sessione.mkdir(parents=True)

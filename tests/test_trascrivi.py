@@ -1,6 +1,9 @@
 """trascrivi.py con ffmpeg e faster_whisper finti, senza rete o modelli."""
 import os
 import stat
+import sys
+
+import pytest
 
 from conftest import PACCHETTI, env_pulito, esegui
 
@@ -71,6 +74,8 @@ def test_nome_con_punti_non_viene_tagliato_e_nome_con_trattino_e_assoluto(tmp_pa
     assert str(sorgente.resolve()) in comando
 
 
+# Finge un Mac cambiando os.name: su Windows romperebbe pathlib nel resto della prova.
+@pytest.mark.skipif(sys.platform.startswith("win"), reason="simula un Mac cambiando os.name")
 def test_memoria_macos_usa_sysctl_se_sysconf_non_disponibile(monkeypatch):
     import importlib.util
     spec = importlib.util.spec_from_file_location("trascrivi_macos", SCRIPT)
