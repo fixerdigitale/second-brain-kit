@@ -131,7 +131,7 @@ Chat apps  ->  Gateway (always on)  ->  Agent
 | Director and specialists | A main agent that routes, specialists behind it, wired with *bindings* |
 | Brief, work, check, a person's ok | You build it with instructions and reviewers: the software gives you the parts, not the process |
 
-For an example of a team by role see [A team of agents by role](../catalog/agenti/agenti-squadra-per-ruolo.md).
+For an example of a team by role see [A team of agents by role](../catalog/agenti/agenti-squadra-per-ruolo.md); the ready files (agents for OpenClaw and for Claude Code, with their skills) are in the [package](../pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md).
 
 ### Installing: on your computer or on a server
 

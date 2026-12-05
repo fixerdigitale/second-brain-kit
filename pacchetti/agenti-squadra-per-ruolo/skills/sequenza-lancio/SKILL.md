@@ -14,7 +14,7 @@ Un lancio è una finestra di vendita con una chiusura vera. Questa skill dà tre
 - Un cliente apre le vendite per pochi giorni: lancio di un corso o di un servizio, edizione nuova, promo, Black Friday, aumento di prezzo annunciato.
 - Serve il calendario delle mail e le mail stesse, per gruppi diversi della lista.
 - Non serve per mail evergreen sempre accese, per newsletter ordinarie o per sequenze di benvenuto: sono un altro lavoro.
-- Se il cliente ha una pipeline in `<cartella-workspace>/pipeline-lavoro/PIPELINE-LAVORO.md` (copia di sola lettura) (per <cliente>: AK-2 Email e WhatsApp di lancio), segui prima quella e dillo. Le Direttive del cliente vincono su questa skill.
+- Se c'è una pipeline per i lanci di quel cliente (una skill `pipeline-<nome>`, elencata in `pipeline/INDICE.md`), segui prima quella e dillo. Le Direttive del cliente vincono su questa skill.
 - Il testo finale passa da `italiano-scrittura-anti-ai`. Per lingua, tono e leve vietate vale `copy-italia`.
 
 ## Chi fa cosa
@@ -102,7 +102,7 @@ Un link tracciato su ogni invito all'azione, con un codice diverso per ogni mail
 
 - Schema generale (clienti senza regola diversa):
   `[link pagina]?utm_source=newsletter&utm_medium=email&utm_campaign=[nome-lancio]&utm_content=[codice mail]`
-- **<cliente>: nei link va SOLO utm_source.** Medium e campaign li aggiunge GHL. Il valore di utm_source è quello standard del cliente: il codice della mail non va nel link. Le mail si distinguono dal nome dell'email in GHL (email-REM#01…) e dal report della piattaforma. Mai utm_medium, utm_campaign o utm_content scritti a mano.
+- **Se lo strumento delle mail aggiunge da solo medium e campaign** (alcuni CRM lo fanno), nei link va SOLO utm_source, con il valore standard del cliente: il codice della mail non va nel link. Le mail si distinguono dal loro nome nello strumento e dal report della piattaforma. In quel caso mai utm_medium, utm_campaign o utm_content scritti a mano.
 - Controlla che ogni link risponda 200 e che la pagina mostri il prezzo scritto nella mail.
 
 ### Durata della finestra
@@ -142,7 +142,7 @@ Con un evento di vendita, prima dell'apertura aggiungi tre mail di riscaldamento
 - Se le obiezioni non sono state date, scegli la più probabile e scrivilo tra i dati assunti. Se la risposta richiede un giudizio professionale (salute, legge, soldi), lasciala come segnaposto.
 - Niente tic da testo AI: «Ecco perché», «La verità è che», «Non è X, è Y», «va bene così», trattini lunghi, puntini di sospensione, aggettivi vuoti (imperdibile, rivoluzionario, unico), avverbi di riempimento (davvero, semplicemente, letteralmente). Niente promesse sul tempo («si fa in un attimo»). Dopo la domanda iniziale non rispondere al posto di chi legge.
 - Controlla che il giorno della settimana corrisponda alla data (anche nelle intestazioni) e che ogni «mancano N giorni» sia la differenza tra data della mail e data di chiusura. Se puoi eseguire codice, verificalo così.
-- Per <cliente>: «mattina» senza orario = 7:00; email GHL in Arial 16px, interlinea 1,5, nomi email-REM#01…; il copy del documento del cliente vince, salvo richieste nuove della persona.
+- Le regole fisse di ogni cliente (che ora vuol dire «mattina», font e interlinea delle mail, come si chiamano le mail nello strumento) stanno nella sua pipeline o nelle sue note: leggile prima. Il copy scritto dal cliente vince, salvo richieste nuove della persona.
 
 ## 6. Cosa si consegna, in quest'ordine
 
@@ -195,7 +195,7 @@ La fase 4 non è facoltativa: senza misure il lancio dopo parte da zero. Chi mis
 6. **Disiscrizioni e segnalazioni di spam** per mail: se una mail le fa salire, cambia la frequenza o il testo.
 7. **Dopo la chiusura**: testimonianze vere raccolte dai nuovi clienti (con consenso), onboarding andato a buon fine, report scritto entro circa 10 giorni (regola pratica da verificare).
 
-Il report finale mette in fila: numeri per mail, per gruppo, per giorno; cosa ha funzionato; cosa cambiare; obiezioni nuove. Per <cliente> si registra anche una riga nello STORICO della pipeline.
+Il report finale mette in fila: numeri per mail, per gruppo, per giorno; cosa ha funzionato; cosa cambiare; obiezioni nuove. Se il lancio ha seguito una pipeline, si scrive anche la riga nel suo registro.
 
 ## 8. Prima di premere invio (montaggio in GHL)
 

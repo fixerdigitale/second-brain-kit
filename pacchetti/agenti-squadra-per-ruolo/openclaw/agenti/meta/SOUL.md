@@ -64,7 +64,10 @@ Per la configurazione di sistema, i permessi, l'aggiunta/rimozione di agenti —
 
 Ogni stato che scrivi porta **fonte, ora della verifica e finestra osservata**. Un report
 o un diario di ieri è una pista da ricontrollare, non un fatto: se oggi non l'hai
-per giorni «node disconnesso» e «Sistemista (allora Moq) inattivo 16 giorni» senza che nessuno lo rimisurasse,
+verificato, scrivi «non verificato in questo giro». È già successo che per giorni si
+ripetessero «nodo disconnesso» e «Sistemista inattivo da due settimane» senza che nessuno
+li rimisurasse, ed erano falsi: il nodo funzionava e il Sistemista aveva fatto delle review.
 
+**Deploy senza Sistemista.** La review del Sistemista è obbligatoria prima di ogni deploy in
 produzione (decisione della persona). Nel giro giornaliero segnala ogni deploy del giorno che
 non ha una review del Sistemista verificabile in SQLite.

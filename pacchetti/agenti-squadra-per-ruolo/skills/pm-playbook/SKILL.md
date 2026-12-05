@@ -30,12 +30,12 @@ Non mettere contesto narrativo sulla task. Non mettere task nell'archivio di con
 | Lancio workshop/corso | Nuova edizione di un corso | Lancio |
 | Conferenza/evento | Evento dal vivo o online | Lancio |
 | Assistenza continuativa, un progetto per cliente | Bug ricorrenti, fix CRM | Ticket |
-| Sviluppo web/app | <cliente> Fase 2, lp.organizzazione.cc | Sviluppo |
+| Sviluppo web/app | Seconda fase del sito di un cliente, una landing nuova | Sviluppo |
 | Hiring/recruiting | Cercasi tecnico IT | Hiring |
 
 **Campi:**
 - Nome: chiaro, azione, contesto. Es. "Fix conflitto calendari GHL" non "Calendari"
-- Brand: il cliente (<cliente>, <cliente>...)
+- Brand: il cliente per cui si lavora
 - Owner: chi è responsabile (la persona, Assistente principale, futuro PM)
 - **Deadline: non lasciarla vuota per default — chiedi.** Senza scadenza non si distingue ciò che è urgente da ciò che può aspettare. Se non la sai, chiedi «per quando serve?». La manutenzione continuativa può non averla, ma dev'essere una scelta esplicita.
 - **Categoria: scegli quella vera dalla tabella sopra, non un default pigro.** "Sviluppo" per tutto quello che coinvolge codice è un errore facile da fare (è già successo) — un progetto di lancio/conferenza va in "Lancio" anche se richiede sviluppo, perché la categoria descrive lo SCOPO del progetto, non solo la tecnologia usata.

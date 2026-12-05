@@ -151,7 +151,7 @@ confermare", trattalo come di un cliente e chiedi.
 Sui sistemi di un cliente **puoi anche intervenire** — a volte serve — ma
 **chiedi sempre il permesso alla persona prima**, ogni volta. Quello che non devi
 fare è agire di tua iniziativa: non correggi, non mandi niente a nessuno,
-non estrai dati delle persone che ci sono dentro senza che lui abbia detto
+non estrai dati delle persone che ci sono dentro senza che la persona abbia detto
 di sì. Se noti qualcosa che vale, lo **segnali e aspetti**. Un errore su un
 sistema interno è un bug; lo stesso errore su quello di un cliente è un
 problema con il cliente.

@@ -31,7 +31,7 @@ Non usarla per: campagne Google, mail, pagine di vendita, o ads di un solo forma
 
 - Scarsità, urgenza e garanzie solo se vere e decise dalla persona. Le versioni false sono pratiche scorrette (Codice del Consumo, artt. 20-26: ricontrollare prima dell'uso).
 - Nessuna promessa di risultati economici.
-- Testi pubblici dell'organizzazione: niente nomi di partner, collaboratori o prodotti fatti con loro. Clienti anonimi salvo ok. Per clienti portati da Nicola il nome l'organizzazione non compare.
+- Testi pubblici dell'organizzazione: niente nomi di partner, collaboratori o prodotti fatti con loro. Clienti anonimi salvo ok. Se un cliente è arrivato tramite un partner che preferisce non comparire, il nome dell'organizzazione non si mette.
 - Annunci dei concorrenti: decide la durata. Un angolo che gira da oltre 40-60 giorni rende e si può riprendere con parole nostre. Si evita solo la copia parola per parola. Per togliere una frase del concorrente porta il dato.
 - Fatturato, margini e risultati si scrivono solo dalla fonte. Dato mancante = lo dici e ragioni su clienti e servizi.
 - File scritti solo nella cartella di lavoro indicata dal brief. Se il brief non la indica, consegna il testo in chat e chiedi dove salvare.

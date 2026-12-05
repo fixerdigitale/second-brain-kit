@@ -131,7 +131,7 @@ App di chat  ->  Gateway (sempre acceso)  ->  Agente
 | Direttore e specialisti | Un agente principale che smista, specialisti dietro, istradati con i *binding* |
 | Brief, lavoro, controllo, ok di una persona | Lo costruisci tu con istruzioni e revisori: il software ti dà i pezzi, non il processo |
 
-Per un esempio di squadra per ruolo vedi [Una squadra di agenti per ruolo](../catalogo/agenti/agenti-squadra-per-ruolo.md).
+Per un esempio di squadra per ruolo vedi [Una squadra di agenti per ruolo](../catalogo/agenti/agenti-squadra-per-ruolo.md); i file pronti (agenti per OpenClaw e per Claude Code, con le loro skill) sono nel [pacchetto](../pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md).
 
 ### Installare: sul tuo computer o su un server
 

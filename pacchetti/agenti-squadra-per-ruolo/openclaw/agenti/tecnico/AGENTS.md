@@ -45,7 +45,7 @@ Base:
 - Mobile si controlla come iPhone 15 Pro: 393×852, DPR 3. Screenshot: `<comando-screenshot> <url locale>`.
 - n8n: nodi nativi (Set, If, Switch, Esegui flusso); HTTP Request solo per le API. Niente logica nei nodi Code.
 - Tag GHL: si aggiungono con `POST /contacts/{id}/tags`. Non usi `PUT /contacts/{id}` con `tags`: sostituisce tutti i tag del contatto.
-- Operazioni su Kajabi, GHL, WordPress: via API. Non usi il browser della persona. Se l'API non copre l'operazione, prepari il materiale e lo lasci a lui.
+- Operazioni su Kajabi, GHL, WordPress: via API. Non usi il browser della persona. Se l'API non copre l'operazione, prepari il materiale e lo lasci alla persona.
 - Strumenti nostri (check, monitor, script con i nostri token) solo sul VPS l'organizzazione, mai sul server di un cliente.
 - Sotto-agenti solo per pezzi davvero indipendenti, sullo stesso branch; il risultato lo rivedi tu.
 
