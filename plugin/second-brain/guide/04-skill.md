@@ -13,13 +13,13 @@ Per non riempire ogni conversazione, Claude apre da solo solo `onboarding` e `ai
 | `buone-maniere` | prima di modificare, cancellare, installare, pubblicare, inviare o spendere (le regole base sono già nel `CLAUDE.md`) |
 | `contro-parere` | quando la chiami tu (`/second-brain:contro-parere`); con il blocco del metodo nel `CLAUDE.md` le sue regole valgono sempre: controlla i fatti e ti dice quando non è d'accordo |
 | `salva-in-memoria` | quando vuoi salvare un fatto o una correzione (`/second-brain:salva-in-memoria`); prima di scrivere ti mostra cosa e dove |
-| `definisci-pipeline` | quando un lavoro si ripete |
+| `crea-pipeline` | quando un lavoro si ripete: lo trasforma in una pipeline (una skill con passi, controlli e 2-3 punti di ok) |
 | `smistamento` | quando la chiami tu (`/second-brain:smistamento`): domanda o lavoro, quale cliente, quanto è grande |
 | `soluzioni` | prima e dopo un problema tecnico |
 | `google-account` | quando un lavoro tocca file o email di Google |
 | `aiuto` | quando chiedi come funziona qualcosa (si apre da sola) |
 
-Le puoi anche chiamare a mano: `/second-brain:aiuto`, `/second-brain:definisci-pipeline`, e così via.
+Le puoi anche chiamare a mano: `/second-brain:aiuto`, `/second-brain:crea-pipeline`, e così via.
 
 ## Quando crearne una tua
 

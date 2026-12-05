@@ -4,7 +4,7 @@ titolo: "Pipeline di lavoro: le correzioni non si perdono più"
 area: skill
 dove_gira: PC
 livello: medio
-costo: "0 € in più; circa 30 minuti per il primo giro del documento"
+costo: "0 € in più; circa 20-30 minuti per la prima pipeline"
 pacchetto: "pacchetti/skill-pipeline-di-lavoro/"
 stato: "lo uso"
 ---
@@ -12,12 +12,12 @@ stato: "lo uso"
 
 **Il problema.** Ripetevo le stesse correzioni a ogni landing e a ogni preventivo. Finita la sessione, Claude se ne dimenticava. E non distinguevo le regole che valgono per tutti da quelle di un cliente solo.
 
-**Come l'ho risolto.** Un documento, `PIPELINE-LAVORO.md`: tipi di lavoro, pezzi riutilizzabili (copia di sicurezza, prova, copy del cliente, controllo su telefono), Direttive per ogni cliente e pipeline tipo × cliente. Più una skill che a ogni richiesta capisce se è un'informazione o un lavoro. Per un lavoro trova la pipeline, la dice in una riga e la segue un passo alla volta: prima «faccio X?», dopo «ho fatto questo, va bene?». Ogni mia correzione la scrive nel pezzo, se vale per tutti, o nelle Direttive del cliente, più una riga nello STORICO. La regola che seguo: la prima volta registro i passi, la seconda nasce la pipeline, la terza la ottimizzo.
+**Come l'ho risolto.** Per sette settimane ho tenuto tutte le pipeline in un documento unico: tipi di lavoro, pezzi comuni, regole per cliente, pipeline, con l'ok prima e dopo ogni passo. Poi ho contato: 40 pipeline scritte, 7 usate davvero, e la regola «dopo 5 ok di fila diventa automatico» mai contata da nessuno. Adesso ogni pipeline è una **skill** di una pagina (passi, chi li fa, controlli, 2-3 punti di ok, cosa non fa mai), creata con la skill `crea-pipeline` dopo che il lavoro è stato fatto almeno una volta. Accanto c'è un registro di una riga per giro, e uno script che dice quali passi si correggono e quando si può togliere un controllo. Il passaggio al formato a skill è di dicembre 2026: le pipeline che usavo di più erano già diventate skill, le altre le sto convertendo.
 
-**Perché così.** L'ho costruita dopo aver contato due mesi di task e di sessioni: i lavori veri erano 14 tipi, sempre quelli. Scritti una volta, non li rispiego più. Il check prima e dopo ogni passo mi lascia le decisioni, mentre l'AI fa il lavoro.
+**Perché così.** La regola delle tre volte (la prima registro, la seconda nasce la pipeline, la terza la ottimizzo) evita le pipeline immaginate. Una skill si carica solo quando serve e si passa a un collega così com'è; un documento lungo non lo apriva più nessuno. Le correzioni restano scritte dentro il passo a cui si riferiscono, e valgono per sempre.
 
-**Quando ti serve.** Se fai lavori simili per più clienti (pagine, preventivi, report, problemi tecnici) e ogni cliente ha le sue fisse.
+**Quando ti serve.** Se fai lavori simili più volte al mese (report, preventivi, pagine, controlli) e ogni volta rispieghi come si fanno. O se vuoi passare un lavoro a un collega o a un agente.
 
-**Quando non ti serve.** Se fai un lavoro diverso ogni volta, o lavori per un solo cliente con poche regole: ti basta il CLAUDE.md. Il check a ogni passo rallenta: per lavori da 10 minuti è troppo.
+**Quando non ti serve.** Se fai un lavoro diverso ogni volta, o un lavoro da 10 minuti con poche regole: ti basta il `CLAUDE.md`.
 
-**Come prenderlo.** Copia la skill in `~/.claude/skills/pipeline-lavoro/` e i due modelli in `<cartella-vault>/pipeline-lavoro/`, poi sostituisci il segnaposto del percorso. All'inizio il documento è quasi vuoto, ed è giusto così. Istruzioni passo passo: [LEGGIMI del pacchetto](../../pacchetti/skill-pipeline-di-lavoro/LEGGIMI.md).
+**Come prenderlo.** Con il plugin del kit: `/second-brain:crea-pipeline`. Senza plugin: copia `crea-pipeline/` e `pipeline-lavoro/` in `~/.claude/skills/`. Prima leggi la [guida](../../pacchetti/skill-pipeline-di-lavoro/GUIDA.md), con l'esercizio «la tua prima pipeline» e due esempi. Istruzioni passo passo: [LEGGIMI del pacchetto](../../pacchetti/skill-pipeline-di-lavoro/LEGGIMI.md).

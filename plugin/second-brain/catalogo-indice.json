@@ -2048,7 +2048,7 @@
    "dove_gira": "PC",
    "livello": "medio",
    "tono_minimo": "T1",
-   "costo": "0 € in più; circa 30 minuti per il primo giro del documento",
+   "costo": "0 € in più; circa 20-30 minuti per la prima pipeline",
    "stato_da_me": "lo uso",
    "stato_tipo": "uso",
    "pacchetto": "pacchetti/skill-pipeline-di-lavoro/",
@@ -2056,7 +2056,7 @@
    "scheda": "catalogo/skill/skill-pipeline-di-lavoro.md",
    "scheda_en": "catalog/skill/skill-pipeline-di-lavoro.md",
    "problema": "Ripetevo le stesse correzioni a ogni landing e a ogni preventivo. Finita la sessione, Claude se ne dimenticava. E non distinguevo le regole che valgono per tutti da quelle di un cliente solo.",
-   "quando_non_serve": "Se fai un lavoro diverso ogni volta, o lavori per un solo cliente con poche regole: ti basta il CLAUDE.md. Il check a ogni passo rallenta: per lavori da 10 minuti è troppo.",
+   "quando_non_serve": "Se fai un lavoro diverso ogni volta, o un lavoro da 10 minuti con poche regole: ti basta il `CLAUDE.md`.",
    "segni_che_ce_l_hai": "procedure scritte a passi per i lavori che si ripetono (pipeline/, procedure/)"
   },
   {

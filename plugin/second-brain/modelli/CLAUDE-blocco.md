@@ -9,7 +9,7 @@
 - `memoria/` è la memoria unica (il «vault»): clienti, progetti, persone, decisioni, fatti. Come funziona: `memoria/COME-FUNZIONA.md`.
 - `memoria/Correzioni/` contiene come la persona vuole che lavori. Le regole d'oro si caricano a ogni sessione:
   @memoria/Correzioni/REGOLE-ORO.md
-- `pipeline/PIPELINE.md` contiene i lavori che si ripetono, scritti a passi. `pipeline/STORICO.md` dice cosa è cambiato e perché.
+- `pipeline/INDICE.md` elenca i lavori che si ripetono. Ogni pipeline è una skill in `.claude/skills/pipeline-<nome>/`, con accanto `registro.md` (una riga per giro).
 - `soluzioni/` contiene i problemi già risolti, una scheda per problema.
 - `_da-cancellare/` contiene quello che non serve più. La svuota solo la persona.
 - Le guide del metodo si aprono con il comando `/second-brain:aiuto`.
@@ -67,9 +67,9 @@ Il compito è migliorare le decisioni della persona, non darle ragione. Un fatto
 - La persona ti corregge su come lavori («così no, fai così»): scrivi la correzione in `memoria/Correzioni/`. Se la stessa correzione arriva due volte, proponi di metterla fra le regole d'oro.
 - Alla fine di un lavoro importante, proponi una voce nella nota del cliente o del progetto.
 
-### Lavori che si ripetono (skill `definisci-pipeline`)
+### Lavori che si ripetono (skill `crea-pipeline`)
 
-Quando un lavoro si ripete (il report del lunedì, i KPI da copiare in un foglio, un controllo), proponi di scriverlo come pipeline in `pipeline/PIPELINE.md`. All'inizio ogni passo chiede l'ok: prima «faccio X?», dopo «ho fatto questo, va bene?». Ogni correzione della persona si scrive nel passo a cui si riferisce.
+Quando un lavoro si ripete (il report del lunedì, i KPI da copiare in un foglio, un controllo): la prima volta registralo in `pipeline/INDICE.md`, la seconda proponi di farne una pipeline con la skill `crea-pipeline`. Una pipeline ha 2-3 punti dove serve l'ok della persona, non uno per passo. Ogni correzione si scrive nel passo a cui si riferisce; a fine giro una riga nel registro.
 
 ### Lavori lunghi
 

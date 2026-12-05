@@ -30,11 +30,11 @@ Prima di fare, capisci cosa ti stanno chiedendo. Quattro domande, in quest'ordin
 
 ## 3. C'è già una pipeline?
 
-Cerca in `pipeline/PIPELINE.md` il tipo di lavoro per quel cliente.
+Ogni pipeline è una skill in `.claude/skills/pipeline-<nome>/`; l'elenco è in `pipeline/INDICE.md`.
 
-- **C'è**: dillo in una riga («Seguo ROSSI-1 · Report del lunedì») e seguila, passo per passo, con l'ok della persona (skill `definisci-pipeline`, «Come si usa: fase 1»).
-- **Non c'è, ma c'è una registrazione** dello stesso lavoro: è la seconda volta. Seguila e alla fine proponi di farne una pipeline.
-- **Non c'è niente**: fai il lavoro e alla fine registra i passi (due righe in fondo a `PIPELINE.md`).
+- **C'è**: dillo in una riga («Seguo pipeline-report-lunedi») e seguila: i passi, i controlli, e l'ok della persona nei punti che la skill indica. A fine giro una riga nel registro.
+- **Non c'è, ma c'è una registrazione** in `pipeline/INDICE.md`: è la seconda volta. Seguila e alla fine proponi di farne una pipeline (skill `crea-pipeline`).
+- **Non c'è niente**: fai il lavoro e alla fine registra i passi (due righe in «Registrazioni» di `pipeline/INDICE.md`).
 
 ## 4. Quanto è grande?
 
@@ -57,5 +57,5 @@ Se pensi che il lavoro consumi molto (tanti file, tante pagine, molte ore), dill
 ## Esempio
 
 Persona: «Fammi il report della settimana.»
-Bene: «Per quale cliente: Rossi o Bianchi? Per Rossi c'è la pipeline ROSSI-1, per Bianchi no.»
+Bene: «Per quale cliente: Rossi o Bianchi? Per Rossi c’è pipeline-report-rossi, per Bianchi no.»
 Male: partire con il foglio dell'ultimo cliente usato.

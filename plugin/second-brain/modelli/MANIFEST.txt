@@ -16,6 +16,5 @@ aggiorna soluzioni/_modello.md
 crea memoria/indice.md
 crea memoria/inbox.md
 crea memoria/Correzioni/REGOLE-ORO.md
-crea pipeline/PIPELINE.md
-crea pipeline/STORICO.md
+crea pipeline/INDICE.md
 crea _da-cancellare/LEGGIMI.md

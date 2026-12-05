@@ -283,8 +283,8 @@ Al sì installa **il pezzo minimo**, uno solo, scelto da cosa è stato il primo 
 
 | Primo risultato | Pezzo minimo |
 |---|---|
-| Un lavoro ricorrente fatto insieme, **senza** `CLAUDE.md` (di solito T0) | un `CLAUDE.md` di 3-5 righe nella cartella di lavoro: chi è la persona in una riga, il lavoro che pesa, e «per <lavoro> segui `pipeline/<lavoro>.md`», più quel file con i passi fatti oggi. Senza il rimando nel `CLAUDE.md` domani Claude non lo carica |
-| Un lavoro ricorrente fatto insieme, con un `CLAUDE.md` | una procedura: `pipeline/<lavoro>.md` con la skill `definisci-pipeline` più una riga di rimando nel `CLAUDE.md`, oppure una skill in `.claude/skills/<lavoro>/SKILL.md` se la persona preferisce. Il lavoro che pesa è ricorrente per definizione (è quello che «rifai spesso»): qui la regola di `definisci-pipeline` sui lavori fatti una volta sola non vale |
+| Un lavoro ricorrente fatto insieme, **senza** `CLAUDE.md` (di solito T0) | un `CLAUDE.md` di 3-5 righe nella cartella di lavoro: chi è la persona in una riga, il lavoro che pesa, e «per <lavoro> c'è la skill `pipeline-<lavoro>`», più quella skill in `.claude/skills/pipeline-<lavoro>/SKILL.md` con i passi fatti oggi (modello: `${CLAUDE_PLUGIN_ROOT}/modelli/pipeline/SKILL-modello.md`) |
+| Un lavoro ricorrente fatto insieme, con un `CLAUDE.md` | una pipeline con la skill `crea-pipeline`: `.claude/skills/pipeline-<lavoro>/SKILL.md` più la riga in `pipeline/INDICE.md`. Il lavoro che pesa è ricorrente per definizione (è quello che «rifai spesso»): qui la regola di `crea-pipeline` sui lavori fatti una volta sola non vale |
 | Correzioni diventate regole | le 3 regole da `second-brain/output/regole.md` vanno in `memoria/Correzioni/REGOLE-ORO.md` con `salva-in-memoria` (crea i cassetti se mancano, con `installa` missione `cassetti-memoria`, con il suo sì); se la persona non vuole i cassetti, in una sezione «Regole» del suo `CLAUDE.md` |
 | Un difetto chiuso | una regola di una riga nel `CLAUDE.md` giusto, perché non si ripresenti |
 | Pulizia del vault | una riga nell'indice o nella nota delle convenzioni del vault, nel suo formato |

@@ -1,53 +1,71 @@
 # 08 · Le pipeline: i lavori che si ripetono
 
-Una **pipeline** è la ricetta scritta di un lavoro che fai spesso, per un cliente: i passi in ordine, chi li fa, con quali strumenti e account, e dove vuoi vedere prima di andare avanti. Sta in `pipeline/PIPELINE.md`.
+Una **pipeline** è la ricetta scritta di un lavoro che fai spesso: i passi in ordine, chi li fa, cosa consegna ogni passo, chi controlla e dove vuoi dare l'ok prima di andare avanti.
+
+In questo kit **una pipeline è una skill**: un file in `.claude/skills/pipeline-<nome>/SKILL.md` che Claude carica da solo quando quel lavoro arriva. L'elenco sta in `pipeline/INDICE.md`. Accanto a ogni pipeline c'è `registro.md`: una riga per ogni volta che gira.
 
 Serve a tre cose:
 
 1. Claude non reinventa ogni volta come si fa un lavoro già fatto;
-2. non usa il metodo o l'account di un cliente per un altro;
-3. ogni tua correzione resta scritta nel passo giusto, e il lavoro migliora a ogni giro.
+2. ogni tua correzione resta scritta nel passo giusto, e il lavoro migliora a ogni giro;
+3. dal registro vedi se migliora davvero, e quando puoi lasciare più spazio a Claude.
 
 ## La regola delle tre volte
 
-1. **La prima volta** fai il lavoro con Claude. Alla fine: «registra i passi». Claude scrive due righe in fondo a `PIPELINE.md`.
-2. **La seconda volta**: «trasformalo in pipeline». Claude ti fa qualche domanda (al massimo tre alla volta, con la sua proposta di risposta) e la scrive.
-3. **Dalla terza volta** Claude la segue, e ogni tua correzione entra nel passo a cui si riferisce e in `pipeline/STORICO.md`.
+1. **La prima volta** fai il lavoro con Claude. Alla fine: «registra i passi». Claude scrive due righe in «Registrazioni» di `pipeline/INDICE.md`.
+2. **La seconda volta**: «trasformalo in pipeline» (`/second-brain:crea-pipeline`). Claude ti fa sei domande, tre alla volta, con la sua proposta di risposta, e scrive la skill.
+3. **Dalla terza volta** Claude la segue. A fine giro scrive una riga nel registro; ogni tua correzione entra nel passo a cui si riferisce.
+
+## Pipeline o skill?
+
+| | Pipeline | Skill qualsiasi |
+|---|---|---|
+| Cos'è | la ricetta di un **lavoro** con un risultato da consegnare | un **modo di fare** una cosa (scrivere in italiano, rivedere un design) |
+| Dentro | passi, chi li fa, controlli, punti di ok, registro | istruzioni e esempi |
+| Esempio | «il report del lunedì per il cliente Rossi» | «come scrivo i titoli» |
+
+Una pipeline può usare altre skill nei suoi passi: «passo 3, il testo con la skill copy».
 
 ## Com'è fatta
 
 ```markdown
-### ROSSI-1 · Report del lunedì
-Cliente: Rossi · Quando: lunedì entro le 10 · Account: alias «agenzia»
+---
+name: pipeline-report-lunedi
+description: Report settimanale dei numeri pubblicitari per il cliente Rossi. Usala quando
+  si parla del «report del lunedì» o il lunedì mattina.
+---
+# Report del lunedì
 Serve a: dare al cliente i numeri della settimana nel suo foglio.
 Fatto quando: la scheda «Settimana» ha i numeri da lunedì a domenica e il commento in cima.
 
-1. Leggere spesa, clic e lead da Meta Ads (account «Rossi Srl») · Claude · ok: no
-2. Scrivere i numeri nel foglio, scheda «Settimana» · Claude · ok: sì, prima di scrivere
-3. Commento di due righe: cosa va, cosa no · Claude prepara · ok: sì
-4. Messaggio al cliente · lo mandi tu · ok: sempre manuale
+1. Leggere spesa, clic e contatti dalla piattaforma (account «Rossi Srl») · Claude · tabella · controllo: i totali tornano
+2. Scrivere i numeri nel foglio, scheda «Settimana» · Claude · celle B2:H8 · controllo: rilettura
+3. Commento di due righe: cosa va, cosa no · Claude prepara
+4. **OK della persona** su numeri e commento, prima di scrivere nel foglio del cliente
+5. Messaggio al cliente · lo mandi tu · sempre manuale
+6. Una riga nel registro
 ```
 
-## All'inizio: fase 1
+## Pochi ok, nei punti giusti
 
-Ogni passo chiede il tuo ok: prima «faccio il passo 2?», dopo «ho fatto questo, va bene?». Sembra lento, ma è così che Claude impara come vuoi le cose, e tu impari a fidarti.
+All'inizio viene voglia di approvare ogni passo. Chi ha scritto il kit l'ha fatto per settimane, e ha visto che rallenta senza proteggere di più. Meglio **2 o 3 punti di ok** per pipeline:
 
-Quando un passo è stato approvato **5 volte di fila** senza correzioni, Claude può proporti di farlo senza chiedere. Decidi tu, passo per passo.
+- sulla **direzione** (il piano, la scaletta, la bozza), prima del lavoro lungo;
+- **prima di quello che non si annulla** o esce verso altri (invio, pubblicazione, scrittura nei dati veri).
+
+Quando il registro mostra **5 giri di fila** senza correzioni, Claude può proporti di togliere un punto di ok. Decidi tu, uno alla volta.
 
 **Mai** senza il tuo ok: invii a persone vere, spese e budget, pubblicazioni, cancellazioni, scritture sui dati di un cliente senza copia.
 
-## Quando diventa automatico
+## Quando diventa automatica
 
-Una pipeline che gira bene può diventare:
+Una pipeline che gira bene può diventare un **lavoro programmato**, che parte da solo a un'ora fissa (per esempio ogni lunedì alle 8), se il computer è acceso o se la fai girare su un server. Una regola che non deve mai essere violata si mette in un **hook**, un controllo automatico, invece che in una riga di testo.
 
-- una **skill**, se il lavoro ha un metodo preciso da seguire (guida 04);
-- un **lavoro programmato**, che parte da solo a un'ora fissa (per esempio ogni lunedì alle 8), se il computer è acceso o se lo fai girare su un server.
+Prima di automatizzare, chiediti: se sbaglia mentre non guardo, cosa succede? Se la risposta è «niente di grave e si rimedia», si può.
 
-Prima di automatizzare, chiediti: se sbaglia mentre non guardo, cosa succede? Se la risposta è «niente di grave e si rimedia», si può. Altrimenti, resta un passo con il tuo ok.
+## Se hai pipeline nel formato vecchio
 
-## Se hai importato le chat da claude.ai
-
-Il file `memoria/lavori-ricorrenti.md` è la lista dei lavori che ripeti. Chiedi: «guarda lavori-ricorrenti.md e dimmi quale lavoro conviene trasformare per primo in pipeline». Uno alla volta.
+Fino alla 3.0 le pipeline stavano tutte in `pipeline/PIPELINE.md`. Scrivi «converti le mie pipeline»: `crea-pipeline` le trasforma in skill una alla volta e non cancella niente.
 
 ## Prova adesso (2 minuti)
 

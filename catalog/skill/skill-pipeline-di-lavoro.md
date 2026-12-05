@@ -4,21 +4,21 @@ title: "Work pipelines: corrections don't get lost anymore"
 area: skill
 where_it_runs: PC
 level: medium
-cost: "€0 extra; about 30 minutes for the first pass of the document"
+cost: "€0 extra; about 20-30 minutes for the first pipeline"
 package: "pacchetti/skill-pipeline-di-lavoro/"
 status: "I use it"
 ---
 
 # Work pipelines: corrections don't get lost anymore
 
-**The problem.** I repeated the same corrections on every landing page and every quote. When the session ended, Claude forgot them. And I didn't distinguish the rules that apply to everyone from those of a single client.
+**The problem.** I kept repeating the same corrections on every landing page and every quote. Once the session ended, Claude forgot them. And I didn't separate rules that apply to everyone from rules for a single client.
 
-**How I solved it.** One document, `PIPELINE-LAVORO.md`: types of work, reusable pieces (safety copy, test, client's copy, phone check), Directives for each client and type × client pipelines. Plus a skill that, on every request, figures out whether it's information or a job. For a job it finds the pipeline, states it in one line and follows it one step at a time: before, "shall I do X?", after, "I did this, is it ok?". Every correction of mine it writes into the piece, if it applies to everyone, or into the client's Directives, plus a line in the HISTORY. The rule I follow: the first time I record the steps, the second time the pipeline is born, the third time I optimize it.
+**How I solved it.** For seven weeks I kept all pipelines in one document: job types, shared pieces, per-client rules, pipelines, with an ok before and after every step. Then I counted: 40 pipelines written, 7 really used, and the "after 5 approvals in a row it becomes automatic" rule never counted by anyone. Now each pipeline is a one-page **skill** (steps, who does them, checks, 2-3 ok points, what it never does), created with the `crea-pipeline` skill after the job has been done at least once. Next to it there's a one-line-per-run log and a script that says which steps get corrected and when a check can go. The switch to the skill format dates from December 2026: the pipelines I used most had already become skills, I'm converting the others.
 
-**Why this way.** I built it after counting two months of tasks and sessions: the real jobs were 14 types, always the same ones. Written once, I don't explain them again. The check before and after each step leaves the decisions with me, while the AI does the work.
+**Why this way.** The rule of three (first time I log it, second time the pipeline is born, third time I improve it) avoids imagined pipelines. A skill loads only when needed and can be handed to a colleague as is; nobody opened the long document any more. Corrections stay written inside the step they refer to, for good.
 
-**When you need it.** If you do similar jobs for several clients (pages, quotes, reports, technical problems) and each client has their quirks.
+**When you need it.** If you do similar jobs several times a month (reports, quotes, pages, checks) and keep explaining how. Or if you want to hand a job to a colleague or an agent.
 
-**When you DON'T need it.** If you do a different job every time, or work for a single client with few rules: your CLAUDE.md is enough. The check at every step slows things down: for 10-minute jobs it's too much.
+**When you don't.** If every job is different, or it's a 10-minute job with few rules: your `CLAUDE.md` is enough.
 
-**How to get it.** Copy the skill into `~/.claude/skills/pipeline-lavoro/` and the two templates into `<vault-folder>/pipeline-lavoro/`, then replace the path placeholder. At the start the document is almost empty, and that's as it should be. Step-by-step instructions: [package guide](../../pacchetti/skill-pipeline-di-lavoro/LEGGIMI.md).
+**How to get it.** With the kit's plugin: `/second-brain:crea-pipeline`. Without it: copy `crea-pipeline/` and `pipeline-lavoro/` into `~/.claude/skills/`. Read the [guide](../../pacchetti/skill-pipeline-di-lavoro/GUIDA.md) first (English summary at the end), with the "your first pipeline" exercise and two examples. Step-by-step: [package read-me](../../pacchetti/skill-pipeline-di-lavoro/LEGGIMI.md).

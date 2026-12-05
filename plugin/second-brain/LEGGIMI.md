@@ -75,7 +75,8 @@ Il primo giorno sono 30-45 minuti fino al piano, di solito in 2-3 sedute. Si rip
 | `skills/installa/` | esegue le missioni, una alla volta, idempotenti |
 | `skills/mappa-vault/` | per chi ha già un vault: mappa in sola lettura, poi tutti i miglioramenti adatti |
 | `skills/salva-in-memoria/` | scrive fatti e correzioni, anche dentro un vault che c'è già |
-| `skills/aiuto/`, `contro-parere/`, `buone-maniere/`, `soluzioni/`, `definisci-pipeline/`, `smistamento/`, `google-account/`, `aggiorna/` | le skill del kit 1.0, aggiornate |
+| `skills/aiuto/`, `contro-parere/`, `buone-maniere/`, `soluzioni/`, `smistamento/`, `google-account/`, `aggiorna/` | le skill del kit 1.0, aggiornate |
+| `skills/crea-pipeline/` | trasforma un lavoro che si ripete in una pipeline: una skill con passi, controlli, 2-3 punti di ok e un registro (dalla 3.1 al posto di `definisci-pipeline`) |
 | `agents/studia.md`, `agents/revisore.md` | sola lettura e controllo di MAPPA e PIANO |
 | `agents/esecutore.md`, `agents/costruttore.md` | due sotto-agenti economici per lavori meccanici e modifiche già decise |
 | `catalogo-indice.json` | l'indice delle schede del catalogo, con area, gruppo del piano e tono minimo |
@@ -102,6 +103,7 @@ file sono in sola lettura.
 | `rimisura.py` | l'hook di avvio della rimisura |
 | `prepara_piano.py` | classifica le schede del catalogo per il piano (sezioni, ordine, primi tre, conteggi) dagli esiti di `studia`, senza affidarlo al modello |
 | `controlla_piano.py` | controlla `PIANO-UPGRADE.md`: ogni scheda una volta, link, confronti con prova e perché, conteggi; con `--preparato` anche che il piano segua `prepara_piano.py` |
+| `registro_pipeline.py` | il registro delle pipeline: una riga per giro, quante volte va bene al primo colpo, quali passi si correggono, quando proporre di togliere un controllo; aggiorna la tabella di `pipeline/INDICE.md` |
 | `genera_indice_catalogo.py` | rigenera `catalogo-indice.json` dalle schede della repo (per chi mantiene il kit) |
 | `second-brain.sh` | crea i cassetti della memoria e il blocco del `CLAUDE.md` (missione `cassetti-memoria`) |
 
