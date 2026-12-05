@@ -10,7 +10,7 @@
 - **Prompt da incollare nel README** e un `CLAUDE.md` per l'assistente che legge la repo: un Claude che apre il kit sa da dove consigliarti di partire.
 - **Tutti i pacchetti provati davvero.** Ognuno installato, provato e tolto in una cartella utente finta; 12 correzioni, fra cui un percorso che poteva uscire dalla cartella del cliente. Gli esiti sono in `docs/PROVA-*.md`.
 - **Schede nuove**: commit senza chiavi, repo solo private, contraddizioni nella memoria di notte, più temi in un elenco, «a che punto siamo», task verificate sulla fonte, come sta il sistema, trascrizioni in locale, brain di squadra, metodo di design, pipeline del copy, video dal copione.
-- **78 pacchetti** (erano 64): i nuovi coprono le schede sopra, più il deck con la scaletta prima, il pannello di controllo locale e il file unico delle chiavi.
+- **79 pacchetti** (erano 64): i nuovi coprono le schede sopra, più il deck con la scaletta prima, il pannello di controllo locale e il file unico delle chiavi.
 - **Dal brain personale a quello della squadra**: una sezione nuova nel README e un pacchetto con i file di partenza.
 - Tolta: le 12 skill di design sempre accese. Ora c'è il metodo di design (prima l'idea, poche skill per fase); il perché è in `catalogo/scartati.md`.
 - `skill-media` provata con il Codex vero su Linux.
@@ -59,7 +59,7 @@ Kit distribuito solo come zip, con onboarding a otto tappe pensato per chi inizi
 - **Prompts to paste in the README** and a `CLAUDE.md` for the assistant reading the repo: a Claude that opens the kit knows where to suggest you start.
 - **Every package really tested.** Each one installed, tried and removed in a fake user folder; 12 fixes, including a path that could leave the client folder. Results in `docs/PROVA-*.md`.
 - **New cards**: commits without keys, private-only repos, nightly memory contradictions, several topics in one list, "where are we", tasks checked at the source, how the system is doing, local transcripts, team brain, design method, copy pipeline, video from the script.
-- **78 packages** (64 before): the new ones cover the cards above, plus the deck with the outline first, the local control panel and the single keys file.
+- **79 packages** (64 before): the new ones cover the cards above, plus the deck with the outline first, the local control panel and the single keys file.
 - **From a personal brain to a team one**: a new README section and a package with starter files.
 - Removed: the 12 design skills always on. Replaced by the design method (idea first, few skills per phase); the reason is in `catalog/discarded.md`.
 - `skill-media` tested with the real Codex on Linux.

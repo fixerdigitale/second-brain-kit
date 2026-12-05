@@ -5,7 +5,7 @@ area: agenti
 where_it_runs: server
 level: advanced
 cost: "A VPS at about €15-40/month plus a few hours of maintenance a week; the models stay within the Claude and ChatGPT subscriptions."
-package: "none: idea only"
+package: "pacchetti/agenti-squadra-per-ruolo/"
 status: "I use it"
 ---
 
@@ -21,4 +21,4 @@ status: "I use it"
 
 **When you DON'T need it.** Almost always, at the start. With Claude Code on the PC you get most of the value with sub-agents (executor, builder, reviewer, sysadmin) without a server to maintain. A team on a server costs real maintenance: updates, permissions, an always-on service to watch.
 
-**How to get it.** Idea only, it needs a server. The PC version is the sub-agents in the other cards of this area. OpenClaw is a public project: evaluate it from its official documentation before installing it.
+**How to get it.** The complete package includes all 14 roles for OpenClaw and Claude Code, cleaned original skills, links to skills already shipped with the kit, and a structure test. Start with [`pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md`](../../pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md), which covers installation, testing and removal for both modes.

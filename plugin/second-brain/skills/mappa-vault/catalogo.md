@@ -41,7 +41,7 @@ Dove gira: **PC** = sono file, funziona anche a PC spento; **PC acceso** = gira 
 - `agenti-regia-e-smistamento` (PC, medio, T1): Regia e smistamento: chi fa il lavoro, e chi lo controlla
 - `agenti-revisore-prima-di-mandare` (PC, base, T0): Revisore con occhi puliti prima di pubblicare o mandare
 - `agenti-sistemista-settimanale` (PC acceso, medio, T1): Sistemista settimanale in sola lettura
-- `agenti-squadra-per-ruolo` (server, avanzato, T3): Una squadra di agenti per ruolo, con revisori separati — senza pacchetto (nessuno: solo idea)
+- `agenti-squadra-per-ruolo` (server, avanzato, T3): Una squadra di agenti per ruolo, con revisori separati
 - `hook-domanda-breve` (PC, base, T0): Domanda breve: risposta, non lavoro
 - `hook-plugin-claude-council` (PC, medio, T1): Plugin claude-council: secondo parere da altri modelli — senza pacchetto (nessuno: plugin di terzi dalla fonte)
 - `hook-smistatore-procedure` (PC, medio, T1): Hook smistatore: la procedura giusta al momento giusto

@@ -107,7 +107,7 @@ Who does the work and who checks it. 7 cards.
 | Claude decides, ChatGPT (Codex) does the long jobs | PC | intermediate | PC version | [card](agenti/agenti-lavori-lunghi-codex.md) · [package](../pacchetti/agenti-lavori-lunghi-codex/LEGGIMI.md) |
 | Direction and routing: who does the work, and who checks it | PC | intermediate | PC version | [card](agenti/agenti-regia-e-smistamento.md) · [package](../pacchetti/agenti-regia-e-smistamento/LEGGIMI.md) |
 | Read-only weekly sysadmin | PC on | intermediate | PC version | [card](agenti/agenti-sistemista-settimanale.md) · [package](../pacchetti/agenti-sistemista-settimanale/LEGGIMI.md) |
-| A team of agents by role, with separate reviewers | server | advanced | I use it | [card](agenti/agenti-squadra-per-ruolo.md) · card only |
+| A team of agents by role, with separate reviewers | server | advanced | I use it | [card](agenti/agenti-squadra-per-ruolo.md) · [package](../pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md) |
 
 ## Channels and my day
 
