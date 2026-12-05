@@ -20,7 +20,7 @@ Si può usare in due modi:
 
 | Ruolo | Cosa fa | Cosa NON fa | Modello consigliato | Skill principali | Chi lo rivede |
 |---|---|---|---|---|---|
-| Assistente principale / regista | parla con la persona, capisce e smista | non sostituisce gli specialisti | Claude Opus | review-gate, liaison, brief-giornaliero | la persona |
+| Assistente principale / regista | parla con la persona, capisce e smista | non sostituisce gli specialisti | Claude Opus | review-gate, pm-playbook, brief-giornaliero | la persona |
 | Copywriter di vendita | copy strategico e pagine di vendita | non decide prezzo o offerta | Claude Opus | copy-italia, ascolto, sequenza-lancio | Marketer |
 | Copywriter | testi operativi per ads, email e landing | non impagina e non fa strategia | Claude Sonnet | copy-italia, pipeline-copy | Marketer |
 | Designer frontend | progetta e costruisce interfacce | non riscrive il copy approvato | ChatGPT/Codex | metodo-design, git-workflow, checkpoint-workflow | Creativo e Sistemista |
@@ -34,6 +34,31 @@ Si può usare in due modi:
 | Ricercatore | fonti esterne e documentazione | non decide strategia né scrive codice | Claude Sonnet | web-research, ricerca-mercato, brief-ricerca | chi usa la ricerca |
 | Analista | KPI, controlli e numeri ripetibili | non cambia i dati senza un brief | Claude Sonnet | soluzioni, commenti-doc | chi decide, tramite query e fonti |
 | PM collaboratori | risponde da memoria filtrata con permessi minimi | non usa file, shell, web o altri agenti | Claude Sonnet | nessuna: solo ricerca filtrata | Assistente principale |
+
+## Skill incluse
+
+| Skill | A cosa serve | Quando usarla | Cosa serve per farla girare |
+|---|---|---|---|
+| `checkpoint-workflow` | divide una build in blocchi approvabili | nuove pagine, app o deliverable grandi | brief, asset, preview e una persona che approvi i checkpoint |
+| `git-workflow` | standardizza ramo, commit e pull request | ogni modifica a un repository esistente | Git; `gh` solo se si usa GitHub |
+| `pm-playbook` | organizza progetti, fasi, task, stati e log | creazione o aggiornamento del lavoro operativo | un gestore di task e un archivio di conoscenza |
+| `review-gate` | impedisce all'autore di approvare il proprio lavoro | prima di dichiarare finito un lavoro reale | un revisore diverso dall'autore; sessioni agenti opzionali |
+| `ascolto` | prepara domande e analizza le parole dei clienti | prima di copy, ads, offerte e lanci | risposte anonimizzate in testo, CSV o foglio |
+| `brief-ricerca` | trasforma una decisione in domande di ricerca | quando servono mercato, prezzi o concorrenti | un Ricercatore oppure accesso a fonti web |
+| `business-growth-scout` | trova pattern ripetuti e opportunità concrete | revisione settimanale del lavoro | task, registro attività e messaggi autorizzati |
+| `business-partner-advisor` | ragiona su clienti, servizi e margini | decisioni periodiche di crescita | dati su clienti, servizi, ore e finanza se autorizzati |
+| `business-plan-mvp` | costruisce un piano snello con test e soglie | valutazione di una piccola idea o MVP | ricerca di mercato e dati di costo/prezzo |
+| `commenti-doc` | gestisce commenti Google Docs agganciati al testo | review e collaborazione su documenti | Python 3, `gog`, `GOOGLE_DOCS_ACCOUNT`, `GOG_KEYRING_PASSWORD` |
+| `metodi-marketing` | raccoglie otto metodi di diagnosi e pianificazione | strategia, funnel, retention, SOP e test MVP | i file Markdown inclusi; nessuna variabile |
+| `prossime-10-ads` | prepara dieci annunci e il piano di prova | nuovo lotto Meta da pagina e ricerca clienti | pagina/offerta, dati di ascolto e ruoli Copywriter/Creativo/Analista |
+| `ricerca-mercato` | cerca domanda, concorrenti, prezzi e linguaggio | validazione di idea, offerta o area | browser; `trendspy`; opzionale `GOOGLE_MAPS_API_KEY` |
+| `sequenza-lancio` | costruisce calendario, segmenti e mail di lancio | vendite con apertura e chiusura vere | offerta approvata, segmenti, date e piattaforma email |
+| `video-understanding` | analizza contenuto audio e visivo di un video | quando la trascrizione non basta | Python 3, file MP4, `OPENROUTER_API_KEY`; `yt-dlp` opzionale |
+| `brief-giornaliero` | sintetizza priorità, attese e decisioni del giorno | giro quotidiano | raccolta di calendario, task, call, messaggi e fonti |
+| `whatsapp-digest` | trasforma chat raccolte in task senza rispondere | digest periodico di chat autorizzate | esportatore WhatsApp e gestore di task; nessuna variabile imposta dalla skill |
+| `segnalazioni` | prende in carico e chiude bug o domande con prova | ticket da pagine, app e fogli | un gestore di ticket con comandi equivalenti a lista/mostra/lavoro/chiudi |
+
+Le skill `liaison`, `very-long-text-summarization`, `meeting-notes-to-action`, `convert-documents-to-markdown` e `context-management` non sono copiate perché risultano di terzi. Provenienza e motivazione sono in `SKILL-DI-TERZI.md`.
 
 ## Dove si copia
 

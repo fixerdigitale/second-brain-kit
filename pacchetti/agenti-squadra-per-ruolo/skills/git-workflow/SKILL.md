@@ -1,16 +1,44 @@
 ---
 name: git-workflow
-description: Usa questa procedura prima di modificare codice in un repository esistente.
+description: Procedura completa per modificare codice in un repository esistente usando ramo dedicato, commit, push e pull request senza lavorare direttamente sul ramo principale.
 ---
-# Workflow Git
 
-1. Entra nella cartella vera del progetto e leggi le istruzioni locali.
-2. Controlla `git status --short --branch`; le modifiche già presenti appartengono a chi le ha fatte.
-3. Aggiorna il ramo base solo se il brief lo consente. Crea o usa il ramo indicato, mai il ramo principale.
-4. Fai la modifica più piccola, senza includere file estranei.
-5. Esegui test proporzionati al rischio in un ambiente di prova, non dentro un processo live.
-6. Controlla `git diff --check`, il diff e lo stato.
-7. Committa con autore e messaggio richiesti dal progetto. Push e pull request solo se autorizzati.
-8. Consegna repo, ramo, commit, test e punti non verificabili.
+# Flusso Git per progetti esistenti
 
-Non inserire dati personali, esportazioni, credenziali o segreti nel repository.
+> È il metodo usato da chi ha scritto il kit. Sostituisci organizzazione, repository e regole di pubblicazione con quelle della tua attività.
+
+## Prima di scrivere
+
+- Lavora nella cartella vera del progetto, non in una copia scollegata.
+- Controlla `git status`: modifiche già presenti appartengono a chi le ha fatte.
+- Verifica remoto, ramo principale e account autenticato.
+- Se il repository contiene dati di clienti, fermati: export, credenziali e dati personali non vanno versionati.
+
+## Sequenza
+
+```bash
+cd <cartella-progetto>
+git checkout <ramo-principale>
+git pull --ff-only
+git checkout -b <tipo>/<descrizione-breve>
+# modifica e prova
+git status --short
+git diff --check
+git add <file-esatti>
+git commit -m "<messaggio chiaro>"
+git push -u origin <tipo>/<descrizione-breve>
+gh pr create --title "<titolo>" --body "<prove, rischi, limiti>"
+```
+
+Non usare `git add .` senza aver letto lo stato. Non riscrivere o scartare modifiche altrui. Non unire la pull request senza l'approvazione prevista dal progetto.
+
+## Cosa versionare
+
+- Codice che gira, configurazioni senza segreti, test e documentazione necessaria al progetto.
+- Non versionare chiavi, token, export, elenchi di contatti, allegati privati o file generati.
+- Report e documenti singoli possono restare nella loro cartella di consegna se la politica del progetto non li vuole nel repository.
+- I repository nuovi partono privati, salvo decisione esplicita diversa.
+
+## Consegna
+
+Riporta repository, ramo, commit, pull request, test eseguiti ed esito vero. Se non hai potuto fare push o aprire la pull request, scrivilo senza sostituire quel passaggio con scorciatoie.

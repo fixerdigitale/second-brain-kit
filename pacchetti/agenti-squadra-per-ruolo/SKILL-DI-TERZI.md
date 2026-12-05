@@ -12,6 +12,7 @@ Queste skill non sono copiate nel pacchetto. Prima di installarle, controlla sor
 | `shadcn-ui` | componenti e pattern React | Designer frontend, Tecnico | https://ui.shadcn.com/ | MIT |
 | `github` | operazioni GitHub da CLI | Designer frontend, Tecnico, Sistemista | https://cli.github.com/ | MIT |
 | `very-long-text-summarization` | sintesi gerarchica di documenti molto lunghi | Assistente, Archivista, Ricercatore | fonte da cercare | fonte da cercare |
+| `liaison` | traduce attività multi-agente in aggiornamenti e richieste di decisione | Assistente principale, Curatore dell'ecosistema | fonte da cercare | fonte da cercare |
 | `meeting-notes-to-action` | trasforma note di riunione in decisioni e azioni | Curatore dell'ecosistema, PM | https://clawhub.ai/voronindenis5/skills/meeting-notes-to-action | MIT |
 | `convert-documents-to-markdown` | converte documenti in Markdown | Assistente, Archivista, Ricercatore, Analista | https://github.com/firecrawl/anydoc | MIT |
 | `context-management` | gestisce pressione del contesto e handoff | Assistente principale | https://clawhub.ai/marcus-daemon/context-management | fonte da cercare |
@@ -27,3 +28,12 @@ Queste skill non sono copiate nel pacchetto. Prima di installarle, controlla sor
 | `i-have-adhd`, `grilling`, `diagram-maker` | interazione, domande e schemi | Assistente principale, Analista | fonte da cercare | fonte da cercare |
 
 Queste estensioni non sono necessarie per far funzionare il pacchetto base. I nomi uguali possono indicare repository diversi: se la fonte della variante non è documentata qui, non dedurla dal nome. Cercala prima dell'installazione.
+
+## Perché cinque candidate non sono copiate
+
+- `liaison` e `very-long-text-summarization` hanno frontmatter, tassonomie, riferimenti a skill assenti e stile da raccolta pubblica in inglese; la copia locale non conserva autore o origine verificabile, quindi la fonte resta da cercare.
+- `meeting-notes-to-action` dichiara autore Denis Voronin e licenza MIT; i metadati locali indicano il pacchetto ClawHub `voronindenis5/meeting-notes-to-action`.
+- `convert-documents-to-markdown` dichiara licenza MIT e autore Firecrawl; rimanda al progetto `@firecrawl/anydoc`.
+- `context-management` proviene da ClawHub, owner `marcus-daemon`, versione 1.0.0; la licenza non è dichiarata nella copia installata.
+
+Per questo sono documentate qui e non duplicate in `skills/`.

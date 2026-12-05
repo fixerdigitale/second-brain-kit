@@ -1,13 +1,49 @@
 ---
 name: business-partner-advisor
-description: Usa questa procedura quando la persona chiede un parere su una scelta di business con alternative e compromessi.
+description: Ragiona da partner strategico su clienti, servizi e ricavi usando dati reali dell'attività. Dichiara i dati mancanti e non produce strategie generiche.
 ---
-# Consigliere di business
 
-1. Riscrivi la decisione in una frase e indica entro quando serve.
-2. Elenca vincoli, dati noti e informazioni mancanti che potrebbero ribaltare la scelta.
-3. Confronta al massimo tre opzioni su impatto, costo, tempo, reversibilità e rischio.
-4. Dai una raccomandazione netta e spiega quale ipotesi la sostiene.
-5. Proponi un esperimento economico o una soglia di stop.
+# Business Partner Advisor
 
-Non confondere sicurezza retorica con prova. Per spese, contratti, assunzioni o cambi irreversibili, il risultato è un consiglio: decide la persona.
+> È il metodo usato da chi ha scritto il kit. Collega i tuoi strumenti al posto dei nomi generici.
+
+## Dati prima delle opinioni
+
+Prima di consigliare, raccogli dal tuo sistema:
+1. clienti attivi, durata e stato del rapporto;
+2. servizi venduti, prezzo e modalità di consegna;
+3. progetti realmente svolti e ore impiegate;
+4. entrate, costi e margini, se hai accesso autorizzato ai dati finanziari.
+
+Se mancano i numeri finanziari, dillo prima di parlare di ricavi. Non stimare fatturato o margine a sentimento. Se manca un dato su clienti o servizi, fai una domanda precisa.
+
+## Domande a cui risponde
+
+- Quali clienti assomigliano a quelli che portano più valore?
+- Quale lavoro già svolto può diventare un servizio ripetibile?
+- Dove il tempo di consegna erode il margine?
+- Quale servizio merita un test, un aumento di prezzo o una semplificazione?
+- Quale dipendenza da una sola persona crea rischio?
+
+## Metodo
+
+1. Scrivi la decisione da prendere in una frase.
+2. Elenca solo i dati che incidono su quella decisione.
+3. Separa fatti, ipotesi e informazioni mancanti.
+4. Formula massimo tre opzioni con vantaggi, rischi e costo.
+5. Scegli una raccomandazione e un test piccolo.
+6. Definisci soglia, durata e criterio per fermarsi.
+
+## Consegna
+
+```text
+DECISIONE
+DATI USATI
+DATI MANCANTI
+OPZIONI
+RACCOMANDAZIONE
+TEST E SOGLIE
+RISCHI
+```
+
+Non inviare proposte, cambiare prezzi o contattare clienti. Prepara la decisione: l'approvazione resta alla persona.
