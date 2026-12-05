@@ -5,7 +5,7 @@ area: agenti
 dove_gira: server
 livello: avanzato
 costo: "Un server VPS da circa 15-40 €/mese più qualche ora di manutenzione a settimana; i modelli restano dentro gli abbonamenti Claude e ChatGPT."
-pacchetto: "nessuno: solo idea"
+pacchetto: "pacchetti/agenti-squadra-per-ruolo/"
 stato: "lo uso"
 ---
 
@@ -21,4 +21,4 @@ stato: "lo uso"
 
 **Quando non ti serve.** Quasi sempre all'inizio. Con Claude Code sul PC ottieni gran parte del valore con i sotto-agenti (esecutore, costruttore, revisore, sistemista) senza un server da mantenere. La squadra su server costa manutenzione vera: aggiornamenti, permessi, un servizio sempre acceso da sorvegliare.
 
-**Come prenderlo.** Solo idea, serve un server. La versione per PC sono i sotto-agenti delle altre schede di quest'area. OpenClaw è un progetto pubblico: valutalo dalla sua documentazione ufficiale prima di installarlo.
+**Come prenderlo.** Il pacchetto completo contiene i 14 ruoli per OpenClaw e Claude Code, le skill originali ripulite, i rimandi alle skill già nel kit e un test di struttura. Parti da [`pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md`](../../pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md): spiega installazione, prova e rimozione per entrambe le modalità.

@@ -107,7 +107,7 @@ Chi fa il lavoro e chi lo controlla. 7 schede.
 | I controlli a strati: prima, durante, dopo e di notte | PC | medio | la uso | [scheda](agenti/agenti-controlli-a-strati.md) · solo scheda |
 | Regia e smistamento: chi fa il lavoro, e chi lo controlla | PC | medio | versione per PC | [scheda](agenti/agenti-regia-e-smistamento.md) · [pacchetto](../pacchetti/agenti-regia-e-smistamento/LEGGIMI.md) |
 | Sistemista settimanale in sola lettura | PC acceso | medio | versione per PC | [scheda](agenti/agenti-sistemista-settimanale.md) · [pacchetto](../pacchetti/agenti-sistemista-settimanale/LEGGIMI.md) |
-| Una squadra di agenti per ruolo, con revisori separati | server | avanzato | la uso | [scheda](agenti/agenti-squadra-per-ruolo.md) · solo scheda |
+| Una squadra di agenti per ruolo, con revisori separati | server | avanzato | la uso | [scheda](agenti/agenti-squadra-per-ruolo.md) · [pacchetto](../pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md) |
 
 ## Canali e giornata
 
