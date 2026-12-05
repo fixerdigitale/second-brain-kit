@@ -27,7 +27,7 @@ Quando la persona riporta un fatto («nella call ha detto X», «il cliente vuol
 | Fatto su… | Dove guardare |
 |---|---|
 | Una call | la trascrizione o la registrazione, se c'è |
-| Clienti, progetti, decisioni passate | `memoria/` (note dei clienti e dei progetti, `Decisioni/`), gli `HANDOFF.md`, `pipeline/STORICO.md` |
+| Clienti, progetti, decisioni passate | `memoria/` (note dei clienti e dei progetti, `Decisioni/`), gli `HANDOFF.md`, i registri delle pipeline (`.claude/skills/pipeline-*/registro.md`) |
 | Messaggi | email, Slack, WhatsApp: se Claude non li vede, chiedi alla persona di incollare il pezzo |
 | Task | la board (Trello, Asana…) |
 | Numeri di campagne, fogli, file | la piattaforma o il file stesso, non la memoria |

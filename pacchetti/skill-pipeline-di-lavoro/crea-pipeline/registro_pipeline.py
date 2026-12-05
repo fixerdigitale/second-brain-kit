@@ -41,12 +41,21 @@ def scrivi_utf8(testo):
     sys.stdout.buffer.write((testo + "\n").encode("utf-8"))
 
 
+def leggi_testo(percorso):
+    """Legge un file UTF-8; se è salvato in un'altra codifica esce con 2 e lo dice, senza traceback."""
+    try:
+        return percorso.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        sys.stderr.write(f"{percorso} non è in UTF-8: riaprilo e salvalo come UTF-8, poi riprova.\n")
+        sys.exit(2)
+
+
 def leggi_righe(registro):
     """Le righe del registro come dizionari, nell'ordine in cui sono scritte."""
     if not registro.is_file():
         return []
     righe = []
-    for linea in registro.read_text(encoding="utf-8").splitlines():
+    for linea in leggi_testo(registro).splitlines():
         celle = [c.strip() for c in linea.strip().strip("|").split("|")]
         if len(celle) < 5 or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", celle[0]):
             continue
@@ -62,7 +71,7 @@ def leggi_righe(registro):
 def nome_pipeline(cartella):
     skill = cartella / "SKILL.md"
     if skill.is_file():
-        m = re.search(r"^name:[ \t]*(.+)$", skill.read_text(encoding="utf-8"), re.M)
+        m = re.search(r"^name:[ \t]*(.+)$", leggi_testo(skill), re.M)
         if m:
             return m.group(1).strip().strip("'\"")
     return cartella.name
@@ -129,8 +138,13 @@ def comando_aggiungi(args, parser):
         parser.exit(2, "--passi vuole numeri separati da virgole, per esempio 2,4\n")
     if args.esito == "corretto" and not args.passi:
         parser.exit(2, "Con --esito corretto scrivi quali passi con --passi (per esempio --passi 3)\n")
-    if args.data and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.data):
-        parser.exit(2, "--data vuole la forma AAAA-MM-GG\n")
+    if args.data:
+        try:
+            date.fromisoformat(args.data)
+        except ValueError:
+            parser.exit(2, "--data vuole una data vera nella forma AAAA-MM-GG\n")
+    if args.minuti is not None and args.minuti < 0:
+        parser.exit(2, "--minuti vuole un numero intero da 0 in su\n")
     registro = cartella / "registro.md"
     if not registro.is_file():
         registro.write_text(INTESTAZIONE.format(nome=nome_pipeline(cartella)), encoding="utf-8")
@@ -138,7 +152,7 @@ def comando_aggiungi(args, parser):
     passi = ",".join(p.strip() for p in args.passi.split(",")) if args.passi else "-"
     minuti = str(args.minuti) if args.minuti is not None else "-"
     riga = f"| {args.data or date.today().isoformat()} | {args.esito} | {passi} | {minuti} | {nota} |\n"
-    testo = registro.read_text(encoding="utf-8")
+    testo = leggi_testo(registro)
     if not testo.endswith("\n"):
         testo += "\n"
     registro.write_text(testo + riga, encoding="utf-8")
@@ -164,12 +178,12 @@ def trova_pipeline(radice):
 
 
 def descrizione(cartella):
-    testo = (cartella / "SKILL.md").read_text(encoding="utf-8")
+    testo = leggi_testo(cartella / "SKILL.md")
     m = re.search(r"^description:[ \t]*(.*)$", testo, re.M)
     if not m:
         return ""
     valore = m.group(1).strip()
-    if valore in (">", "|", ">-", "|-"):
+    if valore in ("", ">", "|", ">-", "|-", ">+", "|+"):
         resto = testo[m.end():].split("\n")[1:]
         pezzi = []
         for linea in resto:
@@ -178,6 +192,8 @@ def descrizione(cartella):
             else:
                 break
         valore = " ".join(pezzi)
+    if len(valore) >= 2 and valore[0] == valore[-1] == "'":
+        valore = valore[1:-1].replace("''", "'")
     valore = valore.strip("'\"")
     frase = re.split(r"(?<=[.!?])\s", valore, maxsplit=1)[0]
     if len(frase) > 160:
@@ -206,7 +222,7 @@ def comando_indice(args, parser):
     indice = radice / "pipeline" / "INDICE.md"
     if not indice.is_file():
         parser.exit(2, f"Manca {indice}: crealo dal modello prima di aggiornarlo.\n")
-    testo = indice.read_text(encoding="utf-8")
+    testo = leggi_testo(indice)
     if INIZIO not in testo or FINE not in testo:
         parser.exit(2, f"In {indice} mancano i marcatori {INIZIO} e {FINE}.\n")
     prima, resto = testo.split(INIZIO, 1)

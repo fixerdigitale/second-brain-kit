@@ -16,7 +16,7 @@ Idee riprese (non il codice) da planning-with-files (cancello di chiusura), clau
 
 ## Regola madre: il modo di lavorare dell'utente vince
 
-1. Se c'è una pipeline del lavoro (es. `<cartella-vault>/pipeline-lavoro/PIPELINE-LAVORO.md`), i
+1. Se c'è una pipeline del lavoro (es. `.claude/skills/pipeline-<nome>/SKILL.md`, elencate in `pipeline/INDICE.md`), i
    **suoi passi sono la base**. La skill aggiunge solo ciò che manca: tempi, dipendenze, prova di
    fatto, chi controlla.
 2. Se non c'è, scomponi con sei domande: cosa vuol dire «fatto», quali passi, chi fa cosa, cosa

@@ -46,13 +46,13 @@ These are my own estimates: measure on your workload.
 |---|---|---|---|---|
 | Agents only (gateway + a few agents, models via subscription) | 4-8 GB | 2-4 | 40-80 GB | The gateway is a light Node process; the heavy lifting is done by the model, which runs elsewhere. |
 | Agents + Docker + a few services | 8-16 GB | 4-8 | 160-320 GB | Containers and their data are what fills memory and disk. |
-| Agents + local Whisper | 16-24 GB | 8-12, dedicated, with AVX2 | 320 GB and up | CPU transcription is the only load that saturates the cores. |
+| Agents + local Whisper | 16-24 GB | 8-12, dedicated, with AVX2 | 320 GB and up | On my server, CPU transcription is the load that keeps the cores busiest. |
 
 OpenClaw's own docs say, for building from source on a VPS, "at least 6 GB RAM"; below that they suggest the pre-built image ([Hetzner guide](https://docs.openclaw.ai/install/hetzner)).
 
 ### My server, as an example
 
-12 vCPU AMD EPYC Milan with AVX2, 23 GB RAM, 698 GB disk, 77% used. It runs the agents gateway, about a dozen agents, several Docker containers and local Whisper. This isn't a buying recommendation: it's what things look like once they pile up. The disk filled faster than I expected.
+As of December 2026: 12 vCPU AMD EPYC Milan with AVX2, 23 GB RAM, 698 GB disk, 77% used. It runs the agents gateway, about a dozen agents, several Docker containers and local Whisper. This isn't a buying recommendation: it's what things look like once they pile up. The disk filled faster than I expected.
 
 ### Where to buy
 
@@ -147,7 +147,7 @@ On a VPS, the [Linux server page](https://docs.openclaw.ai/vps) and the [Hetzner
 
 ### Security, short
 
-I re-checked each of these in the documentation.
+The rules below come from the OpenClaw documentation (version 2026.9, December 2026), except where I say it's a habit of mine.
 
 - **Never expose the gateway port to the internet.** The default is local-only (loopback); the VPS guide suggests reaching it through an SSH tunnel or Tailscale and not opening port 18789 in the firewall ([Linux server](https://docs.openclaw.ai/vps), [Hetzner](https://docs.openclaw.ai/install/hetzner)).
 - **Audit your setup:** `openclaw security audit` tells you if you've drifted from the safe defaults ([Security](https://docs.openclaw.ai/gateway/security)).
@@ -196,7 +196,7 @@ OpenClaw's docs have a [comparison with Hermes](https://docs.openclaw.ai/start/w
 
 **My reasons for OpenClaw:** many channels (WhatsApp, Slack), several agents with their own model and permissions, always on, MIT licence.
 
-**The cost I pay:** maintenance. Updates can break things: a recent one required Node 24 and a state migration. If you don't need those advantages, a simpler tool is the right choice.
+**The cost I pay:** maintenance. Updates can break things: in December 2026, on my server, an update required moving to Node 24 and a state migration. If you don't need those advantages, a simpler tool is the right choice.
 
 ### Do I really need a server?
 

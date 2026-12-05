@@ -2,6 +2,12 @@
 
 Ogni versione ha due righe per novità: cosa cambia e cosa puoi fare tu. Dopo aver aggiornato il pacchetto, `/second-brain:aggiorna` porta nella tua cartella solo le novità a cui dici sì.
 
+## 3.1.0 · 05/12/2026
+
+- Pipeline come skill: `/second-brain:crea-pipeline` prende il posto di `definisci-pipeline`. Ogni lavoro che si ripete diventa una skill `pipeline-<nome>` nella tua cartella di lavoro, con 2-3 punti di ok e un registro di una riga per giro (`registro_pipeline.py`); `pipeline/INDICE.md` le elenca. Cosa puoi fare: scrivere `/second-brain:crea-pipeline` per un lavoro che rifai spesso.
+- Se avevi `pipeline/PIPELINE.md` e `STORICO.md` del formato vecchio: restano dove sono, non li cancella nessuno. Cosa puoi fare: scrivere «converti le mie pipeline», una alla volta, partendo da quella che usi di più.
+- `smistamento` cerca le pipeline in `pipeline/INDICE.md` e nelle skill `pipeline-*`; `contro-parere` legge anche i loro registri. Cosa puoi fare: niente.
+
 ## Non ancora rilasciato · correzioni dopo le prove
 
 - Segreti: `cerca-segreti` riconosce le forme italiane («Password CRM: …», «la password del CRM è …», «pass …», wifi), i token dentro JSON, URL e `Bearer`, legge il testo di `.docx`/`.xlsx`/`.pptx`, segnala i file con un nome da credenziali e dice quanti PDF non ha letto. Una riga per riga sospetta, così il conteggio è giusto. Il pacchetto `sicurezza-niente-password-in-chat` usa lo stesso script. Dentro `~/.claude` salta plugin, cache e sessioni. Cosa puoi fare: rilanciarlo sulle tue cartelle.

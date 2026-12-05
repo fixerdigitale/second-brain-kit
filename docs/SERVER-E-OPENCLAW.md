@@ -46,13 +46,13 @@ Sono stime mie: misura sul tuo carico.
 |---|---|---|---|---|
 | Solo agenti (gateway + qualche agente, modelli via abbonamento) | 4-8 GB | 2-4 | 40-80 GB | Il gateway è un processo Node leggero; il lavoro pesante lo fa il modello, che sta fuori. |
 | Agenti + Docker + qualche servizio | 8-16 GB | 4-8 | 160-320 GB | I container e i loro dati sono ciò che riempie memoria e disco. |
-| Agenti + Whisper locale | 16-24 GB | 8-12, dedicate, con AVX2 | 320 GB e più | La trascrizione in CPU è l'unico carico che satura i core. |
+| Agenti + Whisper locale | 16-24 GB | 8-12, dedicate, con AVX2 | 320 GB e più | Sul mio server la trascrizione in CPU è il carico che tiene i core più occupati. |
 
 La documentazione ufficiale di OpenClaw dice, per la build da sorgente su un VPS, «almeno 6 GB di RAM»; sotto quella soglia consiglia l'immagine già pronta ([guida Hetzner](https://docs.openclaw.ai/install/hetzner)).
 
 ### Il mio server, come esempio
 
-12 vCPU AMD EPYC Milan con AVX2, 23 GB di RAM, disco da 698 GB, usato al 77%. Ci girano il gateway degli agenti, una dozzina di agenti, vari container Docker e Whisper in locale. Non è un consiglio di acquisto: è il quadro di cosa succede quando le cose si accumulano. Il disco è la cosa che ho riempito più in fretta di quanto pensassi.
+A dicembre 2026: 12 vCPU AMD EPYC Milan con AVX2, 23 GB di RAM, disco da 698 GB, usato al 77%. Ci girano il gateway degli agenti, una dozzina di agenti, vari container Docker e Whisper in locale. Non è un consiglio di acquisto: è il quadro di cosa succede quando le cose si accumulano. Il disco è la cosa che ho riempito più in fretta di quanto pensassi.
 
 ### Dove comprarlo
 
@@ -147,7 +147,7 @@ Su un VPS, la [pagina Linux server](https://docs.openclaw.ai/vps) e la [guida He
 
 ### Sicurezza, corta
 
-Ognuna di queste cose l'ho ricontrollata nella documentazione.
+Le regole qui sotto vengono dalla documentazione di OpenClaw (versione 2026.9, dicembre 2026), tranne dove dico che è una mia abitudine.
 
 - **Non esporre la porta del gateway a internet.** Il default è l'ascolto solo locale (loopback); la guida su VPS consiglia di raggiungerlo con un tunnel SSH o Tailscale e di non aprire la porta 18789 nel firewall ([Linux server](https://docs.openclaw.ai/vps), [Hetzner](https://docs.openclaw.ai/install/hetzner)).
 - **Controlla la configurazione:** `openclaw security audit` dice se ti sei allontanato dai default sicuri ([Security](https://docs.openclaw.ai/gateway/security)).
@@ -196,7 +196,7 @@ La documentazione di OpenClaw ha una pagina di [confronto con Hermes](https://do
 
 **Le mie ragioni per OpenClaw:** molti canali (WhatsApp, Slack), più agenti con modello e permessi propri, sempre acceso, licenza MIT.
 
-**Il prezzo che pago:** manutenzione. Gli aggiornamenti possono rompere qualcosa: uno recente ha richiesto Node 24 e una migrazione dello stato. Se non ti servono questi vantaggi, uno strumento più semplice è la scelta giusta.
+**Il prezzo che pago:** manutenzione. Gli aggiornamenti possono rompere qualcosa: a dicembre 2026, sul mio server, un aggiornamento ha richiesto di passare a Node 24 e una migrazione dello stato. Se non ti servono questi vantaggi, uno strumento più semplice è la scelta giusta.
 
 ### Mi serve davvero un server?
 

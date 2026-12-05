@@ -98,3 +98,25 @@ def test_plugin_senza_formato_vecchio():
     assert not (REPO / "plugin" / "second-brain" / "skills" / "definisci-pipeline").exists()
     manifest = (REPO / "plugin" / "second-brain" / "modelli" / "MANIFEST.txt").read_text(encoding="utf-8")
     assert "crea pipeline/INDICE.md" in manifest and "PIPELINE.md" not in manifest
+
+
+def test_valori_impossibili_e_codifica_sbagliata(tmp_path):
+    cartella = pipeline_finta(tmp_path)
+    assert esegui(SCRIPT, "aggiungi", cartella, "--esito", "ok", "--data", "2026-13-45").returncode == 2
+    assert esegui(SCRIPT, "aggiungi", cartella, "--esito", "ok", "--minuti", "-3").returncode == 2
+    assert not (cartella / "registro.md").exists()
+    (cartella / "registro.md").write_bytes("| 2026-11-01 | ok | - | 5 | caffè |\n".encode("cp1252"))
+    r = esegui(SCRIPT, "stato", cartella)
+    assert r.returncode == 2 and "UTF-8" in r.stderr and "Traceback" not in r.stderr
+
+
+def test_descrizione_sulla_riga_sotto_e_apici_singoli(tmp_path):
+    sotto = tmp_path / ".claude" / "skills" / "pipeline-sotto"
+    sotto.mkdir(parents=True)
+    (sotto / "SKILL.md").write_text("---\nname: pipeline-sotto\ndescription:\n  Testo sotto. Altro.\n---\n", encoding="utf-8")
+    apici = tmp_path / ".claude" / "skills" / "pipeline-apici"
+    apici.mkdir(parents=True)
+    (apici / "SKILL.md").write_text("---\nname: pipeline-apici\ndescription: 'L''offerta. Poi.'\n---\n", encoding="utf-8")
+    r = esegui(SCRIPT, "indice", tmp_path)
+    assert "`pipeline-sotto` | Testo sotto. |" in r.stdout
+    assert "`pipeline-apici` | L'offerta. |" in r.stdout
