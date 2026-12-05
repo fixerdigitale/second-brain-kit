@@ -55,7 +55,7 @@ Fai le domande in due giri da tre, ognuna con la tua proposta presa da quello ch
 1. Scegli un nome breve con la persona: `pipeline-report-lunedi`, `pipeline-preventivo`.
 2. Parti da `~/.claude/skills/crea-pipeline/SKILL-modello.md`. Riempilo con le risposte. Massimo una pagina: se serve materiale lungo (esempi, testi fissi), mettilo in un file accanto e scrivi nella skill quando leggerlo.
 3. La `description` è la parte più importante: dice a Claude **quando** caricarla. Scrivi le parole che la persona usa davvero per chiedere quel lavoro.
-4. **Mostra la skill intera nel messaggio** e aspetta il sì. Poi scrivila in `.claude/skills/pipeline-<nome>/SKILL.md` dentro la cartella di lavoro.
+4. **Mostra la skill intera nel messaggio** e aspetta il sì. Poi scrivila in `.claude/skills/pipeline-<nome>/SKILL.md` dentro la cartella di lavoro. Claude Code chiede un permesso a parte per scrivere dentro `.claude/`: avvisa la persona che è normale e che deve approvare quel file. Se il permesso non arriva, non scrivere il file per altre strade: dillo e aspetta.
 5. Aggiorna l'indice: `python3 pipeline/registro_pipeline.py indice . --scrivi`.
 6. Dillo in tre righe: come si chiama, quando parte da sola, dove sono i punti di ok.
 

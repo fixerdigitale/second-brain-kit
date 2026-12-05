@@ -23,6 +23,8 @@ Con il plugin del kit non serve copiare niente: c'è già `/second-brain:crea-pi
 3. Poi: `python3 pipeline/registro_pipeline.py indice .` deve mostrare la pipeline nuova; `python3 pipeline/registro_pipeline.py aggiungi .claude/skills/pipeline-<nome> --esito ok --minuti 10` scrive la prima riga del registro.
 4. Sugli esempi: `python3 crea-pipeline/registro_pipeline.py stato esempi/pipeline-controllo-crm` deve dire «7 giri, 5 ok al primo colpo, 5 ok di fila» e proporre di togliere un punto di controllo.
 
+**Provata dal vivo (dicembre 2026).** Una sessione Claude Code nuova, in una cartella vuota, con solo il plugin: alla richiesta «trasformalo in pipeline» per un report del lunedì ha chiesto prima di creare `pipeline/`, ha fatto le sei domande in due giri da tre con le sue proposte, ha mostrato la skill intera (con il controllo sulla domenica mancante che la persona aveva raccontato) e ha aspettato il sì. Claude Code chiede un permesso a parte per copiare i file del plugin e per scrivere in `.claude/skills/`: è normale, approvalo. In una sessione nuova, «prepara il report del lunedì» ha caricato da sola `pipeline-report-lunedi` e si è fermata al passo dei dati, senza mandare niente.
+
 **Come si toglie.** Cancella `~/.claude/skills/crea-pipeline/`, `~/.claude/skills/pipeline-lavoro/` e la riga nel `CLAUDE.md`. Le pipeline che hai creato restano in `.claude/skills/pipeline-*/` della cartella di lavoro: sono tue, cancellale solo se non le vuoi più.
 
 **Se usavi la versione di prima** (un documento unico `PIPELINE-LAVORO.md` con tutte le pipeline): scrivi «converti le mie pipeline». `crea-pipeline` le trasforma in skill una alla volta, partendo da quella che usi di più, e non cancella il documento. Perché è cambiata: lo racconta la guida, sezione 5.
