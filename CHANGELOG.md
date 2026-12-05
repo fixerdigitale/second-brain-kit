@@ -2,7 +2,7 @@
 
 *English below.*
 
-## 3.0.0 (in preparazione)
+## 3.0.0 (2026-12-05)
 
 - **Il piano non si ferma a 3 passi.** L'onboarding mette nel piano ogni scheda che ti serve, in ordine: prima non perdere, poi non rispiegare, poi non rifare, poi delegare. I primi 3 sono «Inizia da qui», gli altri sono numerati e li fai quando vuoi. Ogni scheda ha un'etichetta: ti serve, ce l'hai ma si può migliorare, ce l'hai già, da chiarire, non adesso.
 - **Modo confronto.** `/second-brain:onboarding confronta` (in inglese `compare`) è per chi ha già un setup suo: niente esercizio iniziale, confronto scheda per scheda, e se il tuo setup è migliore su un punto te lo dice.
@@ -51,7 +51,7 @@ Kit distribuito solo come zip, con onboarding a otto tappe pensato per chi inizi
 
 ## English
 
-### 3.0.0 (in preparation)
+### 3.0.0 (2026-12-05)
 
 - **The plan no longer stops at 3 steps.** The onboarding puts every card that fits you into the plan, in order: don't lose, don't re-explain, don't redo, delegate. The first 3 are "Start here", the others are numbered and you do them when you like. Every card gets a label: fits you, you have it but it could be better, you already have it, to clarify, not now.
 - **Compare mode.** `/second-brain:onboarding compare` (Italian `confronta`) is for people who already have their own setup: no first exercise, a card-by-card comparison, and it tells you where your setup is better.
