@@ -2,7 +2,7 @@
 
 *English below.*
 
-## 3.1.0 (2026-12-05)
+## 3.1.0 (2026-12-06)
 
 - **Le pipeline diventano skill.** Ogni lavoro che si ripete diventa una skill `pipeline-<nome>` che Claude carica da solo quando quel lavoro arriva, con 2-3 punti di ok invece di uno per passo e un registro di una riga per giro. `/second-brain:crea-pipeline` prende il posto di `definisci-pipeline`: sei domande, la skill mostrata intera prima di scriverla, una prova a secco. Il file unico `PIPELINE.md` e lo `STORICO.md` non ci sono più: chi li usava scrive «converti le mie pipeline».
 - **Registro delle pipeline** (`registro_pipeline.py`): conta giri, ok al primo colpo e ok di fila, dice quale passo viene corretto più spesso e, dopo cinque ok di fila, propone di togliere un punto di controllo. Mai per invii a persone vere, spese, pubblicazioni e cancellazioni.
@@ -61,7 +61,7 @@ Kit distribuito solo come zip, con onboarding a otto tappe pensato per chi inizi
 
 ## English
 
-### 3.1.0 (2026-12-05)
+### 3.1.0 (2026-12-06)
 
 - **Pipelines become skills.** Each job that repeats becomes a `pipeline-<name>` skill that Claude loads when that job comes up, with 2-3 ok points instead of one per step and a one-line-per-run log. `/second-brain:crea-pipeline` replaces `definisci-pipeline`: six questions, the whole skill shown before it is written, a dry run. The single `PIPELINE.md` file and `STORICO.md` are gone: if you used them, say "convert my pipelines".
 - **Pipeline log** (`registro_pipeline.py`): counts runs, first-time oks and oks in a row, says which step gets corrected most and, after five oks in a row, suggests removing one check. Never for messages to real people, spending, publishing or deleting.
