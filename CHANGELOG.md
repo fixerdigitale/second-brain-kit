@@ -5,6 +5,7 @@
 ## 3.1.1 (2026-12-07)
 
 - **Una pipeline in azienda passa dal via prima di attivarsi.** `/second-brain:crea-pipeline` ha un passo nuovo: appena scritta la pipeline è una bozza e si usa a mano; se lavora per un'azienda (dati o account aziendali, colleghi, un server, un lavoro programmato) la legge chi segue l'AI in azienda, che controlla accessi, punti di ok e chiavi, prima di attivarla. Il modello della skill ha la riga «Via libera». Stesso passo nel pacchetto `skill-pipeline-di-lavoro` e nella guida 08.
+- **La mappa di cosa puoi fare**, in cima al README: ogni comando del plugin, il catalogo, i pacchetti, gli scarti e la guida ai server, ognuno con a cosa serve. Anche `CLAUDE.md` ha la mappa in breve: un assistente che legge la repo ti dice prima cosa puoi fare, poi cosa migliorerebbe per primo il tuo sistema.
 
 ## 3.1.0 (2026-12-06)
 
@@ -68,6 +69,7 @@ Kit distribuito solo come zip, con onboarding a otto tappe pensato per chi inizi
 ### 3.1.1 (2026-12-07)
 
 - **A company pipeline gets a go-ahead before it goes live.** `/second-brain:crea-pipeline` has a new step: once written, a pipeline is a draft used by hand; if it works for a company (company data or accounts, colleagues, a server, a scheduled job), whoever looks after AI in the company reads it (access, ok points, no keys) before it goes live. The skill template has a "Via libera" (go-ahead) line. Same step in the `skill-pipeline-di-lavoro` package and in guide 08.
+- **The map of what you can do**, at the top of the README: every plugin command, the catalog, the packages, the dropped items and the server guide, each with what it's for. `CLAUDE.md` has the short map too: an assistant reading the repository first tells you what you can do, then what would improve your setup first.
 
 ### 3.1.0 (2026-12-06)
 

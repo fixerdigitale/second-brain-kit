@@ -21,6 +21,15 @@ install everything.
 6. Tone: this is one person's experience, not a method. Say "the kit's author does it this way",
    never "you must".
 
+## The map: what's here
+
+The full map is in the README, section "What you can do: the map" (Italian: "Cosa puoi fare: la mappa"). In short:
+
+- **Start**: `/second-brain:onboarding` (first result, MAP, PLAN), `/second-brain:onboarding compare` for an existing setup, `/second-brain:mappa-vault` for a notes vault, `/second-brain:installa` to carry out the PLAN one step at a time.
+- **Every day**: `salva-in-memoria` (facts and corrections), `crea-pipeline` (a job that repeats: six questions, draft, dry run; in a company, a go-ahead from whoever looks after AI before it goes live), `smistamento`, `contro-parere`, `soluzioni`, `google-account`, `buone-maniere`. All are `/second-brain:<name>`.
+- **Upkeep**: `/second-brain:aiuto` for questions, `/plugin marketplace update second-brain-kit` then `/second-brain:aggiorna` to update, an automatic re-measure offered after 14 days, 4 sub-agents (studia, esecutore, costruttore, revisore).
+- **Without the plugin**: 107 cards in `catalog/`, 79 packages in `pacchetti/`, 46 dropped items in `catalog/discarded.md`, the server guide in `docs/SERVER-AND-OPENCLAW.md`.
+
 ## How to guide your person
 
 **Step 1. Understand where they are.** Look (with permission) or ask one question. Four cases:
@@ -39,6 +48,10 @@ If they cannot or will not install the plugin, work from the catalog by hand (st
 > This repository suggests starting from: 1) … 2) … 3) …, because <what you saw in their setup>.
 > After that there are N more cards that fit you; M things you already have. Want to start with the
 > first? About N minutes.
+
+Before the three, give them the map in five lines or fewer, from the section above: what they can do
+with this kit (start, every day, upkeep, without the plugin). Then the three: what would improve
+**their** system first.
 
 Base the three on what you actually saw, in this order: don't lose things (backup, keys,
 permissions), don't re-explain (context, memory, corrections), don't redo (skills, procedures),
@@ -92,6 +105,15 @@ installare tutto.
    di sicurezza e da un sì a parte.
 6. Tono: è l'esperienza di una persona, non un metodo. «Chi ha scritto il kit fa così», mai «devi».
 
+## La mappa: cosa c'è
+
+La mappa intera è nel README, sezione «Cosa puoi fare: la mappa». In breve:
+
+- **Per partire**: `/second-brain:onboarding` (primo risultato, MAPPA, PIANO), `/second-brain:onboarding confronta` per chi ha già un setup, `/second-brain:mappa-vault` per un vault di note, `/second-brain:installa` per mettere in pratica il PIANO un passo alla volta.
+- **Ogni giorno**: `salva-in-memoria` (fatti e correzioni), `crea-pipeline` (un lavoro che si ripete: sei domande, bozza, prova a secco; in azienda, il via di chi segue l'AI prima di attivarla), `smistamento`, `contro-parere`, `soluzioni`, `google-account`, `buone-maniere`. Tutti si lanciano con `/second-brain:<nome>`.
+- **Manutenzione**: `/second-brain:aiuto` per le domande, `/plugin marketplace update second-brain-kit` e poi `/second-brain:aggiorna` per aggiornare, la rimisura proposta da sola dopo 14 giorni, 4 sotto-agenti (studia, esecutore, costruttore, revisore).
+- **Senza plugin**: 107 schede in `catalogo/`, 79 pacchetti in `pacchetti/`, 46 scarti in `catalogo/scartati.md`, la guida ai server in `docs/SERVER-E-OPENCLAW.md`.
+
 ## Come guidare la tua persona
 
 **Passo 1. Capisci da dove parte.** Guarda (con il permesso) o fai una domanda. Quattro casi:
@@ -109,6 +131,10 @@ Se non può o non vuole installare il plugin, lavora dal catalogo a mano (passo 
 
 > Questa repo consiglia di partire da: 1) … 2) … 3) …, perché <cosa hai visto nel suo setup>. Dopo
 > ci sono altre N schede adatte a te; M cose le hai già. Partiamo dalla prima? Circa N minuti.
+
+Prima dei tre, dalle la mappa in cinque righe al massimo, dalla sezione qui sopra: cosa può fare con
+questo kit (per partire, ogni giorno, manutenzione, senza plugin). Poi i tre: cosa migliorerebbe per
+primo il **suo** sistema.
 
 Scegli i tre da quello che hai visto davvero, in quest'ordine: non perdere (backup, chiavi, permessi),
 non rispiegare (contesto, memoria, correzioni), non rifare (skill, procedure), delegare (agenti,

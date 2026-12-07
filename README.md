@@ -17,6 +17,34 @@
 
 **Using an AI assistant?** Give it this repository's link: [CLAUDE.md](CLAUDE.md) tells it how to look at your setup and tell you where to start. Ready prompts are in [Prompts to paste](#prompts-to-paste).
 
+## What you can do: the map
+
+Everything that's here, at a glance. The commands work after installing (see [Get started](#get-started)); the catalog and packages can be read without it.
+
+| You want to… | How | Where |
+|---|---|---|
+| know where to start | `/second-brain:onboarding`: looks at what you have, gives you a first result in 15-25 minutes, the MAP and the PLAN with every improvement that fits, in order | plugin |
+| compare the kit with a setup you already have | `/second-brain:onboarding compare`: no exercise, a card-by-card comparison | plugin |
+| map a notes vault you already have | `/second-brain:mappa-vault`, read-only | plugin |
+| put the plan into practice | `/second-brain:installa`: one PLAN step at a time, one yes per file | plugin |
+| stop re-explaining things | `/second-brain:salva-in-memoria`: facts, decisions and corrections in the right drawer | plugin |
+| turn a job that repeats into a pipeline | `/second-brain:crea-pipeline`: six questions, the full draft shown first, a dry run; in a company, a go-ahead from whoever looks after AI before it goes live | plugin |
+| tell a question from a job, and pick the model | `/second-brain:smistamento` | plugin |
+| an opinion that doesn't just agree with you | `/second-brain:contro-parere` | plugin |
+| find how you solved a problem before | `/second-brain:soluzioni` | plugin |
+| work with several Google accounts | `/second-brain:google-account` | plugin |
+| safety rules for beginners | `/second-brain:buone-maniere` | plugin |
+| an answer on the kit, memory, pipelines, usage limits | `/second-brain:aiuto` | plugin |
+| update | `/plugin marketplace update second-brain-kit`, then `/second-brain:aggiorna` | plugin |
+| re-measure after 14 days | starts by itself when Claude Code opens and offers it once | plugin |
+| helpers for long work | 4 sub-agents: studia, esecutore, costruttore, revisore | plugin |
+| pick by hand what to add | 107 cards in 8 areas, each with "when you don't need it" | [catalog/](catalog/README.md) |
+| copy ready files | 79 packages, each with a read-me: what it does, where it goes, how to remove it | [pacchetti/](pacchetti/) |
+| know what I dropped and why | 46 tools and ideas dropped | [catalog/discarded.md](catalog/discarded.md) |
+| a server with OpenClaw | how to choose one, prices read on the official pages, FAQ | [docs/SERVER-AND-OPENCLAW.md](docs/SERVER-AND-OPENCLAW.md) |
+
+If you give this repository to an AI assistant, it reads this map and [CLAUDE.md](CLAUDE.md) and tells you what you can do and what would improve your setup first.
+
 ## Why I'm sharing this
 
 I'm Daniel Martines. I run Fixer Digitale, a small digital studio in Italy, and I'm not a developer by training.

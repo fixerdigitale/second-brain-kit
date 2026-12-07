@@ -17,6 +17,34 @@
 
 **Usi un assistente AI?** Dagli il link di questa repo: in [CLAUDE.md](CLAUDE.md) trova le istruzioni per guardare il tuo setup e dirti da dove partire. I prompt pronti sono in [Prompt da incollare](#prompt-da-incollare).
 
+## Cosa puoi fare: la mappa
+
+Tutto quello che c'è, in un colpo d'occhio. I comandi funzionano dopo l'installazione (vedi [Inizia](#inizia)); catalogo e pacchetti si leggono anche senza.
+
+| Vuoi… | Come | Dove |
+|---|---|---|
+| capire da dove partire | `/second-brain:onboarding`: guarda cosa hai, ti dà un primo risultato in 15-25 minuti, la MAPPA e il PIANO con tutti i miglioramenti adatti, in ordine | plugin |
+| confrontare il kit con un setup che hai già | `/second-brain:onboarding confronta`: niente esercizio, confronto scheda per scheda | plugin |
+| la mappa di un vault di note che hai già | `/second-brain:mappa-vault`, in sola lettura | plugin |
+| mettere in pratica il piano | `/second-brain:installa`: un passo del PIANO alla volta, con un sì per ogni file | plugin |
+| non rispiegare le cose | `/second-brain:salva-in-memoria`: fatti, decisioni e correzioni nel cassetto giusto | plugin |
+| trasformare un lavoro che si ripete in una pipeline | `/second-brain:crea-pipeline`: sei domande, la bozza mostrata intera, una prova a secco; in azienda, il via di chi segue l'AI prima di attivarla | plugin |
+| capire se una richiesta è una domanda o un lavoro, e con quale modello | `/second-brain:smistamento` | plugin |
+| un parere che non ti dà ragione per forza | `/second-brain:contro-parere` | plugin |
+| ritrovare come hai risolto un problema | `/second-brain:soluzioni` | plugin |
+| lavorare con più account Google | `/second-brain:google-account` | plugin |
+| le regole di sicurezza per chi inizia | `/second-brain:buone-maniere` | plugin |
+| una risposta su kit, memoria, pipeline, limiti d'uso | `/second-brain:aiuto` | plugin |
+| aggiornare | `/plugin marketplace update second-brain-kit`, poi `/second-brain:aggiorna` | plugin |
+| rimisurare dopo 14 giorni | parte da sola all'avvio di Claude Code e te lo propone una volta | plugin |
+| aiutanti per il lavoro lungo | 4 sotto-agenti: studia, esecutore, costruttore, revisore | plugin |
+| scegliere a mano cosa aggiungere | 107 schede in 8 aree, ognuna con «quando non ti serve» | [catalogo/](catalogo/README.md) |
+| copiare file pronti | 79 pacchetti, ognuno con LEGGIMI: cosa fa, dove si copia, come si toglie | [pacchetti/](pacchetti/) |
+| sapere cosa ho lasciato e perché | 46 strumenti e idee scartati | [catalogo/scartati.md](catalogo/scartati.md) |
+| un server con OpenClaw | come sceglierlo, prezzi letti sulle pagine ufficiali, domande frequenti | [docs/SERVER-E-OPENCLAW.md](docs/SERVER-E-OPENCLAW.md) |
+
+Se dai questa repo a un assistente AI, legge questa mappa e [CLAUDE.md](CLAUDE.md) e ti dice cosa puoi fare e cosa migliorerebbe per primo nel tuo sistema.
+
 ## Perché lo condivido
 
 Sono Daniel Martines. Ho Fixer Digitale, un piccolo studio digitale in Italia, e non sono uno sviluppatore di formazione.
