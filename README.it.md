@@ -42,6 +42,7 @@ Tutto quello che c'è, in un colpo d'occhio. I comandi funzionano dopo l'install
 | copiare file pronti | 79 pacchetti, ognuno con LEGGIMI: cosa fa, dove si copia, come si toglie | [pacchetti/](pacchetti/) |
 | sapere cosa ho lasciato e perché | 46 strumenti e idee scartati | [catalogo/scartati.md](catalogo/scartati.md) |
 | un server con OpenClaw | come sceglierlo, prezzi letti sulle pagine ufficiali, domande frequenti | [docs/SERVER-E-OPENCLAW.md](docs/SERVER-E-OPENCLAW.md) |
+| OpenClaw dopo l'installazione | sei tappe: sicurezza, primo agente, canali (WhatsApp, Slack), memoria, modelli e risparmio, vocali | [docs/OPENCLAW-COME-INIZIARE.md](docs/OPENCLAW-COME-INIZIARE.md) |
 
 Se dai questa repo a un assistente AI, legge questa mappa e [CLAUDE.md](CLAUDE.md) e ti dice cosa puoi fare e cosa migliorerebbe per primo nel tuo sistema.
 
@@ -198,7 +199,7 @@ Se hai già un sistema tuo, queste sono le cose che avrei voluto leggere prima. 
 
 Come usano questi pezzi insieme, dal brief del mattino al lavoro della notte: [La mia giornata con l'AI](catalogo/canali/canali-giornata-con-ai.md).
 Molte cose io le faccio girare su un server. Tutto può girare anche su un PC: la differenza è che il PC non è sempre acceso, il server sì. Ogni scheda dice dove gira.
-Come scelgo il server, cos'è OpenClaw e le domande frequenti (pipeline, skill, alternative): [Server e OpenClaw](docs/SERVER-E-OPENCLAW.md). La squadra di agenti che uso, con le loro skill e senza i miei dati: [agenti-squadra-per-ruolo](pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md). I lavori che si ripetono come pipeline: [la guida](pacchetti/skill-pipeline-di-lavoro/GUIDA.md).
+Come scelgo il server, cos'è OpenClaw e le domande frequenti (pipeline, skill, alternative): [Server e OpenClaw](docs/SERVER-E-OPENCLAW.md). Dopo l'installazione, le sei tappe con cui lo imposterei di nuovo: [OpenClaw: da dove cominciare](docs/OPENCLAW-COME-INIZIARE.md). La squadra di agenti che uso, con le loro skill e senza i miei dati: [agenti-squadra-per-ruolo](pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md). I lavori che si ripetono come pipeline: [la guida](pacchetti/skill-pipeline-di-lavoro/GUIDA.md).
 
 ![Il giro del second brain: cattura, ordina, ritrova, usa, impara, intorno a una memoria fatta di note](docs/giro.svg)
 

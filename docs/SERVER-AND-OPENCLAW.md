@@ -157,6 +157,8 @@ Same path; only where it runs changes. From the [getting-started guide](https://
 
 On a VPS, the [Linux server page](https://docs.openclaw.ai/vps) and the [Hetzner guide](https://docs.openclaw.ai/install/hetzner) cover firewall, access and Docker. For the details of each step, the official docs are more current than this page.
 
+**After installing:** the six steps I would set it up with again (security, first agent, channels, memory, models and saving money, voice notes) are in [OpenClaw: where to start](OPENCLAW-GETTING-STARTED.md).
+
 ### Security, short
 
 The rules below come from the OpenClaw documentation (version 2026.9, December 2026), except where I say it's a habit of mine.

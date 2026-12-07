@@ -6,6 +6,7 @@
 
 - **Una pipeline in azienda passa dal via prima di attivarsi.** `/second-brain:crea-pipeline` ha un passo nuovo: appena scritta la pipeline è una bozza e si usa a mano; se lavora per un'azienda (dati o account aziendali, colleghi, un server, un lavoro programmato) la legge chi segue l'AI in azienda, che controlla accessi, punti di ok e chiavi, prima di attivarla. Il modello della skill ha la riga «Via libera». Stesso passo nel pacchetto `skill-pipeline-di-lavoro` e nella guida 08.
 - **La mappa di cosa puoi fare**, in cima al README: ogni comando del plugin, il catalogo, i pacchetti, gli scarti e la guida ai server, ognuno con a cosa serve. Anche `CLAUDE.md` ha la mappa in breve: un assistente che legge la repo ti dice prima cosa puoi fare, poi cosa migliorerebbe per primo il tuo sistema.
+- **OpenClaw: da dove cominciare** (`docs/OPENCLAW-COME-INIZIARE.md`, in inglese `OPENCLAW-GETTING-STARTED.md`): per chi l'ha già installato, sei tappe nell'ordine in cui le rifarei. Sicurezza, primo agente e squadra, canali (WhatsApp di serie o un ponte su OpenWA, Slack a eventi), memoria (file dell'agente, vault, correzioni portate agli agenti), modelli e risparmio (abbonamenti, modello per mestiere, riserve, contesto snello), vocali trascritti in locale. Ogni tappa ha il suo «fatto quando», i comandi di OpenClaw 2026.9 e i rimandi alle schede e ai pacchetti.
 
 ## 3.1.0 (2026-12-06)
 
@@ -70,6 +71,7 @@ Kit distribuito solo come zip, con onboarding a otto tappe pensato per chi inizi
 
 - **A company pipeline gets a go-ahead before it goes live.** `/second-brain:crea-pipeline` has a new step: once written, a pipeline is a draft used by hand; if it works for a company (company data or accounts, colleagues, a server, a scheduled job), whoever looks after AI in the company reads it (access, ok points, no keys) before it goes live. The skill template has a "Via libera" (go-ahead) line. Same step in the `skill-pipeline-di-lavoro` package and in guide 08.
 - **The map of what you can do**, at the top of the README: every plugin command, the catalog, the packages, the dropped items and the server guide, each with what it's for. `CLAUDE.md` has the short map too: an assistant reading the repository first tells you what you can do, then what would improve your setup first.
+- **OpenClaw: where to start** (`docs/OPENCLAW-GETTING-STARTED.md`, Italian `OPENCLAW-COME-INIZIARE.md`): for people who have already installed it, six steps in the order I would take them again. Security, first agent and team, channels (built-in WhatsApp or an OpenWA bridge, Slack by events), memory (agent files, vault, corrections carried to agents), models and saving money (subscriptions, model per job, fallbacks, lean context), voice notes transcribed locally. Each step has its own "done when", OpenClaw 2026.9 commands and links to the cards and packages.
 
 ### 3.1.0 (2026-12-06)
 

@@ -42,6 +42,7 @@ Everything that's here, at a glance. The commands work after installing (see [Ge
 | copy ready files | 79 packages, each with a read-me: what it does, where it goes, how to remove it | [pacchetti/](pacchetti/) |
 | know what I dropped and why | 46 tools and ideas dropped | [catalog/discarded.md](catalog/discarded.md) |
 | a server with OpenClaw | how to choose one, prices read on the official pages, FAQ | [docs/SERVER-AND-OPENCLAW.md](docs/SERVER-AND-OPENCLAW.md) |
+| OpenClaw after installing | six steps: security, first agent, channels (WhatsApp, Slack), memory, models and saving money, voice notes | [docs/OPENCLAW-GETTING-STARTED.md](docs/OPENCLAW-GETTING-STARTED.md) |
 
 If you give this repository to an AI assistant, it reads this map and [CLAUDE.md](CLAUDE.md) and tells you what you can do and what would improve your setup first.
 
@@ -198,7 +199,7 @@ If you already run your own system, these are the things I'd have liked to read 
 
 How these pieces work together, from the morning brief to the overnight work: [My day with AI](catalog/canali/canali-giornata-con-ai.md).
 I run a lot of this on a server. All of it can also run on a PC: the difference is that a PC isn't always on, and a server is. Each card says where it runs.
-How I choose a server, what OpenClaw is, and the FAQ (pipelines, skills, alternatives): [Server and OpenClaw](docs/SERVER-AND-OPENCLAW.md). The agent team I use, with their skills and without my data: [agenti-squadra-per-ruolo](pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md). Repeating jobs as pipelines: [the guide](pacchetti/skill-pipeline-di-lavoro/GUIDA.md).
+How I choose a server, what OpenClaw is, and the FAQ (pipelines, skills, alternatives): [Server and OpenClaw](docs/SERVER-AND-OPENCLAW.md). After installing, the six steps I would set it up with again: [OpenClaw: where to start](docs/OPENCLAW-GETTING-STARTED.md). The agent team I use, with their skills and without my data: [agenti-squadra-per-ruolo](pacchetti/agenti-squadra-per-ruolo/LEGGIMI.md). Repeating jobs as pipelines: [the guide](pacchetti/skill-pipeline-di-lavoro/GUIDA.md).
 
 ![The second brain loop: capture, organize, find, use, learn, around a memory made of notes](docs/loop.svg)
 
