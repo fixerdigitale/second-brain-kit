@@ -5,7 +5,7 @@
 **Claude Code si dimentica tutto fra una sessione e l'altra. Ecco cosa ho tenuto, le 46 cose che ho scartato e un onboarding guidato che prima guarda il tuo sistema e poi ti aiuta a migliorarlo.**
 
 [![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-informational)](LICENSE)
-[![Versione](https://img.shields.io/badge/versione-3.1.0-informational)](CHANGELOG.md)
+[![Versione](https://img.shields.io/badge/versione-3.1.1-informational)](CHANGELOG.md)
 [![Plugin per Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-informational)](docs/INSTALLA.md)
 [![Lingua](https://img.shields.io/badge/lingua-italiano%20%7C%20English-informational)](README.md)
 

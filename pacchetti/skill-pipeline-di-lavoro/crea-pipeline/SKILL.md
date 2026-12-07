@@ -35,7 +35,7 @@ La regola delle tre volte:
 | mai | Non scrivere una pipeline immaginata. Proponi di farlo una volta insieme adesso, e alla fine **registralo** |
 | una volta | **Registra** i passi in `pipeline/INDICE.md`, sezione «Registrazioni»: cosa, passi fatti, dove è servito l'ok, cosa ricordare. Due righe bastano. Se la persona dice che lo rifà ogni settimana, puoi già passare al punto 2 |
 | due volte o più | Nasce la pipeline: punto 2 |
-| esiste già la skill | Ottimizzala: punto 5 |
+| esiste già la skill | Ottimizzala: punto 6 |
 
 Eccezione: se la persona arriva dall'onboarding con «il lavoro che pesa», quel lavoro è ricorrente per definizione. Vai al punto 2.
 
@@ -59,11 +59,23 @@ Fai le domande in due giri da tre, ognuna con la tua proposta presa da quello ch
 5. Aggiorna l'indice: `python3 pipeline/registro_pipeline.py indice . --scrivi`.
 6. Dillo in tre righe: come si chiama, quando parte da sola, dove sono i punti di ok.
 
+Appena scritta, la pipeline è una **bozza**: si usa a mano, con la persona davanti. Diventa attiva (lavoro programmato, agente su un server, colleghi che la usano) solo dopo il punto 5.
+
 ## 4. Prova a secco (5 minuti)
 
 Ripercorri la pipeline sul caso di oggi o dell'ultima volta, senza fare niente di irreversibile: per ogni passo dì cosa faresti e cosa consegneresti. Se la persona corregge una frase, correggi la skill subito. Una pipeline che non regge la prova a secco non regge il lavoro vero.
 
-## 5. Ogni volta che gira, e come migliora
+## 5. Prima di attivarla: il via di chi segue l'AI
+
+Se la pipeline lavora per un'azienda o un gruppo (dati o account aziendali, colleghi che la useranno, un server, un lavoro programmato), prima di attivarla la legge chi segue l'AI in azienda: l'IT o il responsabile che ha scritto le regole per gli agenti. Chi l'ha scritta non la approva da solo.
+
+1. Chiedi alla persona chi è, in una riga. Se lavora da sola su cose sue, questo passo non serve: scrivi «personale» in **Via libera** e vai avanti.
+2. Prepara per chi la legge un riassunto di cinque righe: cosa fa, quando parte, quali dati e con quale account, dove sono i punti di ok, cosa può andare storto.
+3. Chi la legge controlla soprattutto tre cose: gli accessi (il minimo che serve, in sola lettura dove si può), i punti di ok prima di quello che non si annulla, nessuna password o chiave nel testo.
+4. Le sue correzioni entrano nella skill come le altre, con la data. Poi scrivi in **Via libera** chi l'ha letta e quando.
+5. Senza via libera la pipeline resta bozza: niente lavoro programmato, niente server, niente colleghi.
+
+## 6. Ogni volta che gira, e come migliora
 
 A fine giro la pipeline stessa chiede di scrivere una riga nel registro (`registro_pipeline.py aggiungi`). Quando la persona chiede di migliorarla, o dopo 3 giri:
 
@@ -71,7 +83,7 @@ A fine giro la pipeline stessa chiede di scrivere una riga nel registro (`regist
 2. Un passo corretto spesso: rivedi il passo con la persona e scrivi la correzione **dentro il passo** e in «Correzioni già entrate», con la data.
 3. Cinque ok di fila: proponi di togliere **un** punto di controllo, dicendo quale e cosa rischia. Decide la persona. Mai per invii a persone vere, spese, pubblicazioni, cancellazioni.
 4. Una regola che non deve mai essere violata (per esempio «mai inviare senza ok»): proponi un controllo automatico (hook) invece di una riga di testo. Vedi le schede hook del catalogo del kit.
-5. Un lavoro stabile e a orario fisso: proponi un lavoro programmato, solo se la persona sa cosa succede se sbaglia mentre non guarda.
+5. Un lavoro stabile e a orario fisso: proponi un lavoro programmato, solo se la persona sa cosa succede se sbaglia mentre non guarda, e solo dopo il via del punto 5 se la pipeline lavora per un'azienda.
 
 ## Regole
 

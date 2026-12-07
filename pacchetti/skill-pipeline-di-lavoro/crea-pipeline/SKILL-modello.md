@@ -11,6 +11,7 @@ description: >
 **Parte quando:** <orario, giorno o evento>.
 **Fatto quando:** <cosa si deve vedere alla fine: un file, una riga in un foglio, un messaggio pronto>.
 **Strumenti e account:** <quali, con quale account. Mai password qui: solo il nome dell'account>.
+**Via libera:** <chi l'ha letta prima di attivarla e quando; «personale» se la usi solo tu; «bozza» finché manca>.
 
 ## Passi
 

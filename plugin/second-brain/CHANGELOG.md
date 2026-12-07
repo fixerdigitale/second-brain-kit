@@ -2,6 +2,10 @@
 
 Ogni versione ha due righe per novità: cosa cambia e cosa puoi fare tu. Dopo aver aggiornato il pacchetto, `/second-brain:aggiorna` porta nella tua cartella solo le novità a cui dici sì.
 
+## 3.1.1 · 07/12/2026
+
+- Pipeline in azienda: `/second-brain:crea-pipeline` tiene la pipeline come bozza finché chi segue l'AI in azienda non l'ha letta (accessi, punti di ok, niente chiavi); nel modello c'è la riga «Via libera». Cosa puoi fare: per una pipeline che lavora per l'azienda, chiedere il via prima di programmarla o metterla su un server.
+
 ## 3.1.0 · 06/12/2026
 
 - Pipeline come skill: `/second-brain:crea-pipeline` prende il posto di `definisci-pipeline`. Ogni lavoro che si ripete diventa una skill `pipeline-<nome>` nella tua cartella di lavoro, con 2-3 punti di ok e un registro di una riga per giro (`registro_pipeline.py`); `pipeline/INDICE.md` le elenca. Cosa puoi fare: scrivere `/second-brain:crea-pipeline` per un lavoro che rifai spesso.

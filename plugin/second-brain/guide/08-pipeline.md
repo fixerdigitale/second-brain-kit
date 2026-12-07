@@ -63,6 +63,10 @@ Una pipeline che gira bene può diventare un **lavoro programmato**, che parte d
 
 Prima di automatizzare, chiediti: se sbaglia mentre non guardo, cosa succede? Se la risposta è «niente di grave e si rimedia», si può.
 
+## In azienda: prima il via, poi si attiva
+
+Se la pipeline lavora per un'azienda (dati o account aziendali, colleghi che la useranno, un server), appena scritta è una **bozza**: la usi a mano, con te davanti. Prima di attivarla la legge chi segue l'AI in azienda, l'IT o il responsabile delle regole per gli agenti: controlla gli accessi, i punti di ok e che non ci siano chiavi nel testo. Nella skill la riga **Via libera** dice chi l'ha letta e quando. Il percorso è sempre lo stesso: le sei domande, la bozza, il via, poi si attiva.
+
 ## Se hai pipeline nel formato vecchio
 
 Fino alla 3.0 le pipeline stavano tutte in `pipeline/PIPELINE.md`. Scrivi «converti le mie pipeline»: `crea-pipeline` le trasforma in skill una alla volta e non cancella niente.

@@ -2,6 +2,10 @@
 
 *English below.*
 
+## 3.1.1 (2026-12-07)
+
+- **Una pipeline in azienda passa dal via prima di attivarsi.** `/second-brain:crea-pipeline` ha un passo nuovo: appena scritta la pipeline è una bozza e si usa a mano; se lavora per un'azienda (dati o account aziendali, colleghi, un server, un lavoro programmato) la legge chi segue l'AI in azienda, che controlla accessi, punti di ok e chiavi, prima di attivarla. Il modello della skill ha la riga «Via libera». Stesso passo nel pacchetto `skill-pipeline-di-lavoro` e nella guida 08.
+
 ## 3.1.0 (2026-12-06)
 
 - **Le pipeline diventano skill.** Ogni lavoro che si ripete diventa una skill `pipeline-<nome>` che Claude carica da solo quando quel lavoro arriva, con 2-3 punti di ok invece di uno per passo e un registro di una riga per giro. `/second-brain:crea-pipeline` prende il posto di `definisci-pipeline`: sei domande, la skill mostrata intera prima di scriverla, una prova a secco. Il file unico `PIPELINE.md` e lo `STORICO.md` non ci sono più: chi li usava scrive «converti le mie pipeline».
@@ -60,6 +64,10 @@ Kit distribuito solo come zip, con onboarding a otto tappe pensato per chi inizi
 ---
 
 ## English
+
+### 3.1.1 (2026-12-07)
+
+- **A company pipeline gets a go-ahead before it goes live.** `/second-brain:crea-pipeline` has a new step: once written, a pipeline is a draft used by hand; if it works for a company (company data or accounts, colleagues, a server, a scheduled job), whoever looks after AI in the company reads it (access, ok points, no keys) before it goes live. The skill template has a "Via libera" (go-ahead) line. Same step in the `skill-pipeline-di-lavoro` package and in guide 08.
 
 ### 3.1.0 (2026-12-06)
 

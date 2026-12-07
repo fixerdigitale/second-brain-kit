@@ -5,7 +5,7 @@
 **Claude Code forgets everything between sessions. Here's what I kept, the 46 things I dropped, and a guided onboarding that looks at your setup first and helps you improve it.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.1.0-informational)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.1.1-informational)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-informational)](docs/INSTALL.md)
 [![Language](https://img.shields.io/badge/language-English%20%7C%20italiano-informational)](README.it.md)
 
