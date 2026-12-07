@@ -28,9 +28,17 @@ The full map is in the README, section "What you can do: the map" (Italian: "Cos
 - **Start**: `/second-brain:onboarding` (first result, MAP, PLAN), `/second-brain:onboarding compare` for an existing setup, `/second-brain:mappa-vault` for a notes vault, `/second-brain:installa` to carry out the PLAN one step at a time.
 - **Every day**: `salva-in-memoria` (facts and corrections), `crea-pipeline` (a job that repeats: six questions, draft, dry run; in a company, a go-ahead from whoever looks after AI before it goes live), `smistamento`, `contro-parere`, `soluzioni`, `google-account`, `buone-maniere`. All are `/second-brain:<name>`.
 - **Upkeep**: `/second-brain:aiuto` for questions, `/plugin marketplace update second-brain-kit` then `/second-brain:aggiorna` to update, an automatic re-measure offered after 14 days, 4 sub-agents (studia, esecutore, costruttore, revisore).
+- **Audit and upgrade plan, no install**: `upgrade/en/AUDIT.md` (Italian `upgrade/AUDIT.md`), with the 6-step ladder and 12 component cards.
 - **Without the plugin**: 107 cards in `catalog/`, 79 packages in `pacchetti/`, 46 dropped items in `catalog/discarded.md`, the server guide in `docs/SERVER-AND-OPENCLAW.md`, and for someone who has installed OpenClaw the six setup steps in `docs/OPENCLAW-GETTING-STARTED.md` (security, first agent, channels, memory, models and saving money, voice notes).
 
 ## How to guide your person
+
+**Step 0. Audit and personal upgrade plan.** If your person asks to check their setup, to get an
+upgrade plan, or wants to use the kit without installing the plugin, follow
+[`upgrade/en/AUDIT.md`](upgrade/en/AUDIT.md). It covers 12 components (memory, notes, search and
+vector database, skills, hooks, MCP, data, automations, backup, agents, server). The plan is personal:
+every step comes from a problem they told you or a gap you saw in their files, and it plugs into the
+tools they already use. It always adds, never replaces.
 
 **Step 1. Understand where they are.** Look (with permission) or ask one question. Four cases:
 
@@ -112,9 +120,17 @@ La mappa intera è nel README, sezione «Cosa puoi fare: la mappa». In breve:
 - **Per partire**: `/second-brain:onboarding` (primo risultato, MAPPA, PIANO), `/second-brain:onboarding confronta` per chi ha già un setup, `/second-brain:mappa-vault` per un vault di note, `/second-brain:installa` per mettere in pratica il PIANO un passo alla volta.
 - **Ogni giorno**: `salva-in-memoria` (fatti e correzioni), `crea-pipeline` (un lavoro che si ripete: sei domande, bozza, prova a secco; in azienda, il via di chi segue l'AI prima di attivarla), `smistamento`, `contro-parere`, `soluzioni`, `google-account`, `buone-maniere`. Tutti si lanciano con `/second-brain:<nome>`.
 - **Manutenzione**: `/second-brain:aiuto` per le domande, `/plugin marketplace update second-brain-kit` e poi `/second-brain:aggiorna` per aggiornare, la rimisura proposta da sola dopo 14 giorni, 4 sotto-agenti (studia, esecutore, costruttore, revisore).
+- **Audit e piano di upgrade, senza installare**: `upgrade/AUDIT.md`, con la scala in 6 gradini e 12 schede componente.
 - **Senza plugin**: 107 schede in `catalogo/`, 79 pacchetti in `pacchetti/`, 46 scarti in `catalogo/scartati.md`, la guida ai server in `docs/SERVER-E-OPENCLAW.md` e, per chi ha già installato OpenClaw, le sei tappe in `docs/OPENCLAW-COME-INIZIARE.md` (sicurezza, primo agente, canali, memoria, modelli e risparmio, vocali).
 
 ## Come guidare la tua persona
+
+**Passo 0. Audit e piano di upgrade personale.** Se la persona chiede di controllare il suo
+sistema, vuole un piano di upgrade o vuole usare il kit senza installare il plugin, segui
+[`upgrade/AUDIT.md`](upgrade/AUDIT.md). Guarda 12 componenti (memoria, note, ricerca e database
+vettoriale, skill, hook, MCP, dati, automazioni, backup, agenti, server). Il piano è personale: ogni
+passo nasce da un problema che ti ha detto o da un buco che hai visto nei suoi file, e si attacca agli
+strumenti che usa già. Aggiunge sempre, non sostituisce mai.
 
 **Passo 1. Capisci da dove parte.** Guarda (con il permesso) o fai una domanda. Quattro casi:
 

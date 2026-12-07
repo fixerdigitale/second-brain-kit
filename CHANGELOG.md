@@ -2,6 +2,13 @@
 
 *English below.*
 
+## 3.2.0 (2026-12-07)
+
+- **Audit del tuo sistema e piano di upgrade personale, senza installare niente.** Nuova cartella `upgrade/`: dai al tuo Claude `upgrade/AUDIT.md` e lui guarda cosa usi già in 12 componenti (contesto, memoria, note, ricerca e database vettoriale, skill, hook, MCP, dati, automazioni, backup, agenti, server), con livello 0-3 e una prova per ognuno. Poi scrive il **tuo** piano: ogni passo nasce da un problema che hai detto o da un buco visto nei tuoi file, e si attacca agli strumenti che usi già. Aggiunge, non sostituisce.
+- **La scala dell'upgrade** (`upgrade/SCALA.md`): sei gradini dalla base al server (non perdere, non rispiegare, ritrovare, non rifare, delegare, sempre acceso), con prerequisiti, tempo e costo.
+- **Una scheda per ogni componente** (`upgrade/componenti/`): come si controlla, prerequisiti, quando non ti serve, cosa aggiungere allo strumento che usi già, passi che non toccano quello che hai, prova, come tornare indietro.
+- La mappa del README sale in cima, con il prompt dell'audit da incollare. `CLAUDE.md` ha il passo 0 per l'assistente.
+
 ## 3.1.1 (2026-12-07)
 
 - **Una pipeline in azienda passa dal via prima di attivarsi.** `/second-brain:crea-pipeline` ha un passo nuovo: appena scritta la pipeline è una bozza e si usa a mano; se lavora per un'azienda (dati o account aziendali, colleghi, un server, un lavoro programmato) la legge chi segue l'AI in azienda, che controlla accessi, punti di ok e chiavi, prima di attivarla. Il modello della skill ha la riga «Via libera». Stesso passo nel pacchetto `skill-pipeline-di-lavoro` e nella guida 08.
@@ -66,6 +73,13 @@ Kit distribuito solo come zip, con onboarding a otto tappe pensato per chi inizi
 ---
 
 ## English
+
+### 3.2.0 (2026-12-07)
+
+- **Audit your setup and get a personal upgrade plan, with nothing to install.** New `upgrade/` folder: give your Claude `upgrade/en/AUDIT.md` and it looks at what you already use across 12 components (context, memory, notes, search and vector database, skills, hooks, MCP, data, automations, backup, agents, server), with a 0-3 level and evidence for each. Then it writes **your** plan: every step comes from a problem you told it or a gap it saw in your files, and plugs into the tools you already use. It adds, never replaces.
+- **The upgrade ladder** (`upgrade/en/SCALA.md`): six steps from the basics to a server (don't lose, don't re-explain, find again, don't redo, delegate, always on), with prerequisites, time and cost.
+- **One card per component** (`upgrade/en/componenti/`): how to check, prerequisites, when you don't need it, what to add to the tool you already use, steps that leave what you have untouched, test, how to go back.
+- The README map moves to the top, with the audit prompt to paste. `CLAUDE.md` has a step 0 for the assistant.
 
 ### 3.1.1 (2026-12-07)
 

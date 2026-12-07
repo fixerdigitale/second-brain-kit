@@ -5,15 +5,17 @@
 **Claude Code si dimentica tutto fra una sessione e l'altra. Ecco cosa ho tenuto, le 46 cose che ho scartato e un onboarding guidato che prima guarda il tuo sistema e poi ti aiuta a migliorarlo.**
 
 [![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-informational)](LICENSE)
-[![Versione](https://img.shields.io/badge/versione-3.1.1-informational)](CHANGELOG.md)
+[![Versione](https://img.shields.io/badge/versione-3.2.0-informational)](CHANGELOG.md)
 [![Plugin per Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-informational)](docs/INSTALLA.md)
 [![Lingua](https://img.shields.io/badge/lingua-italiano%20%7C%20English-informational)](README.md)
 
 [English](README.md) · [Installazione](docs/INSTALLA.md) · [Catalogo](catalogo/README.md) · [Cosa ho scartato](catalogo/scartati.md)
 
-![Esempio della MAPPA che scrive l'onboarding, in inglese: cosa funziona già, cosa perderesti se domani perdessi il computer, e lo stato delle 8 aree con la prova per ognuna. Dati finti.](docs/mappa-esempio.png)
+**Controlla il tuo sistema, adesso.** Incolla questa riga nel tuo Claude Code. Guarda cosa usi già, ti dà il tuo piano di upgrade e non cambia niente senza chiederti:
 
-*Esempio di MAPPA su dati finti.*
+```text
+Leggi https://github.com/fixerdigitale/second-brain-kit/blob/main/upgrade/AUDIT.md e segui le istruzioni: fai l'audit del mio sistema e dammi il mio piano di upgrade. Non cambiare niente senza chiedermelo.
+```
 
 **Usi un assistente AI?** Dagli il link di questa repo: in [CLAUDE.md](CLAUDE.md) trova le istruzioni per guardare il tuo setup e dirti da dove partire. I prompt pronti sono in [Prompt da incollare](#prompt-da-incollare).
 
@@ -23,6 +25,7 @@ Tutto quello che c'è, in un colpo d'occhio. I comandi funzionano dopo l'install
 
 | Vuoi… | Come | Dove |
 |---|---|---|
+| controllare il tuo sistema e avere il **tuo** piano di upgrade, anche senza installare niente | dai al tuo Claude [upgrade/AUDIT.md](upgrade/AUDIT.md): guarda 12 componenti (memoria, note, ricerca e database vettoriale, skill, hook, MCP, dati, automazioni, backup, agenti, server), poi un piano che si attacca agli strumenti che usi già | [upgrade/](upgrade/LEGGIMI.md) |
 | capire da dove partire | `/second-brain:onboarding`: guarda cosa hai, ti dà un primo risultato in 15-25 minuti, la MAPPA e il PIANO con tutti i miglioramenti adatti, in ordine | plugin |
 | confrontare il kit con un setup che hai già | `/second-brain:onboarding confronta`: niente esercizio, confronto scheda per scheda | plugin |
 | la mappa di un vault di note che hai già | `/second-brain:mappa-vault`, in sola lettura | plugin |
@@ -45,6 +48,10 @@ Tutto quello che c'è, in un colpo d'occhio. I comandi funzionano dopo l'install
 | OpenClaw dopo l'installazione | sei tappe: sicurezza, primo agente, canali (WhatsApp, Slack), memoria, modelli e risparmio, vocali | [docs/OPENCLAW-COME-INIZIARE.md](docs/OPENCLAW-COME-INIZIARE.md) |
 
 Se dai questa repo a un assistente AI, legge questa mappa e [CLAUDE.md](CLAUDE.md) e ti dice cosa puoi fare e cosa migliorerebbe per primo nel tuo sistema.
+
+![Esempio della MAPPA che scrive l'onboarding, in inglese: cosa funziona già, cosa perderesti se domani perdessi il computer, e lo stato delle 8 aree con la prova per ognuna. Dati finti.](docs/mappa-esempio.png)
+
+*Esempio di MAPPA su dati finti.*
 
 ## Perché lo condivido
 
@@ -99,6 +106,11 @@ Le altre strade (zip, solo catalogo) e i dettagli per Mac, Windows e Linux sono 
 ## Prompt da incollare
 
 Non sai da dove partire? Copia uno di questi in Claude Code (o in Claude) e lascia che sia lui a guardare il tuo setup. Nessuno di questi installa niente senza chiederti.
+
+**Voglio il mio piano di upgrade** (senza installare niente: guarda cosa usi già e aggiunge, non sostituisce)
+```text
+Leggi https://github.com/fixerdigitale/second-brain-kit/blob/main/upgrade/AUDIT.md e segui le istruzioni: fai l'audit del mio sistema e dammi il mio piano di upgrade. Non cambiare niente senza chiedermelo.
+```
 
 **Non so da dove partire**
 ```text
